@@ -65,3 +65,8 @@ authors and the AnvilNext modding community, whose format knowledge these notes 
 
 Assassin's Creed is a trademark of Ubisoft. This is an unofficial fan project, not affiliated with or
 endorsed by Ubisoft. Use it to mod a copy of the game you own, offline.
+
+## Licence
+
+The notes and tables are licensed **CC BY 4.0** ([LICENSE](LICENSE)): reuse them freely, credit
+this repository.
