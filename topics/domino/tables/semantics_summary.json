@@ -1,0 +1,99 @@
+{
+ "format": "ac4-domino-semantics-summary/1",
+ "task": "T-021",
+ "inputs": {
+  "exe": "D:\\SteamLibrary\\steamapps\\common\\Assassin's Creed IV Black Flag\\AC4BFSP.exe",
+  "exe_sha256": "bc11ad7924e1eca7363ee86aa3332c05386d0a05896c0b7370131daee9ab5150",
+  "hashes": "D:\\AC4-RE\\ac4tweaker\\hashes\\Hashes.hl",
+  "hashes_sha256": "9c7c453bb23f57978303dccdeec2b26486fd216a427c6fb64362bd0df9ddef49",
+  "scripts_dir": "D:\\AC4-DOMINO\\out\\scripts",
+  "catalog_rows": 3920,
+  "unique_sha256": 3354
+ },
+ "script_index": {
+  "file": "script_index.tsv",
+  "rows": 3920,
+  "columns": [
+   "file",
+   "source_tag",
+   "resource_id",
+   "rid_hex",
+   "script_name",
+   "text",
+   "bytes",
+   "sha256",
+   "decode",
+   "roundtrip",
+   "artifact_slug",
+   "n_operators",
+   "n_conditions",
+   "n_variables",
+   "n_vardefs",
+   "n_objects",
+   "n_ports",
+   "operator_classes",
+   "condition_classes",
+   "all_classes",
+   "strings",
+   "key_constants",
+   "referenced_ids",
+   "categories"
+  ],
+  "unique_artifact_slugs": 3354,
+  "all_rows_decode_ok": 3920,
+  "all_rows_roundtrip_ok": 3920
+ },
+ "artifacts": {
+  "file": "artifacts.tsv",
+  "unique_records": 3354,
+  "files_covered": 3920,
+  "graph_files": 3354,
+  "listing_files": 3354,
+  "graph_bytes": 359172103,
+  "listing_bytes": 326806833,
+  "graphs_format": "ac4-domino-graph/1 compact JSON (separators \",\",\":\")",
+  "listing_header": "== SCRIPT <slug> ... + operator classes/strings/key constants/referenced ids/categories summary then full listing",
+  "coverage_pct_of_catalog_rows": 100.0
+ },
+ "operator_catalog": {
+  "tsv": "operator_catalog.tsv",
+  "json": "operator_catalog.json",
+  "classes": 425,
+  "by_kind": {
+   "OperatorData": 147,
+   "Operator": 122,
+   "Component": 2,
+   "ReferencedClass": 133,
+   "ScriptObject": 11,
+   "Condition": 8,
+   "DataInterface": 2
+  },
+  "semantic_status_counts": {
+   "inferred-unverified": 425
+  },
+  "description": "425 classes: parent/chain, own descriptors with raw exe bytes, serialisation-order fields, Hashes.hl record, observed ports/args/constant-data/property values, inferred (unverified) semantics"
+ },
+ "extra_classinfos": {
+  "total": 73,
+  "structural_ok": 73,
+  "event_family": 6,
+  "metadata_only": 67,
+  "name_in_hashes_at_crc32": 56,
+  "name_not_in_hashes": 17,
+  "offsets_unique": 69,
+  "offsets_shared": 4,
+  "in_decoded_corpus": 3,
+  "out_of_corpus": 70,
+  "file": "extra_classinfos_validation.tsv"
+ },
+ "sizes": {
+  "meta": {
+   "script_index.tsv": 8049719,
+   "artifacts.tsv": 1386628,
+   "operator_catalog.tsv": 647813,
+   "operator_catalog.json": 3321095,
+   "extra_classinfos_validation.tsv": 34525
+  },
+  "total_bytes": 699418716
+ }
+}

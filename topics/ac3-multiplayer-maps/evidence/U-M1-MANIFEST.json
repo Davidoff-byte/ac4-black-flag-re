@@ -1,0 +1,2328 @@
+{
+ "schema": "ac3-map-unlock/u-m1-manifest/1",
+ "task": "U-005",
+ "generated_utc": "2026-12-19T11:31:56.254470+00:00",
+ "project_dir": "D:\\Default Project\\projects\\ac3-map-unlock",
+ "verifier_role": "independent non-author verifier; static/offline only; no game launch; no checker altered; project paused per U-D-007",
+ "overall_verdict": {
+  "U_M1": "PARTIAL / BLOCKED \u2014 NOT PASS",
+  "pass": false,
+  "one_line": "Criteria 1 (population) and 2 (mission/spawn) PASS; criterion 3 (closure + editor handling + load/repack plan) PASS with a stale-U-003-editor-audit-verifier caveat (current editor handling re-verified by fresh U-006 PASS); criterion 4 (in-game load proof for a real AC3MP map) is BLOCKED/unmet: U-004 static stop (BLOCKED), U-009 Stage 0 own-map shell live run strict FAIL on one oracle-defect log clause with all functional checks PASS, and it is not a real AC3MP map; Plan B Stage 1 paused by user (U-D-007) before any converter/merge implementation.",
+  "criteria": {
+   "1_population_data": "PASS",
+   "2_mission_spawn_logic": "PASS",
+   "3_resource_closure_load_path": "PASS (caveat: U-003 verify_closure.py now exits 1 on 3 stale editor-audit checks after U-006 patched ac4map; closure checks 8/8 PASS; editor v26 read/write-refusal freshly verified by U-006 oracle 30/30 + write guard 9/9 + U-005 CLI checks)",
+   "4_in_game_load_proof": "BLOCKED (not met): U-004 static BLOCKED; U-009 Stage 0 own-map shell strict FAIL on E2 oracle-defect clause (functional PASS) and not an AC3MP map; real AC3MP SP load not attempted/paused (U-D-007)"
+  },
+  "project_oracle_rule": "PROJECT.md requires all four criteria PASS with report + reproducible evidence; criterion 4 unmet -> not PASS. FAIL clause (prose without artifact+check, or weakened checker): no weakened checker found; U-003 closure verifier failure is honest drift after U-006; all criteria 1-3 domains rest on artifacts + reproducible checks.",
+  "remediation": "Resume per U-D-007: (a) U-007 CONDITIONAL GO core vertical slice (WP2+WP3 core placement subset + WP5 drops) merged into U-008 shell Shape 1, oracle v2 (U-D-006), then Stage 1 live run; or (b) own-map rebuild path (~5-8 days); then re-run Stage 1 and update U-M1."
+ },
+ "criteria": {
+  "1_population_data": {
+   "verdict": "PASS",
+   "report": "reports/U-001.md",
+   "fresh_verifier_run": "tools/population/verify_population.py -> exit 0, RESULT: PASS (work/u005/logs/u001_verify_population.txt)",
+   "independent_rechecks": {
+    "log": "work/u005/logs/recheck_c1.txt",
+    "json": "work/u005/independent_c1.json",
+    "summary": {
+     "path": "work/u005/independent_c1.json",
+     "bytes": 8042,
+     "sha256": "c16f91c803908f1d9cd3e87570505229c5676a4808712531dc40a8e459335ee6",
+     "passed": 46,
+     "failed": 0,
+     "checks_total": 46,
+     "failed_checks": []
+    },
+    "checks": [
+     "5 map TSVs recounted: 66,250 rows / 2,783,574,715 body bytes / 5,378 entries / 14,998 Entity rows / 377 live cells / 5,317 grid blocks (5,317 = 377 live + 4,940 residual); per-entry metadata/records/bytes all reconcile with T-011 v26_entries.tsv (5,378 entries, 0 mismatches)",
+     "raw v26 index/info re-parsed independently from all 5 archives: 5,386 slots match T-011 offset/file_id/size/name; raw FILEDATA + root-class@0x1B4 + container magic@0x1BC match catalog for all 5,378 real entries (0 bad, 0 header-name differences)",
+     "own v26 payload decoder (independent Python, prior-art LZO1X only): 33 witnesses / 81 quoted byte ranges re-decoded from raw install bytes + TSV cross-check (ids/classes/body len/sha/positions) 0 bad",
+     "current ac4map (U-006 binary) on Martinique vs U-001: entries 1073 == T-011; entities --all --stats 2818 Entity / 0 matrix-not-found / 0 suspect; export 2818 rows, ids/names/positions match U-001 (max pos diff 0.0005)"
+    ]
+   },
+   "known_gaps": [
+    "World tail 2,819-3,038 B not field-decoded; several World/GridLayout field semantics marked unverified; coordinate units/axis convention unvalidated; 423 unresolved grid refs kept unresolved-hex; 4,940 residual non-Cell blocks flagged in_world_grid=false; closure-free lower bound not relevant here; static only (no runtime validation)"
+   ],
+   "evidence_files": [
+    {
+     "path": "reports\\U-001.md",
+     "exists": true,
+     "bytes": 42043,
+     "sha256": "b6a8f8480e2da48489493e663ded463cb6c38b6dfa300f226f6c0f03ba227e20"
+    },
+    {
+     "path": "extracted\\population\\ac3mp_population_Charlestown.json",
+     "exists": true,
+     "bytes": 9544293,
+     "sha256": "4d1351525c4294ff72576054cbb50d0fe434fbb5d02b8b3ba57ead0a31f65e0c"
+    },
+    {
+     "path": "extracted\\population\\ac3mp_population_Charlestown.tsv",
+     "exists": true,
+     "bytes": 4771146,
+     "sha256": "30399bed840f933b70752ba3312a1f73a4288f434d59134b5574e9f41ecde584"
+    },
+    {
+     "path": "extracted\\population\\ac3mp_population_FortMathieu.json",
+     "exists": true,
+     "bytes": 7105455,
+     "sha256": "fe9009d2b96dd2969b9e069cf80fe8eb3783f168aef1f7d728377027bdb6a0df"
+    },
+    {
+     "path": "extracted\\population\\ac3mp_population_FortMathieu.tsv",
+     "exists": true,
+     "bytes": 3419253,
+     "sha256": "c8096f8661ca22ed0ce7bfa85b7c6b454845fc65aebed5ed8f40e1e167145771"
+    },
+    {
+     "path": "extracted\\population\\ac3mp_population_Martinique.json",
+     "exists": true,
+     "bytes": 10078564,
+     "sha256": "d75c254eb901bad16654b400a830e061712f6c26c3b08d3b0a03865a879715af"
+    },
+    {
+     "path": "extracted\\population\\ac3mp_population_Martinique.tsv",
+     "exists": true,
+     "bytes": 5094024,
+     "sha256": "583eb4169d65f22e4a529ac1d6b6db192f9c59b9692eae0762cb60ef55d53db3"
+    },
+    {
+     "path": "extracted\\population\\ac3mp_population_MSettlement.json",
+     "exists": true,
+     "bytes": 9580629,
+     "sha256": "ff5244a1e64cd593ccd7500bea617dc7da0e647e35ee6c6f67f5d35915a4da57"
+    },
+    {
+     "path": "extracted\\population\\ac3mp_population_MSettlement.tsv",
+     "exists": true,
+     "bytes": 4782785,
+     "sha256": "67c64e8d7691f8edd40bf80ccde140d5a86fc1c5b084395d74c8b73cc88ce489"
+    },
+    {
+     "path": "extracted\\population\\ac3mp_population_Plantation.json",
+     "exists": true,
+     "bytes": 8235869,
+     "sha256": "926111da0cdce32fecca70bc2b9eb742788939617394904e0f7d442b46d4d6eb"
+    },
+    {
+     "path": "extracted\\population\\ac3mp_population_Plantation.tsv",
+     "exists": true,
+     "bytes": 4036312,
+     "sha256": "3999e6281ada6cbbcb50b00920f496e66c3aaf5f3c58cb6b5aaf7aabe0c54de4"
+    },
+    {
+     "path": "extracted\\population\\ac3mp_population_summary.json",
+     "exists": true,
+     "bytes": 89476,
+     "sha256": "558cf374d445c4fb4b44b221a6dd47083377e6ca0a485a47d90e96bd4dde4efe"
+    },
+    {
+     "path": "extracted\\population\\ac3mp_witnesses.json",
+     "exists": true,
+     "bytes": 52922,
+     "sha256": "48bec1ecca6a375bdbadc7096d441d717d28562f0de0b93bfad5e6dc91831659"
+    },
+    {
+     "path": "tools\\population\\extract_population.py",
+     "exists": true,
+     "bytes": 42752,
+     "sha256": "e10711be0c53109502d21561c1fabac4d8a0051a4a0c0d19685c42531fd67d2e"
+    },
+    {
+     "path": "tools\\population\\README.md",
+     "exists": true,
+     "bytes": 2746,
+     "sha256": "3544ef60800253688f6237618f05b0416bd8845db5ab4894f0af530367372cc3"
+    },
+    {
+     "path": "tools\\population\\rust\\pop_probe\\Cargo.lock",
+     "exists": true,
+     "bytes": 454,
+     "sha256": "c9ec6b8af15465d56dd87082e8f5ca0238ad8642dc9c5a1a8b4fa16d5ef43b40"
+    },
+    {
+     "path": "tools\\population\\rust\\pop_probe\\Cargo.toml",
+     "exists": true,
+     "bytes": 327,
+     "sha256": "b88cab8207b64b46d5fe5dcaffba29cd00e848d369a0ed8bf0bdb5b3aa87be07"
+    },
+    {
+     "path": "tools\\population\\rust\\pop_probe\\src\\main.rs",
+     "exists": true,
+     "bytes": 32460,
+     "sha256": "6c3e481221350b8d4048b19f4237ff91b0666fdbfe2eab91d30f506978bbaf3e"
+    },
+    {
+     "path": "tools\\population\\verify_population.py",
+     "exists": true,
+     "bytes": 52182,
+     "sha256": "94f099c4c65b50177dcfdd043ce006ff610284331dc7455028622b3437890b4d"
+    },
+    {
+     "path": "work\\u001\\final_extract.log",
+     "exists": true,
+     "bytes": 3600,
+     "sha256": "0f182c5b4db6bd175541fe8da57210e995e793034062897518ffe9d48cea0322"
+    },
+    {
+     "path": "work\\u001\\final_verify.log",
+     "exists": true,
+     "bytes": 4372,
+     "sha256": "badf0de310985a202dd93f352f225caf934ce2e5b4d16062281f5b0fccff93fb"
+    },
+    {
+     "path": "work\\u001\\target\\release\\pop_probe.exe",
+     "exists": true,
+     "bytes": 295424,
+     "sha256": "f023e4badb23fe8224cd068da9d9e1450cc8ee252570458b50dbc1978b83302c"
+    }
+   ]
+  },
+  "2_mission_spawn_logic": {
+   "verdict": "PASS",
+   "report": "reports/U-002.md",
+   "fresh_verifier_run": "tools/mission/verify_mission.py -> exit 0, 20 checks, RESULT: PASS (work/u005/logs/u002_verify_mission.txt)",
+   "independent_rechecks": {
+    "log": "work/u005/logs/recheck_c2.txt",
+    "json": "work/u005/independent_c2.json",
+    "summary": {
+     "path": "work/u005/independent_c2.json",
+     "bytes": 2681,
+     "sha256": "e4629a6b2dc929cb6eea07e46e29ccfb45d85db22c214bf797f32a9ffde2a3ff",
+     "passed": 10,
+     "failed": 0,
+     "checks_total": 10,
+     "failed_checks": []
+    },
+    "checks": [
+     "T-011 MissionRoot rows = 20 (4 each in multi/DataPC.forge, Charlestown, FortMathieu, Plantation, ACGA_KINGSTON; 0 in MSettlement and Martinique); ContentPackage 1/1/0/0/1 confirming U-002 inventory correction; mission_roots.tsv 20 rows",
+     "all 20 MissionRoot entries re-decoded from raw archives with own reader: region sha256, record counts, body bytes, root id/class match mission_roots.tsv + T-011 exactly (1,529 records / 1,806,499 body bytes)",
+     "Charlestown 1071-1074 raw witness bodies match U-002 quotes (AC3MP_Mission_Root 28 B exact hex; ACGA_MP 112 B prefix; ACFE_Multi_Test 244 B group prefix; AC2FE 575 B mission prefix)",
+     "0 occurrences of World/GridCellDataBlock/FakeEntities/ContentPackage/DominoScriptDefinition class CRCs across all 1,529 mission record bodies (placement-driven population)",
+     "extracted/mission recount: records 1,529 / 1,806,499 B; MissionRoot 20, MissionGroup 100, Mission 555, MPMessage 450, MPTip 229, MPObjective 171, FX 4; mission_groups 100, missions 555, ui_strings 2,778, distinct positive OasisLineIDs 242"
+    ]
+   },
+   "known_gaps": [
+    "1,409 partial records (Mission 555, MPMessage 450, MPTip 229, MPObjective 171, FX 4) stop at AC3-vs-AC4 class-layout drift; MissionGroup 100/100 has 1 trailing byte; enum-width rule disputed by U-007 probe (see discrepancies); 0/242 OasisLineIDs resolved in extracted English subtitles; 0 Domino id/name matches; MissionRoots are shared AC4 MP boilerplate, not AC3-specific missions"
+   ],
+   "evidence_files": [
+    {
+     "path": "reports\\U-002.md",
+     "exists": true,
+     "bytes": 21482,
+     "sha256": "02f94a261ea53c155def5a69927299b2583d71d8c7e3a14806b98a7b924910ee"
+    },
+    {
+     "path": "extracted\\mission\\mission_groups.json",
+     "exists": true,
+     "bytes": 85310,
+     "sha256": "6dd1dba0adf74f3ebe05da1f0386626d12ee1b84b41eb2c1672c54d717140796"
+    },
+    {
+     "path": "extracted\\mission\\mission_groups.tsv",
+     "exists": true,
+     "bytes": 104731,
+     "sha256": "b30914c24b4880cf5ed359a3f1ed5c4dc5f628ebd199a9727216b38edc96e57e"
+    },
+    {
+     "path": "extracted\\mission\\mission_roots.json",
+     "exists": true,
+     "bytes": 821299,
+     "sha256": "a23cb71d630862338edac2027b50381cdddb0622ba77dd35f731484d41462652"
+    },
+    {
+     "path": "extracted\\mission\\mission_roots.tsv",
+     "exists": true,
+     "bytes": 7670,
+     "sha256": "96c94ca41098019110eddca3f7ff939c987a3adda99e24ceb3f9af9d003ad93d"
+    },
+    {
+     "path": "extracted\\mission\\missions.tsv",
+     "exists": true,
+     "bytes": 310668,
+     "sha256": "4562955280a55d8cc2eafae8699a44652490571b41863b043e72435ca5054672"
+    },
+    {
+     "path": "extracted\\mission\\README.md",
+     "exists": true,
+     "bytes": 12371,
+     "sha256": "788337d87e6e489b457aa5a212b871e9bcf94cace9af00db2963c9340be2c7c4"
+    },
+    {
+     "path": "extracted\\mission\\records.tsv",
+     "exists": true,
+     "bytes": 502557,
+     "sha256": "7389ad8e4bc0b0560f383d34b253e1e527a066bb110e2be93f09f47db2513096"
+    },
+    {
+     "path": "extracted\\mission\\summary.json",
+     "exists": true,
+     "bytes": 5958,
+     "sha256": "d2e975e4ac50c788fc627200fa3639cceb2e2fc22732deb805ec4c929a0fea22"
+    },
+    {
+     "path": "extracted\\mission\\ui_strings.tsv",
+     "exists": true,
+     "bytes": 352701,
+     "sha256": "57c7cc9e8f1403752b7b4854741bfeb5e1f0be4ce962f10c306b94e1bbe250ee"
+    },
+    {
+     "path": "extracted\\mission\\witnesses.json",
+     "exists": true,
+     "bytes": 5142,
+     "sha256": "5d9f86c168ecb65741fbfeba8e6e57b507acb4a4fd9312ecc7f3dd1f863b8d57"
+    },
+    {
+     "path": "tools\\mission\\domino_lib.py",
+     "exists": true,
+     "bytes": 17791,
+     "sha256": "3ec01b4c86d19450ed08c496d25e966ed273225e4ee781263af0ab48b639998d"
+    },
+    {
+     "path": "tools\\mission\\extract_mission.py",
+     "exists": true,
+     "bytes": 33888,
+     "sha256": "98bef36d4f73bc5cfec483851458778891fc647b081c5783f5c5a82eb12e499b"
+    },
+    {
+     "path": "tools\\mission\\forge_probe.py",
+     "exists": true,
+     "bytes": 15171,
+     "sha256": "3b3ebb37427aa599174bd4d015c8a2d7c2d276c1ff7641367efa184c199e5bb4"
+    },
+    {
+     "path": "tools\\mission\\forge_v26_payload.py",
+     "exists": true,
+     "bytes": 4024,
+     "sha256": "a80fc323aa4c8533b58a8fc0b7f410bc3aacf3f7112e78675ff29db086cac0b0"
+    },
+    {
+     "path": "tools\\mission\\lzo1x.py",
+     "exists": true,
+     "bytes": 3949,
+     "sha256": "06d235d31fb776c5cef3c302e2ac56e09f5a202cedff24068b71ca4d338b1bf0"
+    },
+    {
+     "path": "tools\\mission\\mission_lib.py",
+     "exists": true,
+     "bytes": 8412,
+     "sha256": "0846eee80780753a46945d8a3e479b0ed5e78ae1b057b9f00d1c4b0c47f9672a"
+    },
+    {
+     "path": "tools\\mission\\verify_mission.py",
+     "exists": true,
+     "bytes": 14472,
+     "sha256": "6570ea7f25a62c1bdb91a03a85eeba7e6daaf90e9d39713b32410d4c285eb498"
+    },
+    {
+     "path": "work\\u002\\verify_out.txt",
+     "exists": true,
+     "bytes": 9232,
+     "sha256": "ceb00daa935add3470795c6839485cd42b8a2da419661c8126f63b2b5c2eccd4"
+    }
+   ]
+  },
+  "3_resource_closure_load_path": {
+   "verdict": "PASS (caveat: U-003 verify_closure.py editor-audit section stale post-U-006; exit 1, 8/11 checks pass; current editor handling verified fresh by U-006)",
+   "reports": [
+    "reports/U-003.md",
+    "reports/U-006.md",
+    "reports/U-007.md",
+    "reports/U-008.md"
+   ],
+   "fresh_verifier_runs": [
+    "tools/closure/verify_closure.py --negative-test -> exit 1: 8 passed / 3 failed (all 3 editor-audit-stale checks); closure reconciliation + consistency + 15 raw witnesses PASS (work/u005/logs/u003_verify_closure.txt)",
+    "tools/u006/v26_oracle.py -> exit 0: 30/30 checks PASS (5 maps verify/entries/entities/export/view, tamper self-test, v27 controls) (work/u005/logs/u006_v26_oracle.txt)",
+    "tools/u006/v26_write_guard.py -> exit 0: 9/9 checks PASS (all v26 write commands refuse rc 2, no files) (work/u005/logs/u006_v26_write_guard.txt)",
+    "tools/converter/verify_converter_analysis.py -> exit 0: 23 checks / 6 tamper mutations PASS (work/u005/logs/u007_verify_converter_analysis.txt)",
+    "tools/ownmap/verify_ownmap.py --negative-test -> exit 0: 44/0 PASS, 4/4 negative; check_slot_forge.py -> 12/0 PASS (work/u005/logs/u008_*.txt)"
+   ],
+   "independent_rechecks": {
+    "log": "work/u005/logs/recheck_c3.txt",
+    "json": "work/u005/independent_c3.json",
+    "summary": {
+     "path": "work/u005/independent_c3.json",
+     "bytes": 3210,
+     "sha256": "97e800639b62a1b4b649f574e2560ff23015d0db57dfacd6d6c4cd1e1ec13247",
+     "passed": 11,
+     "failed": 0,
+     "checks_total": 11,
+     "failed_checks": []
+    },
+    "checks": [
+     "closure recomputed from maps/*_refs.tsv: 29,923 distinct ids / 188,894 occ = internal 29,316 / multi_shared 598 / v27 9 / unresolved 0; per-map matches summary; unresolved files header-only",
+     "15/15 closure witnesses raw bytes (tag,global,ref_id) at first_off re-decoded with own reader, record id/class and target archive checks pass",
+     "U-007 compatibility matrix: 78 classes, per-map counts/bytes equal U-001 TSV recompute (66,250 / 2,783,574,715 B), effort buckets 14/38/3/12/10/1, 6 WPs / 27.0 days / CONDITIONAL GO + NO-GO",
+     "U-007 prototype: work/u007/out/DataPC_AC3MP_Martinique.v27container.forge 278,822,912 B sha256 c08fdc07...19d3e, header v27 with 1073 entries; prototype_results honest (container PASS, payload FAIL: 1072 layout errors, 0 Entity, export 0/49 B, view rc3)",
+     "editor handling current: ac4map binary sha 82d24b2e...ec0d (unchanged vs U-006; repo HEAD 79e89dc clean); entries Martinique rc0 1073; verify rc0 P0.1-P0.5 (1072 datafiles, 15,515 blocks, 0 mismatches); repack rc2 'v26 read-only: writing not supported', no output; v27 TitleScreen control rc0",
+     "U-003 stale check detail: editor_audit.json pinned old binary 90cf984f... (5,682,688 B) + old source lines; current binary 82d24b2e... (5,664,256 B) with U-006 v26 read; 18 quoted lines changed; fresh ac4map entries now rc 0 not rc 2 truncated offset"
+    ]
+   },
+   "known_gaps": [
+    "closure is a lower-bound candidate pattern scan (64 KiB body filter + excluded opaque classes; nested/v27 record ids not indexed; id-collision attribution heuristic)",
+    "no v26 writer/converter/merge-re-key tool exists; U-007 prototype is container-only (record re-serialization not implemented); writes on v26 refused by design",
+    "Map Studio UI map list not extended; sibling-check v27-only; 50/67 SP-shared classes differ schema, 10 MP-only + 1 AC3-only class need drop/replace; 88.0% of bytes (TextureMap/MaterialTemplate/Mesh = 98.0%) fail exact reflection decode",
+    "U-003 verify_closure editor-audit section needs re-pinning by owner/PM if a green U-003 verifier is required; U-005 did not alter it"
+   ],
+   "evidence_files": [
+    {
+     "path": "reports\\U-003.md",
+     "exists": true,
+     "bytes": 45731,
+     "sha256": "677c33c5380bdd0b6fbf6ff06dfcda57c21f7704a195ab0f8fe5539d185b0908"
+    },
+    {
+     "path": "reports\\U-006.md",
+     "exists": true,
+     "bytes": 19823,
+     "sha256": "96f666c650699101d98901010d4a86a53687b37bc684b2d78ac4d85b196b4f73"
+    },
+    {
+     "path": "reports\\U-007.md",
+     "exists": true,
+     "bytes": 40126,
+     "sha256": "25be0933a17a95fc6770915be1e7976f0717319025b8d07283428d2ac7883e0f"
+    },
+    {
+     "path": "reports\\U-008.md",
+     "exists": true,
+     "bytes": 57263,
+     "sha256": "7413e2c6263dbbcca0383e6075f21d9e13d80f5d332e18cce5cc791ccc66534d"
+    },
+    {
+     "path": "extracted\\closure\\archives_resolution.tsv",
+     "exists": true,
+     "bytes": 2262,
+     "sha256": "cbd553fc507284ac53f06cc0618ae2098762287dc056a4ae4d408183a2531aeb"
+    },
+    {
+     "path": "extracted\\closure\\closure_summary.json",
+     "exists": true,
+     "bytes": 52404,
+     "sha256": "40148a248ed473def510c9e8ed7cf72f49823ce615bbeee06c7a24d4e1b03ce6"
+    },
+    {
+     "path": "extracted\\closure\\closure_summary.tsv",
+     "exists": true,
+     "bytes": 2563,
+     "sha256": "4e8a1b7c88a41b5ae505e6178cc54c3ea17e1f0d59fb3c966eeff86bdbc32ff8"
+    },
+    {
+     "path": "extracted\\closure\\editor_audit.json",
+     "exists": true,
+     "bytes": 40434,
+     "sha256": "0478eca39ca5caf788c8272db85595e7093afbf67b561cb6f547efa2bc62b1e8"
+    },
+    {
+     "path": "extracted\\closure\\entry_types.tsv",
+     "exists": true,
+     "bytes": 2212,
+     "sha256": "4f619bc75bd328a281aa296fb502b54775001a4fdd862af3b8d77e97b3c71add"
+    },
+    {
+     "path": "extracted\\closure\\maps\\Charlestown_refs.tsv",
+     "exists": true,
+     "bytes": 2457946,
+     "sha256": "71f45bd5925cd04e04cb61a08304aab674ab48c9a592b35be7dc5beb6b1a0e89"
+    },
+    {
+     "path": "extracted\\closure\\maps\\Charlestown_unresolved.tsv",
+     "exists": true,
+     "bytes": 120,
+     "sha256": "45ee14892e9464cb82f55a2130f418bed464fbde546cc839e93d4b7a31002f63"
+    },
+    {
+     "path": "extracted\\closure\\maps\\FortMathieu_refs.tsv",
+     "exists": true,
+     "bytes": 1915786,
+     "sha256": "f82425b13a3bf3fd5bde8ba3c6b29c7d955c345b30847a6d03b07dcc395b4621"
+    },
+    {
+     "path": "extracted\\closure\\maps\\FortMathieu_unresolved.tsv",
+     "exists": true,
+     "bytes": 120,
+     "sha256": "45ee14892e9464cb82f55a2130f418bed464fbde546cc839e93d4b7a31002f63"
+    },
+    {
+     "path": "extracted\\closure\\maps\\Martinique_refs.tsv",
+     "exists": true,
+     "bytes": 1960870,
+     "sha256": "bd7cfb9a43133dc725445c953cd0bac4f38bf6212618b27ae0fa46d77abf3da8"
+    },
+    {
+     "path": "extracted\\closure\\maps\\Martinique_unresolved.tsv",
+     "exists": true,
+     "bytes": 120,
+     "sha256": "45ee14892e9464cb82f55a2130f418bed464fbde546cc839e93d4b7a31002f63"
+    },
+    {
+     "path": "extracted\\closure\\maps\\MSettlement_refs.tsv",
+     "exists": true,
+     "bytes": 2310107,
+     "sha256": "e0f249151d662093b9bc00c711f71e1461e08e02c047d18777c3d07c666e59dc"
+    },
+    {
+     "path": "extracted\\closure\\maps\\MSettlement_unresolved.tsv",
+     "exists": true,
+     "bytes": 120,
+     "sha256": "45ee14892e9464cb82f55a2130f418bed464fbde546cc839e93d4b7a31002f63"
+    },
+    {
+     "path": "extracted\\closure\\maps\\Plantation_refs.tsv",
+     "exists": true,
+     "bytes": 2067727,
+     "sha256": "efbf9a98a22493d30b3cdf8c154beab620a92ac15338e3bc84e7e1f101c45d13"
+    },
+    {
+     "path": "extracted\\closure\\maps\\Plantation_unresolved.tsv",
+     "exists": true,
+     "bytes": 120,
+     "sha256": "45ee14892e9464cb82f55a2130f418bed464fbde546cc839e93d4b7a31002f63"
+    },
+    {
+     "path": "extracted\\closure\\unresolved_all.tsv",
+     "exists": true,
+     "bytes": 120,
+     "sha256": "45ee14892e9464cb82f55a2130f418bed464fbde546cc839e93d4b7a31002f63"
+    },
+    {
+     "path": "extracted\\closure\\witnesses.json",
+     "exists": true,
+     "bytes": 10181,
+     "sha256": "256c6e7a5164cbb54a4e2a0835945508dc2cd221ae9274a4b34e6510eab225bf"
+    },
+    {
+     "path": "extracted\\converter\\compatibility_matrix.json",
+     "exists": true,
+     "bytes": 204059,
+     "sha256": "15d64f628df7f24910a8cf7eb0073e3016fdf3f178e729dbafc2cbf0ddc6e0cb"
+    },
+    {
+     "path": "extracted\\converter\\compatibility_matrix.tsv",
+     "exists": true,
+     "bytes": 37695,
+     "sha256": "518dd7aad8e6e7e63fd0645b0850d8ec772038717e15c2ca1d835e6ae504f0f2"
+    },
+    {
+     "path": "extracted\\converter\\format_diff_evidence.json",
+     "exists": true,
+     "bytes": 27672,
+     "sha256": "e53bae9959cc86fe641246e8338d23f29354f43817780d54ad5800914f92ae9a"
+    },
+    {
+     "path": "extracted\\converter\\prototype_conversion_manifest.tsv",
+     "exists": true,
+     "bytes": 241811,
+     "sha256": "82eb911d6cee659fc78c15390397142f6304d1b63119ceff07f2c067ed0bf432"
+    },
+    {
+     "path": "extracted\\converter\\prototype_conversion_stats.json",
+     "exists": true,
+     "bytes": 1455,
+     "sha256": "7222e2da5edcca34886e54d8446a73c13645c46ec291ac83bdf0eee1e3b42a14"
+    },
+    {
+     "path": "extracted\\converter\\prototype_results.json",
+     "exists": true,
+     "bytes": 6936,
+     "sha256": "06bf060dd20e37bedd4965d0a87c6f0700111f4f7b245f90d717cba7e3635c2e"
+    },
+    {
+     "path": "extracted\\converter\\work_packages.json",
+     "exists": true,
+     "bytes": 12470,
+     "sha256": "068481411b198d4002514a980b1deef66f2f849cd4513ca2f6623e05e0d2efcb"
+    },
+    {
+     "path": "extracted\\ownmap\\manifest.json",
+     "exists": true,
+     "bytes": 4254,
+     "sha256": "df331361fe0c435d261453844bf7983a1e94be8d1b06df060f0f4aa3b7ddc333"
+    },
+    {
+     "path": "extracted\\ownmap\\Mods\\MapCreatorMap\\DataPC_MapCreatorMap.forge",
+     "exists": true,
+     "bytes": 738689024,
+     "sha256": "1ddf0ac27a09825bd02a82868af46a382efff6cc51094a3e06f3bd8a98f46231"
+    },
+    {
+     "path": "extracted\\ownmap\\README.md",
+     "exists": true,
+     "bytes": 5264,
+     "sha256": "dd76e3a2a701a2d366e427d5838086b736e4b66617cf87c54ebb78329b0aeaa9"
+    },
+    {
+     "path": "tools\\closure\\build_closure.py",
+     "exists": true,
+     "bytes": 32536,
+     "sha256": "72d082bd48983e49301603f52a621d6dd310e512286353a8425edbc72530f138"
+    },
+    {
+     "path": "tools\\closure\\editor_audit.py",
+     "exists": true,
+     "bytes": 23451,
+     "sha256": "7504e37a88715e82af71ce7f7fbde7afcf71974d3de4546d0dfa43c3521026b0"
+    },
+    {
+     "path": "tools\\closure\\lzo1x.py",
+     "exists": true,
+     "bytes": 3949,
+     "sha256": "06d235d31fb776c5cef3c302e2ac56e09f5a202cedff24068b71ca4d338b1bf0"
+    },
+    {
+     "path": "tools\\closure\\rust\\ref_scan\\Cargo.lock",
+     "exists": true,
+     "bytes": 453,
+     "sha256": "601397d80eba648824d489b408296d774828e8de76f7e33f0f11eafa981f3557"
+    },
+    {
+     "path": "tools\\closure\\rust\\ref_scan\\Cargo.toml",
+     "exists": true,
+     "bytes": 390,
+     "sha256": "3101c50354fcdbc0e53093520e29904b27f42f9322d0605828be98eafb8fc3d0"
+    },
+    {
+     "path": "tools\\closure\\rust\\ref_scan\\src\\main.rs",
+     "exists": true,
+     "bytes": 12140,
+     "sha256": "1221d424b3e89b450dd65c406dbaaf3809bc4a003cc8ef1be0395bde794945f6"
+    },
+    {
+     "path": "tools\\closure\\v26_reader.py",
+     "exists": true,
+     "bytes": 4451,
+     "sha256": "d32253c27f098d47901648aa95cf45aec8bb53c21862a4839674715810874e2f"
+    },
+    {
+     "path": "tools\\closure\\verify_closure.py",
+     "exists": true,
+     "bytes": 18539,
+     "sha256": "8443e73faf6f6a8fa0f33caf93ca2db16cd9ee862ef9398e13f33927568de3ef"
+    },
+    {
+     "path": "tools\\u006\\compare_entities.py",
+     "exists": true,
+     "bytes": 7469,
+     "sha256": "7abdab7eee9c1f63b1d07f5318356e93d28caf49a46e99f95b014cd721c19ca4"
+    },
+    {
+     "path": "tools\\u006\\v26_oracle.py",
+     "exists": true,
+     "bytes": 16436,
+     "sha256": "7026fc4cc8a6f227d20e7a225792d22ccc9c7ee42ca17fcc406a8dfc3abd2569"
+    },
+    {
+     "path": "tools\\u006\\v26_write_guard.py",
+     "exists": true,
+     "bytes": 4949,
+     "sha256": "743bf1cb4faf0709278366fa9fce22bef6ef42957c59cebf1d9995fbc8d3d38d"
+    },
+    {
+     "path": "tools\\converter\\build_converter_analysis.py",
+     "exists": true,
+     "bytes": 57377,
+     "sha256": "408f976ebfa83dfde368f1d536cc056f6a70cdf31196c12e511bdefacdd8ed72"
+    },
+    {
+     "path": "tools\\converter\\run_prototype.py",
+     "exists": true,
+     "bytes": 10034,
+     "sha256": "7866d05377eaeb12f321207cf4643b2a4c7a1e8e099db791543038a38adac0fe"
+    },
+    {
+     "path": "tools\\converter\\v26_to_v27_container.py",
+     "exists": true,
+     "bytes": 19451,
+     "sha256": "edf74a4a91217605d6c76c9a9a150e9afb59f1516df40a3b2876d8d5e7e516f2"
+    },
+    {
+     "path": "tools\\converter\\verify_converter_analysis.py",
+     "exists": true,
+     "bytes": 50787,
+     "sha256": "aa2123a5a5b37273c97a0249d1c4782c5284bd0f9321ab538f3f4ea20f52b954"
+    },
+    {
+     "path": "tools\\ownmap\\check_slot_forge.py",
+     "exists": true,
+     "bytes": 9303,
+     "sha256": "396084e3f252c1a969c86b4a6697a1ae2b028f81f6e4355ad0dd552b81a4a5fe"
+    },
+    {
+     "path": "tools\\ownmap\\forge_v27.py",
+     "exists": true,
+     "bytes": 6316,
+     "sha256": "1bb17f3b699c677fee1bf3c61016cfbf1616d8060a7cd7d56a9951ea7d132de5"
+    },
+    {
+     "path": "tools\\ownmap\\lzo1x.py",
+     "exists": true,
+     "bytes": 3949,
+     "sha256": "06d235d31fb776c5cef3c302e2ac56e09f5a202cedff24068b71ca4d338b1bf0"
+    },
+    {
+     "path": "tools\\ownmap\\make_sandbox.ps1",
+     "exists": true,
+     "bytes": 8307,
+     "sha256": "e3d7344106445bb3d1d5ddc869178f5f890a410c6f878249c152622f3aa32353"
+    },
+    {
+     "path": "tools\\ownmap\\verify_ownmap.py",
+     "exists": true,
+     "bytes": 31056,
+     "sha256": "856872bf81e1a7126b5a6ac313e70dba6f067923452755c87fc0ffdd83e33b77"
+    },
+    {
+     "path": "work\\u006\\oracle_results.json",
+     "exists": true,
+     "bytes": 18626,
+     "sha256": "50770d042990f76a7ecd69f8ee2aba71b3d97934328790530b08359750383499"
+    },
+    {
+     "path": "work\\u006\\write_guard.json",
+     "exists": true,
+     "bytes": 2074,
+     "sha256": "0b8484b3180761bb0555bb530377f084d324778cf16e6d035fa9108cf74c5ba6"
+    },
+    {
+     "path": "work\\u007\\out\\DataPC_AC3MP_Martinique.v27container.forge",
+     "exists": true,
+     "bytes": 278822912,
+     "sha256": "c08fdc07a740ce1003a22e299f6a7370dfcb2f45111b004da1f8766086b19d3e"
+    },
+    {
+     "path": "work\\u007\\bin\\ac4map_u006.exe",
+     "exists": true,
+     "bytes": 5664256,
+     "sha256": "82d24b2e1e16a21934b01e90d2a6c9b78a4b3ab934a2dd9a2e9907d7d496ec0d"
+    }
+   ]
+  },
+  "4_in_game_load_proof": {
+   "verdict": "BLOCKED (unmet; overall U-M1 cannot PASS)",
+   "reports": [
+    "reports/U-004.md",
+    "reports/U-009.md"
+   ],
+   "fresh_verifier_run": "tools/u004/verify_static_claims.py -> exit 0: 27/27 PASS (work/u005/logs/u004_verify_static_claims.txt)",
+   "independent_rechecks": {
+    "log": "work/u005/logs/recheck_c4.txt",
+    "json": "work/u005/independent_c4.json",
+    "extra_u009_checks_log": "work/u005/logs/u009_extra_checks.txt",
+    "summary": {
+     "path": "work/u005/independent_c4.json",
+     "bytes": 2740,
+     "sha256": "a33f3050c56f53087b58d463d27830045fa0bdb111894e5bdda4dfb3bf93cbaa",
+     "passed": 13,
+     "failed": 1,
+     "checks_total": 14,
+     "failed_checks": [
+      "C4/U-004 report manifest: 10/10 listed evidence files exist with recorded bytes + sha256"
+     ]
+    },
+    "checks": [
+     "retail exes re-hashed: AC4BFSP.exe bc11ad79...5150 (45,056,040 B), AC4BFMP.exe 1aa1e505...c70a (30,269,344 B); 25/25 top-level forges v27, 22/22 multi forges v26; 5 AC3MP archive hashes match U-004 \u00a73.1; DataPC.forge 246d2624...0c11",
+     "raw exe literal scan: SP 0 'multi\\', 0 FILEDATA, 0 Wolfpack, 0 *_dlc, 1 Data%s.%sforge; MP 16 'multi\\' (incl. multi\\Data%s.forge), 1 FILEDATA, 55 Wolfpack, 1 *_dlc",
+     "retail install untouched: all 15 baseline files re-hashed now equal work/u008/out/retail_hashes_after.txt / e1 baseline; sandbox D:\\AC3MU-sandbox\\game retained with Mods\\MapCreatorMap forge sha 1ddf0ac2...6231 and plugins\\known_builds.txt sha f5ea308a...af37",
+     "U-004 evidence: 9/10 report-manifest rows match exactly; 1 stale row (work/u004/logs/ac4map_v26_write_guard.txt 847 B sha a0a7586d... vs report 1,122 B / 7e59055a...) while content still shows rc=2, 'v26 read-only', output_exists=False",
+     "U-009 manifest: 15/15 listed files (oracle_frozen 00b32c11...37f5; e1 pre/post; run/run2 phase1 + CommunityPatches logs; run2_console; 4 shot hashes) match recorded bytes+sha; 6 PNG shots exist valid 960x540 with recorded sizes; e1 pre/post hashes identical",
+     "U-009 key evidence lines all present: run1 '[Travel] our world 00000000608B0FF8 (was 0000000373CA8CEE)', entry 117 ref 0000002D20B3F001 world 00000000608B0FF8, fast travel line, travel mode=2 self=(68.0,-28.0,13.2), [Stats]/[Init] 54 hook sites; run2 '[Travel] our world 00000000608B0FF8 (was 0000000000000000)'; CP logs '[ModPackages] Opened 1 mod forges' and NO 'overrides file' line; status files + run2 console pos=(68.00,-28.00,13.23) (E4 distance 0.27 m <= 10 m); attempt1 inert line; run2 exit_code=0 elapsed 0.32 s",
+     "U-009 root-cause support: prior-art log D:\\AC4-MAP\\game\\CommunityPatches\\CommunityPatches.log has 70 lines / 4 mod forges / 0 overrides lines; ModPackages.cpp:695 calls LogOverride(folder,key,'file') inside CreateReadRequest at line 660, consistent with report \u00a74.1",
+     "U-009 Stage 0 artifact is the v27 Cozumel-based own-map shell Mods\\MapCreatorMap\\DataPC_MapCreatorMap.forge (1043 entries, sha 1ddf0ac2...6231), NOT a converted AC3MP map; Stage 0 de-risks slot pipeline only; strict verdict FAIL solely E2 overrides-file clause (oracle defect), functional checks PASS"
+    ]
+   },
+   "known_gaps": [
+    "No real AC3MP v26/v27 map was loaded in AC4BFSP.exe: U-004 static stop (oracle E1-E7 BLOCKED, 0 PASS claimed); Plan B Stage 1 (converter core slice + merge into shell) was never implemented \u2014 project paused per U-D-007",
+    "U-009 Stage 0 is not the U-M1 in-game proof; frozen Stage 0 verdict remains strict FAIL (not weakened); oracle v2 approved prospectively only for Stage 1 (U-D-006)",
+    "make_sandbox.ps1 does not copy plugins\\known_builds.txt (U-009 had to copy manually in sandbox); E7 player-frame counter pauses while map screen holds paused world",
+    "Criterion 4 requires numbered oracle PASS evidence on a real AC3MP map (map loads no crash, player at placed spawn, >=5 placed entities visible/resolvable, MissionRoot active where data exists, map screen title) \u2014 none exists yet"
+   ],
+   "evidence_files": [
+    {
+     "path": "reports\\U-004.md",
+     "exists": true,
+     "bytes": 26844,
+     "sha256": "e1a90addc3f2ea5539bfa97fb2a4864f7a931dbe17d150596456cab2a08b5290"
+    },
+    {
+     "path": "reports\\U-009.md",
+     "exists": true,
+     "bytes": 31369,
+     "sha256": "c6dd05ed0c1b77fe349eab80cdf24743750078e2d583b8f2a099cf2180b83448"
+    },
+    {
+     "path": "tools\\u004\\exe_paths_context.py",
+     "exists": true,
+     "bytes": 1078,
+     "sha256": "ceadd10c40d47f4b80614226d3287d385693de2f07b62e3fb50d035cac76ad27"
+    },
+    {
+     "path": "tools\\u004\\exe_strings_probe.py",
+     "exists": true,
+     "bytes": 1505,
+     "sha256": "97f258097441a17ba6f99b5ce129c19c9d937710f723936c5f082fa884ba09b2"
+    },
+    {
+     "path": "tools\\u004\\rs\\bootprobe\\Cargo.lock",
+     "exists": true,
+     "bytes": 3035,
+     "sha256": "d9d1416911b62df7ce1ec855a4dc07eb002151db0cbc0edcf08a2b9785bd4cd1"
+    },
+    {
+     "path": "tools\\u004\\rs\\bootprobe\\Cargo.toml",
+     "exists": true,
+     "bytes": 167,
+     "sha256": "ae68f53ab37e02141a35fdd47137a8a5ef8416b77f76103338c9016e76355b52"
+    },
+    {
+     "path": "tools\\u004\\rs\\bootprobe\\src\\main.rs",
+     "exists": true,
+     "bytes": 3091,
+     "sha256": "7c042467f5ed00852e13c37a3d161ecc8d85c4b7bd87074066d0cfd89cd2cff8"
+    },
+    {
+     "path": "tools\\u004\\verify_static_claims.py",
+     "exists": true,
+     "bytes": 6092,
+     "sha256": "fee195ba958c974d9821e6bde3d7aaa2a2da3e4aa2347c300a2c2c6f86f4c479"
+    },
+    {
+     "path": "tools\\u009\\check_e1.ps1",
+     "exists": true,
+     "bytes": 3293,
+     "sha256": "837635212986831d3607f85ec19847f841693008763f9e556a621f05977bf7dd"
+    },
+    {
+     "path": "tools\\u009\\run_exit_check.ps1",
+     "exists": true,
+     "bytes": 2732,
+     "sha256": "4568e370256f5a34ab34db1809406290080ea1c7709debe0a12312229af714c5"
+    },
+    {
+     "path": "work\\u004\\oracle_prewritten.md",
+     "exists": true,
+     "bytes": 6477,
+     "sha256": "0493e76f4843e7b6970cb51652a52bffc2189c7c2fca898bd5801563f7477e18"
+    },
+    {
+     "path": "work\\u004\\logs\\ac4map_v26_write_guard.txt",
+     "exists": true,
+     "bytes": 847,
+     "sha256": "a0a7586d069f197a3dc501c2051e5ef0393588f5f8bffda92abf7b2fd005dda2"
+    },
+    {
+     "path": "work\\u004\\logs\\exe_paths_context.txt",
+     "exists": true,
+     "bytes": 26004,
+     "sha256": "f2d256526f7f674c595e68c2e001fa7ec4720a8c7bd035e172fd5e2301d0c239"
+    },
+    {
+     "path": "work\\u004\\logs\\exe_strings_probe.txt",
+     "exists": true,
+     "bytes": 19276,
+     "sha256": "42349d60ebfe1a59d86a8c31f7633662a706cb07d875d145cd080fbdbf3beb90"
+    },
+    {
+     "path": "work\\u004\\logs\\sp_bootstrap_probe.out",
+     "exists": true,
+     "bytes": 39132,
+     "sha256": "3a838d009a6302a0e88c87716b7e6a09e8219c3de40f5da0a9a558724e8a89e9"
+    },
+    {
+     "path": "work\\u004\\logs\\sp_bootstrap_probe.txt",
+     "exists": true,
+     "bytes": 19332,
+     "sha256": "a4600dbebf7bc8576620208c446375c4423bc6f71b942a3189f2a31254e7672d"
+    },
+    {
+     "path": "work\\u004\\logs\\static_claims.txt",
+     "exists": true,
+     "bytes": 4386,
+     "sha256": "b5844799cd6e457c36426ebd6d4f0225ead4211b17d72764bb3725198dd36ce5"
+    },
+    {
+     "path": "work\\u009\\oracle_frozen.md",
+     "exists": true,
+     "bytes": 6168,
+     "sha256": "00b32c11e0c6bf6a428f30da45b71be5d60ed57033c1f82ca4f062c07c9c37f5"
+    },
+    {
+     "path": "work\\u009\\oracle_freeze_record.txt",
+     "exists": true,
+     "bytes": 203,
+     "sha256": "470f3bf92dce5799ecdbbb13050db428065d448aab10e536b86175e7c4256132"
+    },
+    {
+     "path": "work\\u009\\logs\\attempt1_inert\\AC4Coop_build_19756.log",
+     "exists": true,
+     "bytes": 388,
+     "sha256": "363eb0437c1ce6df65a756acafc142d951665cd9c222616a332a5cd160eb12f9"
+    },
+    {
+     "path": "work\\u009\\logs\\attempt1_inert\\CommunityPatches.log",
+     "exists": true,
+     "bytes": 2790,
+     "sha256": "e97c595aa9a3535816ec297824423e1058e6c9d34042c43ff2964ea2dc163329"
+    },
+    {
+     "path": "work\\u009\\logs\\attempt1_inert\\phase1_log_19756.txt",
+     "exists": true,
+     "bytes": 266,
+     "sha256": "7e20d1cce36cf588b40cfbb811ef2abb8b99b9914fc975e3db924003c01e996c"
+    },
+    {
+     "path": "work\\u009\\logs\\frame_step1.txt",
+     "exists": true,
+     "bytes": 158,
+     "sha256": "eb804cd129f996524dbad804ec5761435e956e446a7ae2c20fccf3b023971b36"
+    },
+    {
+     "path": "work\\u009\\logs\\frame_step2.txt",
+     "exists": true,
+     "bytes": 170,
+     "sha256": "8fd8787ce9ac7981d2b4bffb370930303a733a56cd60b41054f5d52ad14e90ba"
+    },
+    {
+     "path": "work\\u009\\logs\\frame_step3_8s.txt",
+     "exists": true,
+     "bytes": 166,
+     "sha256": "a43df40eff7984e411410054c210940f63f109fdcf6e9e156af1273f27fd717b"
+    },
+    {
+     "path": "work\\u009\\logs\\frame_step3b.txt",
+     "exists": true,
+     "bytes": 170,
+     "sha256": "35ccfad14e0e2f9a18d1cd6a6220682fb82b7c4adf51fea3c38e379cf0dbe935"
+    },
+    {
+     "path": "work\\u009\\logs\\frame_step4.txt",
+     "exists": true,
+     "bytes": 190,
+     "sha256": "69ddb52f499a03776fc7012188fcb23e6a7bb4d37d08eee0092a7c35e088c022"
+    },
+    {
+     "path": "work\\u009\\logs\\launch_time.txt",
+     "exists": true,
+     "bytes": 35,
+     "sha256": "e0bfeda8bf7ce9f62f40e40e08b080c6b555319e7f171258227c3d8d1b93c4f2"
+    },
+    {
+     "path": "work\\u009\\logs\\make_sandbox.txt",
+     "exists": true,
+     "bytes": 2468,
+     "sha256": "08ac11811e531d5a29c0d7690062b8ba611feb8149995d4b318472761c563c63"
+    },
+    {
+     "path": "work\\u009\\logs\\pilot_boot.txt",
+     "exists": true,
+     "bytes": 324,
+     "sha256": "a754a6145d6bbb47ffffe63b29bdb0ee162c9248de51af0bc2138a762886ae92"
+    },
+    {
+     "path": "work\\u009\\logs\\pilot_status_e2_40s.txt",
+     "exists": true,
+     "bytes": 512,
+     "sha256": "47161f8ee3addc036caafed3d5ef4d73f19be7823a1e65b97406e52425a49d79"
+    },
+    {
+     "path": "work\\u009\\logs\\pilot_status_initial.txt",
+     "exists": true,
+     "bytes": 1084,
+     "sha256": "2fb2a82d351c36cf1dd0c39754eeba65c49a06857c818ef8a70cad6d6adee244"
+    },
+    {
+     "path": "work\\u009\\logs\\run\\AC4Coop_build_15264.log",
+     "exists": true,
+     "bytes": 335,
+     "sha256": "bebcb16c2362d2fd682517301be56714708010d8ae3c71cf6b693234fff277cc"
+    },
+    {
+     "path": "work\\u009\\logs\\run\\build-provenance.txt",
+     "exists": true,
+     "bytes": 507,
+     "sha256": "735148f54b998af52f373fb49d5f20f6b20f39f5b2ccd3f7e810f0b27e2b8bc0"
+    },
+    {
+     "path": "work\\u009\\logs\\run\\CommunityPatches.log",
+     "exists": true,
+     "bytes": 5955,
+     "sha256": "aefed3c70e46e695bfbed935264a764d160bd4ed4b5803e68708b00a34ad5ec3"
+    },
+    {
+     "path": "work\\u009\\logs\\run\\phase1_log_15264.txt",
+     "exists": true,
+     "bytes": 260136,
+     "sha256": "ad1dfd955d72c71ac60e4adba2b8c644d4d1e63a7a4e3852b4bffb6c872b5529"
+    },
+    {
+     "path": "work\\u009\\logs\\run2\\AC4Coop_build_19924.log",
+     "exists": true,
+     "bytes": 335,
+     "sha256": "822453d25a26a15ff21db2186ef2a24643759f77d968a73f6334e02c5922a6e0"
+    },
+    {
+     "path": "work\\u009\\logs\\run2\\CommunityPatches.log",
+     "exists": true,
+     "bytes": 4945,
+     "sha256": "e5f920d75b673035cef3a5409ab961111c3556389eabfc203361a85cd0aa43b7"
+    },
+    {
+     "path": "work\\u009\\logs\\run2\\phase1_log_19924.txt",
+     "exists": true,
+     "bytes": 251703,
+     "sha256": "722a0cb4917f9d9df7ff222518383f05a56a4c363ab0b86ece8da2f4da6b0050"
+    },
+    {
+     "path": "work\\u009\\logs\\run2_console.txt",
+     "exists": true,
+     "bytes": 1369,
+     "sha256": "b91127e62802b7b0e885856c0bc04cbb74f62771d44fc63949a4c7561e8bf54f"
+    },
+    {
+     "path": "work\\u009\\logs\\run2_wrapper.txt",
+     "exists": true,
+     "bytes": 2740,
+     "sha256": "22edb9836cee1ae0503ac1125f2d1244635a99a681ec8b42829eed12e193ed1f"
+    },
+    {
+     "path": "work\\u009\\logs\\status_after_map_close.txt",
+     "exists": true,
+     "bytes": 528,
+     "sha256": "539775148c24adcee437c27fe06b6bf30bcda8dfe990348510e28561a289b3b0"
+    },
+    {
+     "path": "work\\u009\\logs\\status_after_travel.txt",
+     "exists": true,
+     "bytes": 528,
+     "sha256": "cb796dc2a740a7551d6d322cebb9ee95781dba3af1103719f9e08950908e0878"
+    },
+    {
+     "path": "work\\u009\\logs\\status_inworld.txt",
+     "exists": true,
+     "bytes": 540,
+     "sha256": "47c5587cc99f6e50e6b553300fed1dc44fb26e381d116ec0c4e039fc10c54bc3"
+    },
+    {
+     "path": "work\\u009\\logs\\status_map_open.txt",
+     "exists": true,
+     "bytes": 534,
+     "sha256": "ff72b03c514b328d2e3e4e5ddc5afa4de53daf25e4a3339aa4ca4a0aa9ed838b"
+    },
+    {
+     "path": "work\\u009\\logs\\status_map_open_2.txt",
+     "exists": true,
+     "bytes": 534,
+     "sha256": "46b1683f5e196170d37489b0ac3ec017d102427b02fe8ba4b696bef26645d3f8"
+    },
+    {
+     "path": "work\\u009\\logs\\status_stability_check.txt",
+     "exists": true,
+     "bytes": 536,
+     "sha256": "21a5323245744e294bdd8a9d7440f8a622557ad1bd28fa2e07dd5706f10d3d17"
+    },
+    {
+     "path": "work\\u009\\logs\\tap_b_close_map.txt",
+     "exists": true,
+     "bytes": 40,
+     "sha256": "04da363488b4621c4fb77b17254ba595fbb2dfa071efa0137e8dbbebaf50318c"
+    },
+    {
+     "path": "work\\u009\\logs\\tap_back.txt",
+     "exists": true,
+     "bytes": 46,
+     "sha256": "4fb49a28e0f8c4d9d6adc5de93fd7f036520c4507c875d884ac6b7e0174c319a"
+    },
+    {
+     "path": "work\\u009\\logs\\travel_goref_cmd.txt",
+     "exists": true,
+     "bytes": 72,
+     "sha256": "20f771ad3156cb736b5cdeae4e16f3ab878c56a92cdafde110d1004b33ea99e0"
+    },
+    {
+     "path": "work\\u009\\logs\\travel_goref_time.txt",
+     "exists": true,
+     "bytes": 35,
+     "sha256": "ae8eb4f1d85133b7f85b50e6d9f55abc15cc2222b2b0fc9bf7e9e34693c72267"
+    },
+    {
+     "path": "work\\u009\\logs\\travel_list_cmd.txt",
+     "exists": true,
+     "bytes": 50,
+     "sha256": "1edeecbcee51151eff400c81c8e45e1c9ddc00059f21292365945889ece38237"
+    },
+    {
+     "path": "work\\u009\\shots\\step1_inworld.png",
+     "exists": true,
+     "bytes": 1030621,
+     "sha256": "15bf105d9a07c004c9b786dc5034a9aa3c8d4f58edcdd372ba5ab2f701b83d98"
+    },
+    {
+     "path": "work\\u009\\shots\\step2_ownmap_loaded.png",
+     "exists": true,
+     "bytes": 1061684,
+     "sha256": "7571a2f342521a1b035fe363261f6e8f8e1224f794f2e136138f5589d2d95216"
+    },
+    {
+     "path": "work\\u009\\shots\\step3_map_back_8s.png",
+     "exists": true,
+     "bytes": 416981,
+     "sha256": "5ee68f64068f9165d13a60879d534d7f0f8e80283f00fb4f344f29bdce0850c5"
+    },
+    {
+     "path": "work\\u009\\shots\\step3b_map_open_15s.png",
+     "exists": true,
+     "bytes": 411340,
+     "sha256": "24f9c043e3820600e36765e1c7644ec9c541927b59395de49583406b7fdf06f5"
+    },
+    {
+     "path": "work\\u009\\shots\\step4_inworld_after_map_close.png",
+     "exists": true,
+     "bytes": 986657,
+     "sha256": "1169b6c5820407fab9b5f14c6d0f580d5b0e0c552f3ba08d9f13b3b0dea0f12b"
+    },
+    {
+     "path": "work\\u009\\shots\\step5_run2_ownmap.png",
+     "exists": true,
+     "bytes": 1083439,
+     "sha256": "7ae04960eee1a8de6fdc554e80685b40c306bb01158cd0926497f251a3aa232c"
+    },
+    {
+     "path": "work\\u009\\e1_pre_launch.txt",
+     "exists": true,
+     "bytes": 3458,
+     "sha256": "7cff0f8a20e9bed25e688e5b6d8b7be73eb2deb054dbeef5f8c335d2bcc74864"
+    },
+    {
+     "path": "work\\u009\\e1_post_run.txt",
+     "exists": true,
+     "bytes": 3458,
+     "sha256": "11a274f10b51c22e879a2677353f3b3e93b5d7aed454d61dbc5a837d5f13a718"
+    },
+    {
+     "path": "work\\u009\\e1_post_run2.txt",
+     "exists": true,
+     "bytes": 3458,
+     "sha256": "ba5625e1f9b66687afdc77ce53ce9bba304e1c6fada322b21dd7d902196b756e"
+    },
+    {
+     "path": "work\\u009\\e1_hardlink_and_sandbox.txt",
+     "exists": true,
+     "bytes": 1098,
+     "sha256": "769bad65d47837866241643321b5cb0d6f37b82928750efbc929dad749f49285"
+    },
+    {
+     "path": "extracted\\ownmap\\manifest.json",
+     "exists": true,
+     "bytes": 4254,
+     "sha256": "df331361fe0c435d261453844bf7983a1e94be8d1b06df060f0f4aa3b7ddc333"
+    },
+    {
+     "path": "extracted\\ownmap\\Mods\\MapCreatorMap\\DataPC_MapCreatorMap.forge",
+     "exists": true,
+     "bytes": 738689024,
+     "sha256": "1ddf0ac27a09825bd02a82868af46a382efff6cc51094a3e06f3bd8a98f46231"
+    }
+   ]
+  }
+ },
+ "fresh_verifier_runs": [
+  {
+   "task": "U-001",
+   "verifier": "tools/population/verify_population.py",
+   "command": "python -I -B tools/population/verify_population.py",
+   "log": "work/u005/logs/u001_verify_population.txt",
+   "exit_code": 0,
+   "outcome": "RESULT: PASS; 33 witnesses / 81 quoted ranges verified; 5/5 tamper mutations detected",
+   "note": "fresh run 2026-12-19, elapsed 10.84 s"
+  },
+  {
+   "task": "U-002",
+   "verifier": "tools/mission/verify_mission.py",
+   "command": "python -I -B tools/mission/verify_mission.py",
+   "log": "work/u005/logs/u002_verify_mission.txt",
+   "exit_code": 0,
+   "outcome": "checks: 20 passed, 0 failed; RESULT: PASS",
+   "note": "elapsed 4.22 s"
+  },
+  {
+   "task": "U-003",
+   "verifier": "tools/closure/verify_closure.py",
+   "command": "python -I -B tools/closure/verify_closure.py --negative-test",
+   "log": "work/u005/logs/u003_verify_closure.txt",
+   "exit_code": 1,
+   "outcome": "checks: 8 passed, 3 failed; RESULT: FAIL (all 3 failures are the editor-audit section pinned to pre-U-006 ac4map binary 90cf984f.../old source lines; closure data/reconciliation/witness checks 8/8 PASS)",
+   "note": "expected drift after U-006 patched ac4map; verifier not modified by U-005; negative-test phase not reached"
+  },
+  {
+   "task": "U-004",
+   "verifier": "tools/u004/verify_static_claims.py",
+   "command": "python -I -B tools/u004/verify_static_claims.py",
+   "log": "work/u005/logs/u004_verify_static_claims.txt",
+   "exit_code": 0,
+   "outcome": "checks: 27 passed, 0 failed; RESULT: PASS",
+   "note": "elapsed 2.91 s"
+  },
+  {
+   "task": "U-006",
+   "verifier": "tools/u006/v26_oracle.py",
+   "command": "python -I -B tools/u006/v26_oracle.py",
+   "log": "work/u005/logs/u006_v26_oracle.txt",
+   "exit_code": 0,
+   "outcome": "checks: 30 total, 0 failed -> RESULT: PASS (incl. +5.0 x-shift tamper self-test and v27 controls)",
+   "note": "elapsed 20.73 s; current ac4map binary sha 82d24b2e...ec0d == U-006 recorded"
+  },
+  {
+   "task": "U-006",
+   "verifier": "tools/u006/v26_write_guard.py",
+   "command": "python -I -B tools/u006/v26_write_guard.py",
+   "log": "work/u005/logs/u006_v26_write_guard.txt",
+   "exit_code": 0,
+   "outcome": "checks: 9 total, 0 failed -> RESULT: PASS (repack/verify-repack/move/apply/build-mod/sibling-check refuse v26 rc 2, no files)",
+   "note": "elapsed 2.26 s"
+  },
+  {
+   "task": "U-007",
+   "verifier": "tools/converter/verify_converter_analysis.py",
+   "command": "python -I -B tools/converter/verify_converter_analysis.py",
+   "log": "work/u005/logs/u007_verify_converter_analysis.txt",
+   "exit_code": 0,
+   "outcome": "checks passed: 23, failed: 0; 6/6 tamper mutations detected; RESULT: PASS",
+   "note": "elapsed 23.82 s"
+  },
+  {
+   "task": "U-008",
+   "verifier": "tools/ownmap/verify_ownmap.py",
+   "command": "python -I -B tools/ownmap/verify_ownmap.py --negative-test",
+   "log": "work/u005/logs/u008_verify_ownmap.txt",
+   "exit_code": 0,
+   "outcome": "checks: passed=44 failed=0; RESULT: PASS; negative self-test 4/4 detected",
+   "note": "elapsed 9.03 s"
+  },
+  {
+   "task": "U-008",
+   "verifier": "tools/ownmap/check_slot_forge.py",
+   "command": "python -I -B tools/ownmap/check_slot_forge.py extracted\\ownmap\\Mods\\MapCreatorMap\\DataPC_MapCreatorMap.forge",
+   "log": "work/u005/logs/u008_check_slot_forge.txt",
+   "exit_code": 0,
+   "outcome": "checks: passed=12 failed=0; RESULT: PASS",
+   "note": "elapsed 1.84 s"
+  }
+ ],
+ "independent_recheck_parts": {
+  "c1": {
+   "path": "work/u005/independent_c1.json",
+   "bytes": 8042,
+   "sha256": "c16f91c803908f1d9cd3e87570505229c5676a4808712531dc40a8e459335ee6",
+   "passed": 46,
+   "failed": 0,
+   "checks_total": 46,
+   "failed_checks": []
+  },
+  "c2": {
+   "path": "work/u005/independent_c2.json",
+   "bytes": 2681,
+   "sha256": "e4629a6b2dc929cb6eea07e46e29ccfb45d85db22c214bf797f32a9ffde2a3ff",
+   "passed": 10,
+   "failed": 0,
+   "checks_total": 10,
+   "failed_checks": []
+  },
+  "c3": {
+   "path": "work/u005/independent_c3.json",
+   "bytes": 3210,
+   "sha256": "97e800639b62a1b4b649f574e2560ff23015d0db57dfacd6d6c4cd1e1ec13247",
+   "passed": 11,
+   "failed": 0,
+   "checks_total": 11,
+   "failed_checks": []
+  },
+  "c4": {
+   "path": "work/u005/independent_c4.json",
+   "bytes": 2740,
+   "sha256": "a33f3050c56f53087b58d463d27830045fa0bdb111894e5bdda4dfb3bf93cbaa",
+   "passed": 13,
+   "failed": 1,
+   "checks_total": 14,
+   "failed_checks": [
+    "C4/U-004 report manifest: 10/10 listed evidence files exist with recorded bytes + sha256"
+   ]
+  }
+ },
+ "independent_recheck_logs": [
+  {
+   "path": "work/u005/logs/recheck_c1.txt",
+   "exists": true,
+   "bytes": 5712,
+   "sha256": "b544f006975d11de48267ef6e2036fa04347abbede2c089267d73ed0b7076a77"
+  },
+  {
+   "path": "work/u005/logs/recheck_c2.txt",
+   "exists": true,
+   "bytes": 2275,
+   "sha256": "1f81fdd0f812ee0b363eeaa9279e3078f8743b5244a012ee71e1d302a4b4d471"
+  },
+  {
+   "path": "work/u005/logs/recheck_c3.txt",
+   "exists": true,
+   "bytes": 2727,
+   "sha256": "2b3907a4ee0389cf683c4a5d49dfe6040053d51a79c4b42622acb52ea82c2f1a"
+  },
+  {
+   "path": "work/u005/logs/recheck_c4.txt",
+   "exists": true,
+   "bytes": 2167,
+   "sha256": "0d2c3c6665c2f3aeceb0f17fa8dc63d07ec9ac5d49644790167f2fa87c94c9a1"
+  },
+  {
+   "path": "work/u005/logs/recheck_inv.txt",
+   "exists": true,
+   "bytes": 1442,
+   "sha256": "847772c372182241cf79330e89b88928a59e77418bf5670953bb7e6869f87c81"
+  },
+  {
+   "path": "work/u005/logs/u001_verify_population.txt",
+   "exists": true,
+   "bytes": 2350,
+   "sha256": "58094ac295d72ad07133ac1e0cf57bb9ed0c3e23c84a8716b37530369a6c7842"
+  },
+  {
+   "path": "work/u005/logs/u002_verify_mission.txt",
+   "exists": true,
+   "bytes": 4770,
+   "sha256": "311b4e0d87821bf7d764d7abb4b5bba618e9551158153efbd41d0a9f0f684958"
+  },
+  {
+   "path": "work/u005/logs/u003_verify_closure.txt",
+   "exists": true,
+   "bytes": 3046,
+   "sha256": "4238c2c4bcd8050ea2e41b01b01fc61654fcdaf8ef6d1881bbde53ca003d61f1"
+  },
+  {
+   "path": "work/u005/logs/u004_verify_static_claims.txt",
+   "exists": true,
+   "bytes": 2350,
+   "sha256": "c103ff224be09d22a65a82ffe3252a1501d056768dd884f853dc3b26b7ec56af"
+  },
+  {
+   "path": "work/u005/logs/u006_v26_oracle.txt",
+   "exists": true,
+   "bytes": 3966,
+   "sha256": "30d35a99a8470d42a35a3ccf3d35c9e1bc3d47b7382ff4f249834e607415ab0a"
+  },
+  {
+   "path": "work/u005/logs/u006_v26_write_guard.txt",
+   "exists": true,
+   "bytes": 1697,
+   "sha256": "3a255f8388ae62a2563702483139f68b7c0595ef079cfa8e66f796fd3e4a89d6"
+  },
+  {
+   "path": "work/u005/logs/u007_verify_converter_analysis.txt",
+   "exists": true,
+   "bytes": 4214,
+   "sha256": "d7cc4cba7217f9b63303e4a8c2c751ab6aed7b5850e5e8cd60e960fb579149ec"
+  },
+  {
+   "path": "work/u005/logs/u008_check_slot_forge.txt",
+   "exists": true,
+   "bytes": 1402,
+   "sha256": "05a6b8a8f8cbc5ceb75f2d2728a9818c65a7f2fe640496a2ad81519cdb65c79d"
+  },
+  {
+   "path": "work/u005/logs/u008_verify_ownmap.txt",
+   "exists": true,
+   "bytes": 3782,
+   "sha256": "6c7c59b613ca15c6f98a04a58287930f1aad5c22dc8c0b757513da45f1160236"
+  },
+  {
+   "path": "work/u005/logs/u009_extra_checks.txt",
+   "exists": true,
+   "bytes": 4783,
+   "sha256": "a1a579ba9d37ce162c5975f9c730515442b68332a9a197a6467fefde42100c73"
+  }
+ ],
+ "author_report_discrepancies": [
+  {
+   "id": "D1",
+   "severity": "minor-manifest",
+   "where": "reports/U-004.md \u00a77 vs work/u004/logs/ac4map_v26_write_guard.txt",
+   "finding": "Report manifest lists 1,122 B sha256 7e59055a5294286cd30ebbacf4b74bf76a3f6d091c9017cf1330858542c6e210; actual file is 847 B sha256 a0a7586d069f197a3dc501c2051e5ef0393588f5f8bffda92abf7b2fd005dda2 (mtime 2026-12-19 06:09:28). Content still supports the claimed result: ac4map repack rc=2, 'v26 read-only: writing not supported', output_exists=False. Likely stale manifest row; other 9/10 U-004 manifest files match.",
+   "impact": "none on verdict (U-004 BLOCKED; claim independently re-verified by v26_write_guard fresh PASS)"
+  },
+  {
+   "id": "D2",
+   "severity": "verifier-drift",
+   "where": "tools/closure/verify_closure.py + extracted/closure/editor_audit.json vs current ac4map repo after U-006",
+   "finding": "Fresh run exits 1 with 3 failed checks: 18 quoted editor source lines no longer equal current source; editor_audit binary sha 90cf984f8716871d... (5,682,688 B) vs current 82d24b2e...ec0d (5,664,256 B); fresh ac4map entries on Charlestown now rc 0 (1077 entries) instead of rc 2 'truncated at 0x43?00000000'. Closure data/Wire checks 8/8 pass. Cause: U-006 patched ac4map for v26 read after U-003's addendum; U-003 report/verifier were not re-pinned.",
+   "impact": "Caveat on criterion 3 reproducibility; current editor handling is independently verified by fresh U-006 oracle 30/30 + write guard 9/9 + U-005 CLI checks. Not a weakened checker."
+  },
+  {
+   "id": "D3",
+   "severity": "doc-stale",
+   "where": "PROJECT.md line 24 vs T-011/U-001/U-002",
+   "finding": "PROJECT.md states each AC3MP archive holds '1 ContentPackage, 4 MissionRoots, ... ~1,056 GridCellDataBlocks (plus 12 TextureMapSpecs)'. Evidence: MSettlement has 0 MissionRoot, 0 ContentPackage, 0 TextureMapSpec, 1,067 GridCellDataBlock; Martinique has 0 MissionRoot, 0 ContentPackage, 0 TextureMapSpec, 1,070 GridCellDataBlock; only Charlestown/FortMathieu/Plantation have 4 MissionRoots + 1 ContentPackage + 12 TextureMapSpecs. U-001/U-002 reports and summaries are correct; PROJECT.md not updated.",
+   "impact": "none on criteria 1-2 (U-002 explicitly corrected it and was verified); PM may update PROJECT.md"
+  },
+  {
+   "id": "D4",
+   "severity": "cross-report-technical",
+   "where": "reports/U-002.md \u00a77 vs reports/U-007.md \u00a72.4",
+   "finding": "U-002 states enum width is source-dependent SP=3 B / MP=4 B and leaves 1 trailing 0x00 byte on all 100 MissionGroup records (1,409 partial records). U-007's reflection probe reports the v26 payloads match AC4MP class-info with 4-byte enums: mp4 all-samples-full 61/78 classes vs sp 12/78, MissionGroup exact 10/10 with no trailing byte, and explicitly calls U-002's 3-B rule contradicted; U-002 was not modified.",
+   "impact": "Does not break criterion 2 (which requires MissionRoot decoded or byte-characterized with explicit gaps and a PASS verifier; partial records are documented). Must be resolved before any Stage 1 mission conversion (WP3/WP5); U-007 probe is sample-based (17 entries, <=10 samples/class)."
+  },
+  {
+   "id": "D5",
+   "severity": "process-note",
+   "where": "reports/U-008.md \u00a73.2 / reports/U-009.md \u00a71.4",
+   "finding": "make_sandbox.ps1 omitted plugins\\known_builds.txt, so U-009 attempt 1 (PID 19756) had an inert ASI (pilot bridge unavailable); U-009 copied prior-art known_builds.txt inside the sandbox only and documented it; script not updated (out of U-009 allowed paths). U-D-006 adds this to oracle v2/Stage 1 prep.",
+   "impact": "Stage 0 functional runs unaffected after sandbox-only copy; Stage 1 needs the script fixed."
+  },
+  {
+   "id": "D6",
+   "severity": "doc-stale",
+   "where": "reports/U-003.md \u00a72/\u00a77 vs addendum \u00a78.7 / actual files",
+   "finding": "U-003 body lists extracted/closure 17 files 10,804,216 B and editor_audit.json 21,438 B; after the \u00a78 addendum editor_audit.json is 40,434 B and actual closure dir is 17 files 10,823,212 B. Addendum \u00a78.7 itself states the regenerated 40,434 B value.",
+   "impact": "none; use addendum/actual inventory."
+  }
+ ],
+ "project_inventory": {
+  "extracted_total": {
+   "files": 49,
+   "bytes": 819052987
+  },
+  "extracted_by_subdir": {
+   "closure": {
+    "files": 17,
+    "bytes": 10823212
+   },
+   "converter": {
+    "files": 7,
+    "bytes": 532098
+   },
+   "mission": {
+    "files": 10,
+    "bytes": 2208407
+   },
+   "ownmap": {
+    "files": 3,
+    "bytes": 738698542
+   },
+   "population": {
+    "files": 12,
+    "bytes": 66790728
+   }
+  },
+  "largest_file": {
+   "path": "extracted/ownmap/Mods/MapCreatorMap/DataPC_MapCreatorMap.forge",
+   "bytes": 738689024,
+   "sha256": "1ddf0ac27a09825bd02a82868af46a382efff6cc51094a3e06f3bd8a98f46231"
+  },
+  "work_total": {
+   "files": 717,
+   "bytes": 787983456
+  },
+  "work_by_task": {
+   "u001": {
+    "files": 162,
+    "bytes": 149450070
+   },
+   "u002": {
+    "files": 30,
+    "bytes": 890297
+   },
+   "u003": {
+    "files": 45,
+    "bytes": 109538898
+   },
+   "u004": {
+    "files": 217,
+    "bytes": 131478514
+   },
+   "u005": {
+    "files": 24,
+    "bytes": 363011
+   },
+   "u006": {
+    "files": 100,
+    "bytes": 9528347
+   },
+   "u007": {
+    "files": 61,
+    "bytes": 380307612
+   },
+   "u008": {
+    "files": 31,
+    "bytes": 877939
+   },
+   "u009": {
+    "files": 47,
+    "bytes": 5548768
+   }
+  },
+  "tools_total": {
+   "files": 51,
+   "bytes": 783780
+  },
+  "reports_total": {
+   "files": 10,
+   "bytes": 420195
+  },
+  "reports": [
+   {
+    "path": "reports/U-001.md",
+    "bytes": 42043,
+    "sha256": "b6a8f8480e2da48489493e663ded463cb6c38b6dfa300f226f6c0f03ba227e20"
+   },
+   {
+    "path": "reports/U-002.md",
+    "bytes": 21482,
+    "sha256": "02f94a261ea53c155def5a69927299b2583d71d8c7e3a14806b98a7b924910ee"
+   },
+   {
+    "path": "reports/U-003.md",
+    "bytes": 45731,
+    "sha256": "677c33c5380bdd0b6fbf6ff06dfcda57c21f7704a195ab0f8fe5539d185b0908"
+   },
+   {
+    "path": "reports/U-004.md",
+    "bytes": 26844,
+    "sha256": "e1a90addc3f2ea5539bfa97fb2a4864f7a931dbe17d150596456cab2a08b5290"
+   },
+   {
+    "path": "reports/U-006.md",
+    "bytes": 19823,
+    "sha256": "96f666c650699101d98901010d4a86a53687b37bc684b2d78ac4d85b196b4f73"
+   },
+   {
+    "path": "reports/U-007.md",
+    "bytes": 40126,
+    "sha256": "25be0933a17a95fc6770915be1e7976f0717319025b8d07283428d2ac7883e0f"
+   },
+   {
+    "path": "reports/U-008.md",
+    "bytes": 57263,
+    "sha256": "7413e2c6263dbbcca0383e6075f21d9e13d80f5d332e18cce5cc791ccc66534d"
+   },
+   {
+    "path": "reports/U-009.md",
+    "bytes": 31369,
+    "sha256": "c6dd05ed0c1b77fe349eab80cdf24743750078e2d583b8f2a099cf2180b83448"
+   }
+  ],
+  "tools_files": [
+   {
+    "path": "tools/closure/build_closure.py",
+    "bytes": 32536,
+    "sha256": "72d082bd48983e49301603f52a621d6dd310e512286353a8425edbc72530f138"
+   },
+   {
+    "path": "tools/closure/editor_audit.py",
+    "bytes": 23451,
+    "sha256": "7504e37a88715e82af71ce7f7fbde7afcf71974d3de4546d0dfa43c3521026b0"
+   },
+   {
+    "path": "tools/closure/lzo1x.py",
+    "bytes": 3949,
+    "sha256": "06d235d31fb776c5cef3c302e2ac56e09f5a202cedff24068b71ca4d338b1bf0"
+   },
+   {
+    "path": "tools/closure/rust/ref_scan/Cargo.lock",
+    "bytes": 453,
+    "sha256": "601397d80eba648824d489b408296d774828e8de76f7e33f0f11eafa981f3557"
+   },
+   {
+    "path": "tools/closure/rust/ref_scan/Cargo.toml",
+    "bytes": 390,
+    "sha256": "3101c50354fcdbc0e53093520e29904b27f42f9322d0605828be98eafb8fc3d0"
+   },
+   {
+    "path": "tools/closure/rust/ref_scan/src/main.rs",
+    "bytes": 12140,
+    "sha256": "1221d424b3e89b450dd65c406dbaaf3809bc4a003cc8ef1be0395bde794945f6"
+   },
+   {
+    "path": "tools/closure/v26_reader.py",
+    "bytes": 4451,
+    "sha256": "d32253c27f098d47901648aa95cf45aec8bb53c21862a4839674715810874e2f"
+   },
+   {
+    "path": "tools/closure/verify_closure.py",
+    "bytes": 18539,
+    "sha256": "8443e73faf6f6a8fa0f33caf93ca2db16cd9ee862ef9398e13f33927568de3ef"
+   },
+   {
+    "path": "tools/converter/build_converter_analysis.py",
+    "bytes": 57377,
+    "sha256": "408f976ebfa83dfde368f1d536cc056f6a70cdf31196c12e511bdefacdd8ed72"
+   },
+   {
+    "path": "tools/converter/run_prototype.py",
+    "bytes": 10034,
+    "sha256": "7866d05377eaeb12f321207cf4643b2a4c7a1e8e099db791543038a38adac0fe"
+   },
+   {
+    "path": "tools/converter/v26_to_v27_container.py",
+    "bytes": 19451,
+    "sha256": "edf74a4a91217605d6c76c9a9a150e9afb59f1516df40a3b2876d8d5e7e516f2"
+   },
+   {
+    "path": "tools/converter/verify_converter_analysis.py",
+    "bytes": 50787,
+    "sha256": "aa2123a5a5b37273c97a0249d1c4782c5284bd0f9321ab538f3f4ea20f52b954"
+   },
+   {
+    "path": "tools/mission/domino_lib.py",
+    "bytes": 17791,
+    "sha256": "3ec01b4c86d19450ed08c496d25e966ed273225e4ee781263af0ab48b639998d"
+   },
+   {
+    "path": "tools/mission/extract_mission.py",
+    "bytes": 33888,
+    "sha256": "98bef36d4f73bc5cfec483851458778891fc647b081c5783f5c5a82eb12e499b"
+   },
+   {
+    "path": "tools/mission/forge_probe.py",
+    "bytes": 15171,
+    "sha256": "3b3ebb37427aa599174bd4d015c8a2d7c2d276c1ff7641367efa184c199e5bb4"
+   },
+   {
+    "path": "tools/mission/forge_v26_payload.py",
+    "bytes": 4024,
+    "sha256": "a80fc323aa4c8533b58a8fc0b7f410bc3aacf3f7112e78675ff29db086cac0b0"
+   },
+   {
+    "path": "tools/mission/lzo1x.py",
+    "bytes": 3949,
+    "sha256": "06d235d31fb776c5cef3c302e2ac56e09f5a202cedff24068b71ca4d338b1bf0"
+   },
+   {
+    "path": "tools/mission/mission_lib.py",
+    "bytes": 8412,
+    "sha256": "0846eee80780753a46945d8a3e479b0ed5e78ae1b057b9f00d1c4b0c47f9672a"
+   },
+   {
+    "path": "tools/mission/verify_mission.py",
+    "bytes": 14472,
+    "sha256": "6570ea7f25a62c1bdb91a03a85eeba7e6daaf90e9d39713b32410d4c285eb498"
+   },
+   {
+    "path": "tools/ownmap/check_slot_forge.py",
+    "bytes": 9303,
+    "sha256": "396084e3f252c1a969c86b4a6697a1ae2b028f81f6e4355ad0dd552b81a4a5fe"
+   },
+   {
+    "path": "tools/ownmap/forge_v27.py",
+    "bytes": 6316,
+    "sha256": "1bb17f3b699c677fee1bf3c61016cfbf1616d8060a7cd7d56a9951ea7d132de5"
+   },
+   {
+    "path": "tools/ownmap/lzo1x.py",
+    "bytes": 3949,
+    "sha256": "06d235d31fb776c5cef3c302e2ac56e09f5a202cedff24068b71ca4d338b1bf0"
+   },
+   {
+    "path": "tools/ownmap/make_sandbox.ps1",
+    "bytes": 8307,
+    "sha256": "e3d7344106445bb3d1d5ddc869178f5f890a410c6f878249c152622f3aa32353"
+   },
+   {
+    "path": "tools/ownmap/verify_ownmap.py",
+    "bytes": 31056,
+    "sha256": "856872bf81e1a7126b5a6ac313e70dba6f067923452755c87fc0ffdd83e33b77"
+   },
+   {
+    "path": "tools/population/extract_population.py",
+    "bytes": 42752,
+    "sha256": "e10711be0c53109502d21561c1fabac4d8a0051a4a0c0d19685c42531fd67d2e"
+   },
+   {
+    "path": "tools/population/README.md",
+    "bytes": 2746,
+    "sha256": "3544ef60800253688f6237618f05b0416bd8845db5ab4894f0af530367372cc3"
+   },
+   {
+    "path": "tools/population/rust/pop_probe/Cargo.lock",
+    "bytes": 454,
+    "sha256": "c9ec6b8af15465d56dd87082e8f5ca0238ad8642dc9c5a1a8b4fa16d5ef43b40"
+   },
+   {
+    "path": "tools/population/rust/pop_probe/Cargo.toml",
+    "bytes": 327,
+    "sha256": "b88cab8207b64b46d5fe5dcaffba29cd00e848d369a0ed8bf0bdb5b3aa87be07"
+   },
+   {
+    "path": "tools/population/rust/pop_probe/src/main.rs",
+    "bytes": 32460,
+    "sha256": "6c3e481221350b8d4048b19f4237ff91b0666fdbfe2eab91d30f506978bbaf3e"
+   },
+   {
+    "path": "tools/population/verify_population.py",
+    "bytes": 52182,
+    "sha256": "94f099c4c65b50177dcfdd043ce006ff610284331dc7455028622b3437890b4d"
+   },
+   {
+    "path": "tools/u004/exe_paths_context.py",
+    "bytes": 1078,
+    "sha256": "ceadd10c40d47f4b80614226d3287d385693de2f07b62e3fb50d035cac76ad27"
+   },
+   {
+    "path": "tools/u004/exe_strings_probe.py",
+    "bytes": 1505,
+    "sha256": "97f258097441a17ba6f99b5ce129c19c9d937710f723936c5f082fa884ba09b2"
+   },
+   {
+    "path": "tools/u004/rs/bootprobe/Cargo.lock",
+    "bytes": 3035,
+    "sha256": "d9d1416911b62df7ce1ec855a4dc07eb002151db0cbc0edcf08a2b9785bd4cd1"
+   },
+   {
+    "path": "tools/u004/rs/bootprobe/Cargo.toml",
+    "bytes": 167,
+    "sha256": "ae68f53ab37e02141a35fdd47137a8a5ef8416b77f76103338c9016e76355b52"
+   },
+   {
+    "path": "tools/u004/rs/bootprobe/src/main.rs",
+    "bytes": 3091,
+    "sha256": "7c042467f5ed00852e13c37a3d161ecc8d85c4b7bd87074066d0cfd89cd2cff8"
+   },
+   {
+    "path": "tools/u004/verify_static_claims.py",
+    "bytes": 6092,
+    "sha256": "fee195ba958c974d9821e6bde3d7aaa2a2da3e4aa2347c300a2c2c6f86f4c479"
+   },
+   {
+    "path": "tools/u006/compare_entities.py",
+    "bytes": 7469,
+    "sha256": "7abdab7eee9c1f63b1d07f5318356e93d28caf49a46e99f95b014cd721c19ca4"
+   },
+   {
+    "path": "tools/u006/v26_oracle.py",
+    "bytes": 16436,
+    "sha256": "7026fc4cc8a6f227d20e7a225792d22ccc9c7ee42ca17fcc406a8dfc3abd2569"
+   },
+   {
+    "path": "tools/u006/v26_write_guard.py",
+    "bytes": 4949,
+    "sha256": "743bf1cb4faf0709278366fa9fce22bef6ef42957c59cebf1d9995fbc8d3d38d"
+   },
+   {
+    "path": "tools/u009/check_e1.ps1",
+    "bytes": 3293,
+    "sha256": "837635212986831d3607f85ec19847f841693008763f9e556a621f05977bf7dd"
+   },
+   {
+    "path": "tools/u009/run_exit_check.ps1",
+    "bytes": 2732,
+    "sha256": "4568e370256f5a34ab34db1809406290080ea1c7709debe0a12312229af714c5"
+   }
+  ],
+  "extracted_files": [
+   {
+    "path": "extracted/closure/archives_resolution.tsv",
+    "bytes": 2262,
+    "sha256": "cbd553fc507284ac53f06cc0618ae2098762287dc056a4ae4d408183a2531aeb"
+   },
+   {
+    "path": "extracted/closure/closure_summary.json",
+    "bytes": 52404,
+    "sha256": "40148a248ed473def510c9e8ed7cf72f49823ce615bbeee06c7a24d4e1b03ce6"
+   },
+   {
+    "path": "extracted/closure/closure_summary.tsv",
+    "bytes": 2563,
+    "sha256": "4e8a1b7c88a41b5ae505e6178cc54c3ea17e1f0d59fb3c966eeff86bdbc32ff8"
+   },
+   {
+    "path": "extracted/closure/editor_audit.json",
+    "bytes": 40434,
+    "sha256": "0478eca39ca5caf788c8272db85595e7093afbf67b561cb6f547efa2bc62b1e8"
+   },
+   {
+    "path": "extracted/closure/entry_types.tsv",
+    "bytes": 2212,
+    "sha256": "4f619bc75bd328a281aa296fb502b54775001a4fdd862af3b8d77e97b3c71add"
+   },
+   {
+    "path": "extracted/closure/maps/Charlestown_refs.tsv",
+    "bytes": 2457946,
+    "sha256": "71f45bd5925cd04e04cb61a08304aab674ab48c9a592b35be7dc5beb6b1a0e89"
+   },
+   {
+    "path": "extracted/closure/maps/Charlestown_unresolved.tsv",
+    "bytes": 120,
+    "sha256": "45ee14892e9464cb82f55a2130f418bed464fbde546cc839e93d4b7a31002f63"
+   },
+   {
+    "path": "extracted/closure/maps/FortMathieu_refs.tsv",
+    "bytes": 1915786,
+    "sha256": "f82425b13a3bf3fd5bde8ba3c6b29c7d955c345b30847a6d03b07dcc395b4621"
+   },
+   {
+    "path": "extracted/closure/maps/FortMathieu_unresolved.tsv",
+    "bytes": 120,
+    "sha256": "45ee14892e9464cb82f55a2130f418bed464fbde546cc839e93d4b7a31002f63"
+   },
+   {
+    "path": "extracted/closure/maps/Martinique_refs.tsv",
+    "bytes": 1960870,
+    "sha256": "bd7cfb9a43133dc725445c953cd0bac4f38bf6212618b27ae0fa46d77abf3da8"
+   },
+   {
+    "path": "extracted/closure/maps/Martinique_unresolved.tsv",
+    "bytes": 120,
+    "sha256": "45ee14892e9464cb82f55a2130f418bed464fbde546cc839e93d4b7a31002f63"
+   },
+   {
+    "path": "extracted/closure/maps/MSettlement_refs.tsv",
+    "bytes": 2310107,
+    "sha256": "e0f249151d662093b9bc00c711f71e1461e08e02c047d18777c3d07c666e59dc"
+   },
+   {
+    "path": "extracted/closure/maps/MSettlement_unresolved.tsv",
+    "bytes": 120,
+    "sha256": "45ee14892e9464cb82f55a2130f418bed464fbde546cc839e93d4b7a31002f63"
+   },
+   {
+    "path": "extracted/closure/maps/Plantation_refs.tsv",
+    "bytes": 2067727,
+    "sha256": "efbf9a98a22493d30b3cdf8c154beab620a92ac15338e3bc84e7e1f101c45d13"
+   },
+   {
+    "path": "extracted/closure/maps/Plantation_unresolved.tsv",
+    "bytes": 120,
+    "sha256": "45ee14892e9464cb82f55a2130f418bed464fbde546cc839e93d4b7a31002f63"
+   },
+   {
+    "path": "extracted/closure/unresolved_all.tsv",
+    "bytes": 120,
+    "sha256": "45ee14892e9464cb82f55a2130f418bed464fbde546cc839e93d4b7a31002f63"
+   },
+   {
+    "path": "extracted/closure/witnesses.json",
+    "bytes": 10181,
+    "sha256": "256c6e7a5164cbb54a4e2a0835945508dc2cd221ae9274a4b34e6510eab225bf"
+   },
+   {
+    "path": "extracted/converter/compatibility_matrix.json",
+    "bytes": 204059,
+    "sha256": "15d64f628df7f24910a8cf7eb0073e3016fdf3f178e729dbafc2cbf0ddc6e0cb"
+   },
+   {
+    "path": "extracted/converter/compatibility_matrix.tsv",
+    "bytes": 37695,
+    "sha256": "518dd7aad8e6e7e63fd0645b0850d8ec772038717e15c2ca1d835e6ae504f0f2"
+   },
+   {
+    "path": "extracted/converter/format_diff_evidence.json",
+    "bytes": 27672,
+    "sha256": "e53bae9959cc86fe641246e8338d23f29354f43817780d54ad5800914f92ae9a"
+   },
+   {
+    "path": "extracted/converter/prototype_conversion_manifest.tsv",
+    "bytes": 241811,
+    "sha256": "82eb911d6cee659fc78c15390397142f6304d1b63119ceff07f2c067ed0bf432"
+   },
+   {
+    "path": "extracted/converter/prototype_conversion_stats.json",
+    "bytes": 1455,
+    "sha256": "7222e2da5edcca34886e54d8446a73c13645c46ec291ac83bdf0eee1e3b42a14"
+   },
+   {
+    "path": "extracted/converter/prototype_results.json",
+    "bytes": 6936,
+    "sha256": "06bf060dd20e37bedd4965d0a87c6f0700111f4f7b245f90d717cba7e3635c2e"
+   },
+   {
+    "path": "extracted/converter/work_packages.json",
+    "bytes": 12470,
+    "sha256": "068481411b198d4002514a980b1deef66f2f849cd4513ca2f6623e05e0d2efcb"
+   },
+   {
+    "path": "extracted/mission/mission_groups.json",
+    "bytes": 85310,
+    "sha256": "6dd1dba0adf74f3ebe05da1f0386626d12ee1b84b41eb2c1672c54d717140796"
+   },
+   {
+    "path": "extracted/mission/mission_groups.tsv",
+    "bytes": 104731,
+    "sha256": "b30914c24b4880cf5ed359a3f1ed5c4dc5f628ebd199a9727216b38edc96e57e"
+   },
+   {
+    "path": "extracted/mission/mission_roots.json",
+    "bytes": 821299,
+    "sha256": "a23cb71d630862338edac2027b50381cdddb0622ba77dd35f731484d41462652"
+   },
+   {
+    "path": "extracted/mission/mission_roots.tsv",
+    "bytes": 7670,
+    "sha256": "96c94ca41098019110eddca3f7ff939c987a3adda99e24ceb3f9af9d003ad93d"
+   },
+   {
+    "path": "extracted/mission/missions.tsv",
+    "bytes": 310668,
+    "sha256": "4562955280a55d8cc2eafae8699a44652490571b41863b043e72435ca5054672"
+   },
+   {
+    "path": "extracted/mission/README.md",
+    "bytes": 12371,
+    "sha256": "788337d87e6e489b457aa5a212b871e9bcf94cace9af00db2963c9340be2c7c4"
+   },
+   {
+    "path": "extracted/mission/records.tsv",
+    "bytes": 502557,
+    "sha256": "7389ad8e4bc0b0560f383d34b253e1e527a066bb110e2be93f09f47db2513096"
+   },
+   {
+    "path": "extracted/mission/summary.json",
+    "bytes": 5958,
+    "sha256": "d2e975e4ac50c788fc627200fa3639cceb2e2fc22732deb805ec4c929a0fea22"
+   },
+   {
+    "path": "extracted/mission/ui_strings.tsv",
+    "bytes": 352701,
+    "sha256": "57c7cc9e8f1403752b7b4854741bfeb5e1f0be4ce962f10c306b94e1bbe250ee"
+   },
+   {
+    "path": "extracted/mission/witnesses.json",
+    "bytes": 5142,
+    "sha256": "5d9f86c168ecb65741fbfeba8e6e57b507acb4a4fd9312ecc7f3dd1f863b8d57"
+   },
+   {
+    "path": "extracted/ownmap/manifest.json",
+    "bytes": 4254,
+    "sha256": "df331361fe0c435d261453844bf7983a1e94be8d1b06df060f0f4aa3b7ddc333"
+   },
+   {
+    "path": "extracted/ownmap/Mods/MapCreatorMap/DataPC_MapCreatorMap.forge",
+    "bytes": 738689024,
+    "sha256": "1ddf0ac27a09825bd02a82868af46a382efff6cc51094a3e06f3bd8a98f46231"
+   },
+   {
+    "path": "extracted/ownmap/README.md",
+    "bytes": 5264,
+    "sha256": "dd76e3a2a701a2d366e427d5838086b736e4b66617cf87c54ebb78329b0aeaa9"
+   },
+   {
+    "path": "extracted/population/ac3mp_population_Charlestown.json",
+    "bytes": 9544293,
+    "sha256": "4d1351525c4294ff72576054cbb50d0fe434fbb5d02b8b3ba57ead0a31f65e0c"
+   },
+   {
+    "path": "extracted/population/ac3mp_population_Charlestown.tsv",
+    "bytes": 4771146,
+    "sha256": "30399bed840f933b70752ba3312a1f73a4288f434d59134b5574e9f41ecde584"
+   },
+   {
+    "path": "extracted/population/ac3mp_population_FortMathieu.json",
+    "bytes": 7105455,
+    "sha256": "fe9009d2b96dd2969b9e069cf80fe8eb3783f168aef1f7d728377027bdb6a0df"
+   },
+   {
+    "path": "extracted/population/ac3mp_population_FortMathieu.tsv",
+    "bytes": 3419253,
+    "sha256": "c8096f8661ca22ed0ce7bfa85b7c6b454845fc65aebed5ed8f40e1e167145771"
+   },
+   {
+    "path": "extracted/population/ac3mp_population_Martinique.json",
+    "bytes": 10078564,
+    "sha256": "d75c254eb901bad16654b400a830e061712f6c26c3b08d3b0a03865a879715af"
+   },
+   {
+    "path": "extracted/population/ac3mp_population_Martinique.tsv",
+    "bytes": 5094024,
+    "sha256": "583eb4169d65f22e4a529ac1d6b6db192f9c59b9692eae0762cb60ef55d53db3"
+   },
+   {
+    "path": "extracted/population/ac3mp_population_MSettlement.json",
+    "bytes": 9580629,
+    "sha256": "ff5244a1e64cd593ccd7500bea617dc7da0e647e35ee6c6f67f5d35915a4da57"
+   },
+   {
+    "path": "extracted/population/ac3mp_population_MSettlement.tsv",
+    "bytes": 4782785,
+    "sha256": "67c64e8d7691f8edd40bf80ccde140d5a86fc1c5b084395d74c8b73cc88ce489"
+   },
+   {
+    "path": "extracted/population/ac3mp_population_Plantation.json",
+    "bytes": 8235869,
+    "sha256": "926111da0cdce32fecca70bc2b9eb742788939617394904e0f7d442b46d4d6eb"
+   },
+   {
+    "path": "extracted/population/ac3mp_population_Plantation.tsv",
+    "bytes": 4036312,
+    "sha256": "3999e6281ada6cbbcb50b00920f496e66c3aaf5f3c58cb6b5aaf7aabe0c54de4"
+   },
+   {
+    "path": "extracted/population/ac3mp_population_summary.json",
+    "bytes": 89476,
+    "sha256": "558cf374d445c4fb4b44b221a6dd47083377e6ca0a485a47d90e96bd4dde4efe"
+   },
+   {
+    "path": "extracted/population/ac3mp_witnesses.json",
+    "bytes": 52922,
+    "sha256": "48bec1ecca6a375bdbadc7096d441d717d28562f0de0b93bfad5e6dc91831659"
+   }
+  ],
+  "key_verifier_files": {
+   "tools/population/verify_population.py": {
+    "bytes": 52182,
+    "sha256": "94f099c4c65b50177dcfdd043ce006ff610284331dc7455028622b3437890b4d"
+   },
+   "tools/mission/verify_mission.py": {
+    "bytes": 14472,
+    "sha256": "6570ea7f25a62c1bdb91a03a85eeba7e6daaf90e9d39713b32410d4c285eb498"
+   },
+   "tools/closure/verify_closure.py": {
+    "bytes": 18539,
+    "sha256": "8443e73faf6f6a8fa0f33caf93ca2db16cd9ee862ef9398e13f33927568de3ef"
+   },
+   "tools/u006/v26_oracle.py": {
+    "bytes": 16436,
+    "sha256": "7026fc4cc8a6f227d20e7a225792d22ccc9c7ee42ca17fcc406a8dfc3abd2569"
+   },
+   "tools/u006/v26_write_guard.py": {
+    "bytes": 4949,
+    "sha256": "743bf1cb4faf0709278366fa9fce22bef6ef42957c59cebf1d9995fbc8d3d38d"
+   },
+   "tools/u004/verify_static_claims.py": {
+    "bytes": 6092,
+    "sha256": "fee195ba958c974d9821e6bde3d7aaa2a2da3e4aa2347c300a2c2c6f86f4c479"
+   },
+   "tools/converter/verify_converter_analysis.py": {
+    "bytes": 50787,
+    "sha256": "aa2123a5a5b37273c97a0249d1c4782c5284bd0f9321ab538f3f4ea20f52b954"
+   },
+   "tools/ownmap/verify_ownmap.py": {
+    "bytes": 31056,
+    "sha256": "856872bf81e1a7126b5a6ac313e70dba6f067923452755c87fc0ffdd83e33b77"
+   },
+   "tools/ownmap/check_slot_forge.py": {
+    "bytes": 9303,
+    "sha256": "396084e3f252c1a969c86b4a6697a1ae2b028f81f6e4355ad0dd552b81a4a5fe"
+   }
+  },
+  "git": {
+   "committed": false,
+   "note": "Project dir is untracked in parent repo D:\\Default Project (`?? projects/ac3-map-unlock/`); project .gitignore excludes extracted/ and work/; ac4map repo is clean at HEAD 79e89dc (U-006 edits committed by another session). No commits made by U-005."
+  },
+  "large_or_gitignored_outputs": [
+   "extracted/ (49 files, 819,052,987 B; gitignored) \u2014 includes 738,689,024 B own-map forge + 66.8 MB population TSV/JSON + 10.8 MB closure + 2.2 MB mission + 0.5 MB converter",
+   "work/ (per-task scratch/logs/build caches; gitignored) \u2014 largest: work/u007 ~380 MB (incl. 278,822,912 B container-only prototype forge + ac4map pinned copy), work/u001 ~149 MB (pop_probe target + decoded JSONL), work/u004 ~131 MB (bootprobe target), work/u003 ~110 MB (ref_scan target + records TSV)",
+   "external sandbox D:\\AC3MU-sandbox\\game retained outside project (removable with Remove-Item -Recurse -Force D:\\AC3MU-sandbox; retail untouched)",
+   "U-005 scratch/logs under work/u005/ and helper scripts under tools/u005/"
+  ]
+ },
+ "key_artifacts": {
+  "population_summary": {
+   "path": "extracted/population/ac3mp_population_summary.json",
+   "exists": true,
+   "bytes": 89476,
+   "sha256": "558cf374d445c4fb4b44b221a6dd47083377e6ca0a485a47d90e96bd4dde4efe"
+  },
+  "population_witnesses": {
+   "path": "extracted/population/ac3mp_witnesses.json",
+   "exists": true,
+   "bytes": 52922,
+   "sha256": "48bec1ecca6a375bdbadc7096d441d717d28562f0de0b93bfad5e6dc91831659"
+  },
+  "mission_summary": {
+   "path": "extracted/mission/summary.json",
+   "exists": true,
+   "bytes": 5958,
+   "sha256": "d2e975e4ac50c788fc627200fa3639cceb2e2fc22732deb805ec4c929a0fea22"
+  },
+  "mission_witnesses": {
+   "path": "extracted/mission/witnesses.json",
+   "exists": true,
+   "bytes": 5142,
+   "sha256": "5d9f86c168ecb65741fbfeba8e6e57b507acb4a4fd9312ecc7f3dd1f863b8d57"
+  },
+  "closure_summary": {
+   "path": "extracted/closure/closure_summary.json",
+   "exists": true,
+   "bytes": 52404,
+   "sha256": "40148a248ed473def510c9e8ed7cf72f49823ce615bbeee06c7a24d4e1b03ce6"
+  },
+  "closure_witnesses": {
+   "path": "extracted/closure/witnesses.json",
+   "exists": true,
+   "bytes": 10181,
+   "sha256": "256c6e7a5164cbb54a4e2a0835945508dc2cd221ae9274a4b34e6510eab225bf"
+  },
+  "editor_audit": {
+   "path": "extracted/closure/editor_audit.json",
+   "exists": true,
+   "bytes": 40434,
+   "sha256": "0478eca39ca5caf788c8272db85595e7093afbf67b561cb6f547efa2bc62b1e8"
+  },
+  "converter_matrix_tsv": {
+   "path": "extracted/converter/compatibility_matrix.tsv",
+   "exists": true,
+   "bytes": 37695,
+   "sha256": "518dd7aad8e6e7e63fd0645b0850d8ec772038717e15c2ca1d835e6ae504f0f2"
+  },
+  "converter_matrix_json": {
+   "path": "extracted/converter/compatibility_matrix.json",
+   "exists": true,
+   "bytes": 204059,
+   "sha256": "15d64f628df7f24910a8cf7eb0073e3016fdf3f178e729dbafc2cbf0ddc6e0cb"
+  },
+  "converter_work_packages": {
+   "path": "extracted/converter/work_packages.json",
+   "exists": true,
+   "bytes": 12470,
+   "sha256": "068481411b198d4002514a980b1deef66f2f849cd4513ca2f6623e05e0d2efcb"
+  },
+  "converter_format_diff_evidence": {
+   "path": "extracted/converter/format_diff_evidence.json",
+   "exists": true,
+   "bytes": 27672,
+   "sha256": "e53bae9959cc86fe641246e8338d23f29354f43817780d54ad5800914f92ae9a"
+  },
+  "converter_prototype_results": {
+   "path": "extracted/converter/prototype_results.json",
+   "exists": true,
+   "bytes": 6936,
+   "sha256": "06bf060dd20e37bedd4965d0a87c6f0700111f4f7b245f90d717cba7e3635c2e"
+  },
+  "converter_prototype_forge": {
+   "path": "work/u007/out/DataPC_AC3MP_Martinique.v27container.forge",
+   "exists": true,
+   "bytes": 278822912,
+   "sha256": "c08fdc07a740ce1003a22e299f6a7370dfcb2f45111b004da1f8766086b19d3e"
+  },
+  "ownmap_manifest": {
+   "path": "extracted/ownmap/manifest.json",
+   "exists": true,
+   "bytes": 4254,
+   "sha256": "df331361fe0c435d261453844bf7983a1e94be8d1b06df060f0f4aa3b7ddc333"
+  },
+  "ownmap_artifact": {
+   "path": "extracted/ownmap/Mods/MapCreatorMap/DataPC_MapCreatorMap.forge",
+   "exists": true,
+   "bytes": 738689024,
+   "sha256": "1ddf0ac27a09825bd02a82868af46a382efff6cc51094a3e06f3bd8a98f46231"
+  },
+  "u004_oracle_prewritten": {
+   "path": "work/u004/oracle_prewritten.md",
+   "exists": true,
+   "bytes": 6477,
+   "sha256": "0493e76f4843e7b6970cb51652a52bffc2189c7c2fca898bd5801563f7477e18"
+  },
+  "u004_write_guard_log_actual": {
+   "path": "work/u004/logs/ac4map_v26_write_guard.txt",
+   "exists": true,
+   "bytes": 847,
+   "sha256": "a0a7586d069f197a3dc501c2051e5ef0393588f5f8bffda92abf7b2fd005dda2"
+  },
+  "u009_oracle_frozen": {
+   "path": "work/u009/oracle_frozen.md",
+   "exists": true,
+   "bytes": 6168,
+   "sha256": "00b32c11e0c6bf6a428f30da45b71be5d60ed57033c1f82ca4f062c07c9c37f5"
+  },
+  "u009_freeze_record": {
+   "path": "work/u009/oracle_freeze_record.txt",
+   "exists": true,
+   "bytes": 203,
+   "sha256": "470f3bf92dce5799ecdbbb13050db428065d448aab10e536b86175e7c4256132"
+  },
+  "u009_run1_phase1_log": {
+   "path": "work/u009/logs/run/phase1_log_15264.txt",
+   "exists": true,
+   "bytes": 260136,
+   "sha256": "ad1dfd955d72c71ac60e4adba2b8c644d4d1e63a7a4e3852b4bffb6c872b5529"
+  },
+  "u009_run1_cp_log": {
+   "path": "work/u009/logs/run/CommunityPatches.log",
+   "exists": true,
+   "bytes": 5955,
+   "sha256": "aefed3c70e46e695bfbed935264a764d160bd4ed4b5803e68708b00a34ad5ec3"
+  },
+  "u009_run2_phase1_log": {
+   "path": "work/u009/logs/run2/phase1_log_19924.txt",
+   "exists": true,
+   "bytes": 251703,
+   "sha256": "722a0cb4917f9d9df7ff222518383f05a56a4c363ab0b86ece8da2f4da6b0050"
+  },
+  "u009_run2_cp_log": {
+   "path": "work/u009/logs/run2/CommunityPatches.log",
+   "exists": true,
+   "bytes": 4945,
+   "sha256": "e5f920d75b673035cef3a5409ab961111c3556389eabfc203361a85cd0aa43b7"
+  },
+  "u009_run2_console": {
+   "path": "work/u009/logs/run2_console.txt",
+   "exists": true,
+   "bytes": 1369,
+   "sha256": "b91127e62802b7b0e885856c0bc04cbb74f62771d44fc63949a4c7561e8bf54f"
+  },
+  "u009_make_sandbox_log": {
+   "path": "work/u009/logs/make_sandbox.txt",
+   "exists": true,
+   "bytes": 2468,
+   "sha256": "08ac11811e531d5a29c0d7690062b8ba611feb8149995d4b318472761c563c63"
+  },
+  "u009_e1_pre_launch": {
+   "path": "work/u009/e1_pre_launch.txt",
+   "exists": true,
+   "bytes": 3458,
+   "sha256": "7cff0f8a20e9bed25e688e5b6d8b7be73eb2deb054dbeef5f8c335d2bcc74864"
+  },
+  "u009_e1_post_run": {
+   "path": "work/u009/e1_post_run.txt",
+   "exists": true,
+   "bytes": 3458,
+   "sha256": "11a274f10b51c22e879a2677353f3b3e93b5d7aed454d61dbc5a837d5f13a718"
+  },
+  "u009_e1_post_run2": {
+   "path": "work/u009/e1_post_run2.txt",
+   "exists": true,
+   "bytes": 3458,
+   "sha256": "ba5625e1f9b66687afdc77ce53ce9bba304e1c6fada322b21dd7d902196b756e"
+  },
+  "ownmap_verifier": {
+   "path": "tools/ownmap/verify_ownmap.py",
+   "exists": true,
+   "bytes": 31056,
+   "sha256": "856872bf81e1a7126b5a6ac313e70dba6f067923452755c87fc0ffdd83e33b77"
+  },
+  "slot_checker": {
+   "path": "tools/ownmap/check_slot_forge.py",
+   "exists": true,
+   "bytes": 9303,
+   "sha256": "396084e3f252c1a969c86b4a6697a1ae2b028f81f6e4355ad0dd552b81a4a5fe"
+  },
+  "population_verifier": {
+   "path": "tools/population/verify_population.py",
+   "exists": true,
+   "bytes": 52182,
+   "sha256": "94f099c4c65b50177dcfdd043ce006ff610284331dc7455028622b3437890b4d"
+  },
+  "mission_verifier": {
+   "path": "tools/mission/verify_mission.py",
+   "exists": true,
+   "bytes": 14472,
+   "sha256": "6570ea7f25a62c1bdb91a03a85eeba7e6daaf90e9d39713b32410d4c285eb498"
+  },
+  "closure_verifier": {
+   "path": "tools/closure/verify_closure.py",
+   "exists": true,
+   "bytes": 18539,
+   "sha256": "8443e73faf6f6a8fa0f33caf93ca2db16cd9ee862ef9398e13f33927568de3ef"
+  },
+  "u006_oracle": {
+   "path": "tools/u006/v26_oracle.py",
+   "exists": true,
+   "bytes": 16436,
+   "sha256": "7026fc4cc8a6f227d20e7a225792d22ccc9c7ee42ca17fcc406a8dfc3abd2569"
+  },
+  "u006_write_guard": {
+   "path": "tools/u006/v26_write_guard.py",
+   "exists": true,
+   "bytes": 4949,
+   "sha256": "743bf1cb4faf0709278366fa9fce22bef6ef42957c59cebf1d9995fbc8d3d38d"
+  },
+  "u004_static_verifier": {
+   "path": "tools/u004/verify_static_claims.py",
+   "exists": true,
+   "bytes": 6092,
+   "sha256": "fee195ba958c974d9821e6bde3d7aaa2a2da3e4aa2347c300a2c2c6f86f4c479"
+  },
+  "converter_verifier": {
+   "path": "tools/converter/verify_converter_analysis.py",
+   "exists": true,
+   "bytes": 50787,
+   "sha256": "aa2123a5a5b37273c97a0249d1c4782c5284bd0f9321ab538f3f4ea20f52b954"
+  },
+  "ac4map_binary": {
+   "path": "D:\\Default Project\\projects\\assassins-creed\\ac4map\\target\\release\\ac4map.exe",
+   "exists": true,
+   "bytes": 5664256,
+   "sha256": "82d24b2e1e16a21934b01e90d2a6c9b78a4b3ab934a2dd9a2e9907d7d496ec0d",
+   "note": "current binary sha unchanged from U-006; repo HEAD 79e89dc clean"
+  },
+  "retail_AC4BFSP_exe": {
+   "path": "D:\\SteamLibrary\\steamapps\\common\\Assassin's Creed IV Black Flag\\AC4BFSP.exe",
+   "exists": true,
+   "bytes": 45056040,
+   "sha256": "bc11ad7924e1eca7363ee86aa3332c05386d0a05896c0b7370131daee9ab5150"
+  },
+  "retail_AC4BFMP_exe": {
+   "path": "D:\\SteamLibrary\\steamapps\\common\\Assassin's Creed IV Black Flag\\AC4BFMP.exe",
+   "exists": true,
+   "bytes": 30269344,
+   "sha256": "1aa1e505d953eb0f9657fe3e151854f97d403c05e3e21e6ff4c6ddc9307fc70a"
+  }
+ },
+ "u005_outputs": [
+  {
+   "path": "reports\\U-005.md",
+   "exists": true,
+   "bytes": 44621,
+   "sha256": "22c6a040f50572dba56d610a0e7039606bada108685a0a97931ddec522028893"
+  },
+  {
+   "path": "tools\\u005\\build_manifest.py",
+   "exists": true,
+   "bytes": 35927,
+   "sha256": "8045d42eeffbad3103d3aaa8c1c4a2d55791fa5be7f5c5f087fa0998590e2451"
+  },
+  {
+   "path": "tools\\u005\\recheck_all.py",
+   "exists": true,
+   "bytes": 63753,
+   "sha256": "73d04ba90d29f38ddbb74159806b646063d6ca70f6851a39264ab256c58611b4"
+  },
+  {
+   "path": "tools\\u005\\v26_independent.py",
+   "exists": true,
+   "bytes": 12161,
+   "sha256": "16f2e346c9df8fcb145105f8266476f21265ba57d3b5996e2d3715345082636a"
+  },
+  {
+   "path": "work\\u005\\independent_c1.json",
+   "exists": true,
+   "bytes": 8042,
+   "sha256": "c16f91c803908f1d9cd3e87570505229c5676a4808712531dc40a8e459335ee6"
+  },
+  {
+   "path": "work\\u005\\independent_c2.json",
+   "exists": true,
+   "bytes": 2681,
+   "sha256": "e4629a6b2dc929cb6eea07e46e29ccfb45d85db22c214bf797f32a9ffde2a3ff"
+  },
+  {
+   "path": "work\\u005\\independent_c3.json",
+   "exists": true,
+   "bytes": 3210,
+   "sha256": "97e800639b62a1b4b649f574e2560ff23015d0db57dfacd6d6c4cd1e1ec13247"
+  },
+  {
+   "path": "work\\u005\\independent_c4.json",
+   "exists": true,
+   "bytes": 2740,
+   "sha256": "a33f3050c56f53087b58d463d27830045fa0bdb111894e5bdda4dfb3bf93cbaa"
+  },
+  {
+   "path": "work\\u005\\independent_inv.json",
+   "exists": true,
+   "bytes": 1725,
+   "sha256": "050e7d189607f64b7a943047cd685895cea78ed2d75ba20d10fab040cb1ec563"
+  },
+  {
+   "path": "work\\u005\\inventory.json",
+   "exists": true,
+   "bytes": 18681,
+   "sha256": "173b562a3723ebe2d35d3a31177e252a0e66e403c6de56f9d4fee7d49ebb2217"
+  }
+ ],
+ "resume_steps": [
+  "1. User/PM chooses Plan B path after pause: converter core vertical slice (U-007 WP2+WP3 core placement subset + WP5 drops, ~5-8 d estimate) vs own-map rebuild (~5-8 d) vs both.",
+  "2. Fix owner-side tooling: add D:\\AC4-MAP\\game\\plugins\\known_builds.txt copy to tools/ownmap/make_sandbox.ps1; write oracle v2 file per U-D-006 (replace own-map-inapplicable E2 'overrides file' clause with '[ModPackages] Opened <N> mod forges' + mod forge sha identity; keep E3/E4/E5/E6/E8 numeric clauses; E7 map-screen title + presented-frame/responsiveness measurement), hash/freeze before launch.",
+  "3. Implement/convert: resolve U-002 vs U-007 enum/schema disagreement; build WP2 reflection-driven v26 decoder + v27 encoder and WP3 mapping for core placement subset (GridCellDataBlock, World, FakeEntities, Entity, EntityGroup, Material, TextureSet, LODSelector, MeshShape, Skeleton, Animation, ContentPackage) + WP5 drops; validate with ac4map verify/entries/entities/export comparator vs U-001.",
+  "4. Merge/re-key into U-008 shell Shape 1 (world 0x608B0FF8 AI_Integration, cells 0x2D20B3xxxx, companion/external deps from U-003 closure, FastTravel addon/ContentPackage/settings 0x800/tiles/title kept); static pre-flight: ac4map verify rc 0; tools/ownmap/check_slot_forge.py <merged.forge> --start X Y Z PASS; entities --all --stats 0 matrix-not-found/0 suspect; export rows == U-001 Entity total for the map; record merged sha256 in report before launch.",
+  "5. Fresh sandbox: tools/ownmap/make_sandbox.ps1 -Force (with known_builds.txt fix + merged forge); launch D:\\AC3MU-sandbox\\game\\AC4BFSP.exe offline; pilot boot/travel goref 2D20B3F001; Stage 1 oracle v2 frozen pre-launch, evidence logs/screenshots/exit code/retail 15-hash unchanged.",
+  "6. Re-run U-005 verification on Stage 1 evidence; update U-M1 verdict only if real AC3MP map passes numbered oracle incl. E3 identity, E4 spawn <=10 m of U-001 live-cell entity, E5 >=5 live-cell Entity ids/positions, E6 MissionRoot active for Charlestown/FortMathieu/Plantation (N/A-by-data MSettlement/Martinique), E7 title, E8 >=120 s + clean exit.",
+  "7. Optional PM housekeeping: refresh U-004 \u00a77 write_guard manifest row, re-pin/annotate U-003 editor_audit verifier to current ac4map binary, update PROJECT.md line 24 inventory for MSettlement/Martinique."
+ ]
+}

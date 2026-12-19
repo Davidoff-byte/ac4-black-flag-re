@@ -1,0 +1,820 @@
+{
+ "schema": "ac4-extraction-m1-manifest/1",
+ "task": "T-009",
+ "target_build": {
+  "AC4BFSP.exe": {
+   "bytes": 45056040,
+   "sha256": "bc11ad7924e1eca7363ee86aa3332c05386d0a05896c0b7370131daee9ab5150"
+  },
+  "AC4BFMP.exe": {
+   "bytes": 30269344,
+   "sha256": "1aa1e505d953eb0f9657fe3e151854f97d403c05e3e21e6ff4c6ddc9307fc70a"
+  },
+  "Hashes.hl": {
+   "bytes": 22947626,
+   "sha256": "9c7c453bb23f57978303dccdeec2b26486fd216a427c6fb64362bd0df9ddef49",
+   "records": 820037
+  }
+ },
+ "overall": {
+  "m1_status": "PASS",
+  "pass": [
+   "D1",
+   "D2",
+   "D3",
+   "D4",
+   "D5"
+  ],
+  "partial": [],
+  "fail": [],
+  "note": "All five domains PASS with independent re-checks. D4 was PARTIAL in the first T-009 pass; FU-1 opened the canonical D:\\AC4-RE\\ida\\AC4BFSP.exe.i64 read-only through the ida MCP server (session 50b5ad69, closed save=false), whose recorded sha256 bc11ad7924e1eca7363ee86aa3332c05386d0a05896c0b7370131daee9ab5150 equals the target AC4BFSP.exe, and confirmed live every cited class-info VA/name/descriptor and the 0x7211C0 / 0x01E3E984 witnesses — D4 verdict updated to PASS. FU-2 (T-013, D5): canonical IDB re-exported (ida_export/: names 34,443, functions 1,073, comments 111,043, types 427) and D5 witnesses live-verified via ida MCP (session t012, same metadata sha256) + idalib script tools/systems/verify_systems_live.py → extracted/systems/ida_live_checks.json (4/4 class-info witnesses, 5,990/5,990 classes.csv class-info rows, 206/206 key_classes, 26/26 key_services class-info, 78/78 services class rows, 16 key-function + 26 frame-task addresses classified); stale-export caveat cleared (old witnesses unchanged in fresh export; verify_systems.py still 43/43 PASS)."
+ },
+ "fu2_live_d5_verification": {
+  "status": "DONE",
+  "report": "reports/T-013.md",
+  "ida_mcp_session": "t012",
+  "idb_path": "D:\\AC4-RE\\ida\\AC4BFSP.exe.i64",
+  "idb_sha256": "dcb6df3ae6807b91c2289c22cc7797532672db4009dc8c3c628db5a6a7f29464",
+  "idb_bytes": 514812613,
+  "idb_unchanged": true,
+  "idb_metadata_sha256_of_input_exe": "bc11ad7924e1eca7363ee86aa3332c05386d0a05896c0b7370131daee9ab5150",
+  "fresh_export": {
+   "dir": "extracted/systems/ida_export",
+   "files": 5,
+   "bytes": 4193040,
+   "database_sha256": "dcb6df3ae6807b91c2289c22cc7797532672db4009dc8c3c628db5a6a7f29464",
+   "database_bytes": 514812613,
+   "exported_utc": "2026-12-18T23:18:46Z",
+   "counts": {
+    "names": 34443,
+    "functions": 1073,
+    "comments": 111043,
+    "types": 427
+   },
+   "old_export_counts": {
+    "names": 34421,
+    "functions": 1073,
+    "comments": 110737,
+    "types": 426
+   },
+   "diff_vs_old_2026_11_09": {
+    "names_added": 22,
+    "names_removed": 0,
+    "names_changed": 0,
+    "functions_added": 0,
+    "functions_removed": 0,
+    "functions_changed": 0,
+    "comments_added": 306,
+    "comments_removed": 0,
+    "comments_changed": 0,
+    "types_added": [
+     "__m128i"
+    ],
+    "types_removed": []
+   },
+   "d5_witnesses_unchanged_in_fresh": {
+    "names.tsv:3850": "0x019FB4C0 CSrvNPCHealth_SetLife (same line 3850)",
+    "functions.tsv:13": "0x00528200 0x0052828B 139 Entity_SetGlobalMatrixInternal (same line 13)",
+    "functions.tsv:38": "0x00744CF0 0x00744DB0 192 PlayerPadManager_GetUnusedPadID (same line 38)",
+    "d4_names.tsv:4989_shifted_to": "line 4991 (same address 0x01E3E984 name aDominoandcondi)"
+   }
+  },
+  "live_checks": {
+   "file": "extracted/systems/ida_live_checks.json",
+   "script": "tools/systems/verify_systems_live.py",
+   "method": "ida MCP session t012 + idalib (idapro.open_database(path, False) -> close_database(False))",
+   "input_file_sha256_from_idb": "bc11ad7924e1eca7363ee86aa3332c05386d0a05896c0b7370131daee9ab5150",
+   "w_classinfo_witnesses": "4/4",
+   "classes_csv_classinfo_bulk": "5990/5990",
+   "key_classes": "206/206",
+   "key_functions_hex_addresses": "16/22 rows carry hex VAs (13 function starts, 1 inside function 0x016FAACD in sub_16FA7D0, 2 non-function: 0x01E4A128 .rdata vtable data; 6 rows are structural offsets not addresses)",
+   "frame_tasks": "26/28 resolved (22 function starts, 4 code-pointer addresses not split into IDA functions but referenced from sub_470B00; 2 UNRESOLVED in source)",
+   "key_services_classinfo": "26/26",
+   "services_class_rows": "78/78",
+   "global_slots": "26/26 in .data segment; uninitialized statically (idalib read ff ff ff ff, MCP get_bytes/get_global_value read 0x0)"
+  }
+ },
+ "fu1_ida_verification": {
+  "status": "DONE",
+  "session_id": "50b5ad69",
+  "tool": "ida MCP (tools.ida.*), read-only; idb_open prefer_headless build_caches=true init_hexrays=false; idb_close save=false (saved=null)",
+  "idb_path": "D:\\AC4-RE\\ida\\AC4BFSP.exe.i64",
+  "idb_metadata": {
+   "module": "AC4BFSP.exe",
+   "arch": "32",
+   "base_address": "0x400000",
+   "image_size": "0x4e7e000",
+   "md5": "2058342866688f780c8b34526a65bc35",
+   "sha256": "bc11ad7924e1eca7363ee86aa3332c05386d0a05896c0b7370131daee9ab5150",
+   "input_path": "D:\\SteamLibrary\\steamapps\\common\\Assassin's Creed IV Black Flag\\AC4BFSP.exe",
+   "total_functions": 131950,
+   "total_strings": 110332,
+   "total_segments": 9
+  },
+  "idb_sha256_equals_target_exe": true,
+  "class_info_live": [
+   {
+    "va": "0x02754ED8",
+    "name": "DominoScriptObject",
+    "crc": "0x23c0342e",
+    "size": "0x10",
+    "ndesc": 4,
+    "parent": "0xbb96607d ManagedObject",
+    "fields": [
+     "Text",
+     "DebugText",
+     "ScriptObjectParent",
+     "ParentContainer"
+    ],
+    "match": true
+   },
+   {
+    "va": "0x029EAA08",
+    "name": "SetEntityOnPatrolPathOperator",
+    "crc": "0xd2245e1a",
+    "size": "0x7c",
+    "ndesc": 3,
+    "parent": "0x3a4fab15 DominoOperator",
+    "fields": [
+     "In",
+     "Out",
+     "ForceCameraCut"
+    ],
+    "match": true
+   },
+   {
+    "va": "0x027465B0",
+    "name": "DominoAndCondition",
+    "crc": "0xa19db885",
+    "size": "0x18",
+    "ndesc": 2,
+    "parent": "0x551ef2d0 DominoLogicalCondition",
+    "fields": [
+     "ConditionA",
+     "ConditionB"
+    ],
+    "match": true
+   },
+   {
+    "va": "0x027A1750",
+    "name": "DominoTargetTracker",
+    "crc": "0xb0544be6",
+    "size": "0xf0",
+    "ndesc": 0,
+    "parent": "0x11b96f01 ITargetTracker",
+    "fields": [],
+    "match": true
+   },
+   {
+    "va": "0x027BBA78",
+    "name": "DominoScriptDefinition",
+    "crc": "0xe802b9da",
+    "size": "0x48",
+    "ndesc": 2,
+    "parent": "0x8b24feaa DominoScriptContent",
+    "match": true,
+    "bonus": true
+   },
+   {
+    "va": "0x0277D770",
+    "name": "DominoCondition",
+    "crc": "0x4a593612",
+    "size": "0x10",
+    "ndesc": 2,
+    "parent": "0x00000002 sentinel",
+    "match": true,
+    "bonus": true
+   }
+  ],
+  "names_live": {
+   "0x7211C0": {
+    "func": "sub_7211C0",
+    "size": "0x14",
+    "disasm_ref": "7211c6 push offset aDominotargettr ; \"DominoTargetTracker\" -> 0x1e666b0",
+    "bytes": "55 8b ec 8b 4d 08 68 b0 66 e6 01 e8 30 68 ce ff 5d c2 04 00",
+    "string_0x1e666b0": "DominoTargetTracker",
+    "xrefs_to_0x1e666b0": [
+     {
+      "addr": "0x7211c6",
+      "fn": "sub_7211C0",
+      "type": "data"
+     }
+    ],
+    "match": true
+   },
+   "0x01E3E984": {
+    "string": "DominoAndCondition",
+    "ida_name": "aDominoandcondi",
+    "segment": ".rdata",
+    "xrefs": 0,
+    "match_names_tsv_4989": true
+   }
+  },
+  "detail_file": "work/t009/fu1_ida_results.json"
+ },
+ "domains": {
+  "D1": {
+   "name": "Assets",
+   "verdict": "PASS",
+   "inventory": [
+    {
+     "dir": "extracted/catalog",
+     "files": 3,
+     "bytes": 18510443
+    },
+    {
+     "dir": "extracted/assets",
+     "files": 69,
+     "bytes": 5656107
+    }
+   ],
+   "key_files": [
+    {
+     "path": "extracted/catalog/forge_entries.tsv",
+     "bytes": 18496608,
+     "sha256": "6623d9a9bb4d5f755a8629060560ca83fb009af5b56550f329d059b17a0b54a1"
+    },
+    {
+     "path": "extracted/catalog/forges_summary.tsv",
+     "bytes": 8932,
+     "sha256": "c637738a35a42acb65b9eb68db745c5bbef94b0b7302945af74896bec21f6329"
+    },
+    {
+     "path": "extracted/catalog/type_hashes.tsv",
+     "bytes": 4903,
+     "sha256": "5171cf0707e12a115fcd6dc487ff704747d897df41b3a32d8fac91013ed42b98"
+    },
+    {
+     "path": "extracted/assets/manifest.tsv",
+     "bytes": 9032,
+     "sha256": "478f35a599bff76106a6f6294234944016a004d8270a4806d27f5f343380f28d"
+    },
+    {
+     "path": "extracted/assets/decoded_manifest.tsv",
+     "bytes": 10513,
+     "sha256": "3dff2f9adca8c83d9f39c98b4377db194c0f5057e5c841edd8083c8399250f31"
+    },
+    {
+     "path": "extracted/assets/class_coverage.tsv",
+     "bytes": 15980,
+     "sha256": "dc4a6ad96e90333eeed7e025cb30526d3eec470ab4493e7d54f02e48f7f707b5"
+    },
+    {
+     "path": "extracted/assets/README.md",
+     "bytes": 8410,
+     "sha256": "4d831de005563725d9761e1122cd41231556690020fc853ac6e3905e5f74f0dc"
+    },
+    {
+     "path": "tools/verify_catalog.py",
+     "bytes": 19575,
+     "sha256": "cd2c897c4d4bce62293ffb7dd9fb5d5a514ae521eda97f06164f7cce724c699a"
+    },
+    {
+     "path": "tools/build_forge_catalog.py",
+     "bytes": 19134,
+     "sha256": "466082e59be6dac4a67a82805b07441aa445aca29c11a9cc053f225a5f570bc0"
+    },
+    {
+     "path": "tools/crosscheck_v26.py",
+     "bytes": 4326,
+     "sha256": "73ac332b14d790111f078ef25ccb6f87269bba683170147ce4ab6b1c56bcf179"
+    },
+    {
+     "path": "tools/forge_v26.py",
+     "bytes": 4538,
+     "sha256": "a81ef3100381bf346f2f039c47db698e691d2108a76f55a7a940d497513e16b1"
+    },
+    {
+     "path": "tools/forge_probe.py",
+     "bytes": 15171,
+     "sha256": "3b3ebb37427aa599174bd4d015c8a2d7c2d276c1ff7641367efa184c199e5bb4"
+    },
+    {
+     "path": "tools/lzo1x.py",
+     "bytes": 3949,
+     "sha256": "06d235d31fb776c5cef3c302e2ac56e09f5a202cedff24068b71ca4d338b1bf0"
+    },
+    {
+     "path": "tools/assets/extract_assets.py",
+     "bytes": 26492,
+     "sha256": "50d7ac9877be9d95ea1baab3b9062dd34d5df1b5a5c4d06ebe93db919a26c80f"
+    },
+    {
+     "path": "tools/assets/verify_assets.py",
+     "bytes": 20429,
+     "sha256": "9b498fc3130fb9e403df722f97af210dd1b61cddc4f00d4e92fac34fa003e9dc"
+    },
+    {
+     "path": "tools/assets/loc_package.py",
+     "bytes": 7824,
+     "sha256": "746432f97398bfc63099b264a557593b27f72e8fc6c5dc7f86b8e662a54b9b59"
+    },
+    {
+     "path": "tools/assets/forge_v26_payload.py",
+     "bytes": 4041,
+     "sha256": "99ccd28afc9926fcdbdfa161944bdcbbf2799c4006a377270191bdb217f50ca9"
+    }
+   ],
+   "verifier_commands": [
+    "py -I -B tools/verify_catalog.py",
+    "py -I -B tools/crosscheck_v26.py",
+    "py -I -B tools/assets/verify_assets.py"
+   ],
+   "author_reports": [
+    {
+     "path": "reports/T-003.md",
+     "bytes": 33690,
+     "sha256": "e186f98b32a62879a484107b778fa58f6721475d8aeb30a7bdbf9f9b555b4e6a"
+    },
+    {
+     "path": "reports/T-004.md",
+     "bytes": 37284,
+     "sha256": "a24fc2c89124f4375945fb2f0845d3a77033cd2f350399af2302c92d8cce188c"
+    }
+   ],
+   "m1_report": "reports/M1-D1.md",
+   "t009_independent_checks": {
+    "total": 19,
+    "passed": 19,
+    "failed": 0
+   }
+  },
+  "D2": {
+   "name": "Models",
+   "verdict": "PASS",
+   "inventory": [
+    {
+     "dir": "extracted/models",
+     "files": 69,
+     "bytes": 18441129
+    }
+   ],
+   "key_files": [
+    {
+     "path": "extracted/models/manifest.tsv",
+     "bytes": 27830,
+     "sha256": "a0ccd12a8513b883df66624c1f13ec58e23c3581878373171809afb8d4535f14"
+    },
+    {
+     "path": "tools/models/verify_models.py",
+     "bytes": 11051,
+     "sha256": "e726cf25e4d21da0d46384e02328ba85fab0b73440a3d2d7b270ca2e922d9eb9"
+    },
+    {
+     "path": "tools/models/model_formats.py",
+     "bytes": 43396,
+     "sha256": "a2a202a094fe9295d8a1288cc658f377b4c3905f98209dcf7543c642d5408002"
+    },
+    {
+     "path": "tools/models/build_manifest.py",
+     "bytes": 9687,
+     "sha256": "29ee99eefa79b1c293425706d1b826de9840f71600403aa4096207ed813ffa97"
+    },
+    {
+     "path": "tools/models/export_models.py",
+     "bytes": 5260,
+     "sha256": "d74b328e6de2efca437f223ea2cc09dc01ca26ed25bbf79384a9e6fa78e3724b"
+    },
+    {
+     "path": "tools/models/t005_export.rs",
+     "bytes": 70695,
+     "sha256": "8ff173ed6a2b013e8e3003524f1c4381a4cb2372eb811085d0979d58113ae4b0"
+    },
+    {
+     "path": "tools/models/README.md",
+     "bytes": 9361,
+     "sha256": "a579ebe5f075360f96d567873bc179305f463e9f2df0f161284a68dff05bc641"
+    }
+   ],
+   "verifier_commands": [
+    "py -I -B tools/models/verify_models.py"
+   ],
+   "author_reports": [
+    {
+     "path": "reports/T-005.md",
+     "bytes": 37403,
+     "sha256": "b5d2deacfc1511240a8298f9e84866d8bc7a073d179f27343f6534bd0c46f781"
+    }
+   ],
+   "m1_report": "reports/M1-D2.md",
+   "t009_independent_checks": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0
+   }
+  },
+  "D3": {
+   "name": "Mechanics",
+   "verdict": "PASS",
+   "inventory": [
+    {
+     "dir": "extracted/mechanics",
+     "files": 24,
+     "bytes": 4578818
+    }
+   ],
+   "key_files": [
+    {
+     "path": "extracted/mechanics/naval_combat_settings.json",
+     "bytes": 432723,
+     "sha256": "e3bcd607ffe358fcab8283ff124283dfa45497b17c0120ef3a187ae2ded139de"
+    },
+    {
+     "path": "extracted/mechanics/mechanics_combat_extra.json",
+     "bytes": 1525841,
+     "sha256": "55d1cc81c5826a181cfc355279f0d293db7a304acbb072f37a987002f5731a25"
+    },
+    {
+     "path": "extracted/mechanics/hash-resolution.json",
+     "bytes": 148781,
+     "sha256": "966ad5eea4a3791593d4d634a05545b31ce0b6428be59c4b6200b41a929e967c"
+    },
+    {
+     "path": "extracted/mechanics/extra_hash_resolution.json",
+     "bytes": 1771230,
+     "sha256": "3a925e68129be6bc51dc299c6e87d6d0860fdc2893ff2af016bca0b52a4fc9b2"
+    },
+    {
+     "path": "extracted/mechanics/schema.json",
+     "bytes": 12637,
+     "sha256": "7aa56570732d39597b4da42feb2b22d39a75e6c5e0ede6309477b4fffdbad198"
+    },
+    {
+     "path": "extracted/mechanics/schema_t010.json",
+     "bytes": 3331,
+     "sha256": "da296e3306ed6e759aa61dfddea27eafa6a6c009408e50d3593c175a20e870f7"
+    },
+    {
+     "path": "extracted/mechanics/extraction-summary.json",
+     "bytes": 3861,
+     "sha256": "a5799761dbcde6d9dd330614f164d88601b196e1588ec572b3a15a67a1f18c02"
+    },
+    {
+     "path": "extracted/mechanics/extra_extraction_summary.json",
+     "bytes": 2566,
+     "sha256": "d1e1b8876d15917f887ea239acae414e84d2cd14222303fa7f72c837c5c50073"
+    },
+    {
+     "path": "extracted/mechanics/README.md",
+     "bytes": 9630,
+     "sha256": "09adef8051aec8c2b63d29316fc026a682db777c3fdaab645ad863b50da92346"
+    },
+    {
+     "path": "extracted/mechanics/README_T010.md",
+     "bytes": 8082,
+     "sha256": "40e1f14020b31d4e2363da774b7cc716784ac0a8efb6d1d702c7e589a81fb189"
+    },
+    {
+     "path": "tools/mechanics/extract_mechanics.py",
+     "bytes": 20063,
+     "sha256": "be720cae2acce29a1d21b24dc16515692656de78b77879dd62b41bc3d91d4ae1"
+    },
+    {
+     "path": "tools/mechanics/extract_mechanics_extra.py",
+     "bytes": 18937,
+     "sha256": "fb684a5afc37c7c4ed954fcdc29914cb6f20701b95b0895107cf4901fc46d422"
+    },
+    {
+     "path": "tools/mechanics/refl_decode.py",
+     "bytes": 10319,
+     "sha256": "0e835248fd4087457432592a19b0ba665400e6b7946b8276d5fe363b61e58345"
+    },
+    {
+     "path": "tools/mechanics/spotcheck.py",
+     "bytes": 12985,
+     "sha256": "f43c277a46c64831972ccd82d1529d27436e43ee0c0d55967a55e2aca4ec04ff"
+    },
+    {
+     "path": "tools/mechanics/verify_mechanics.py",
+     "bytes": 20316,
+     "sha256": "ed65be44d9dd7d1a29502cde15ebc318e49f2baa745d9f5ed85c40e11e074703"
+    },
+    {
+     "path": "tools/mechanics/rust/mech_probe/src/main.rs",
+     "bytes": 25646,
+     "sha256": "c2ccd0590d615ed1d8789fce57bd065b01512c7f6c86c991c7ab5f0867537c8e"
+    }
+   ],
+   "verifier_commands": [
+    "py -I -B tools/mechanics/spotcheck.py",
+    "py -I -B tools/mechanics/verify_mechanics.py"
+   ],
+   "author_reports": [
+    {
+     "path": "reports/T-006.md",
+     "bytes": 24734,
+     "sha256": "1c44154fc0e1709adc15b0c5215127377f98a12a9e5b4854e4eb2f6e843151d5"
+    },
+    {
+     "path": "reports/T-010.md",
+     "bytes": 20485,
+     "sha256": "a91a5a9df755de59d02627b96060c70638f1c5838645d0434dde03859f66f8ec"
+    }
+   ],
+   "m1_report": "reports/M1-D3.md",
+   "t009_independent_checks": {
+    "total": 23,
+    "passed": 23,
+    "failed": 0
+   }
+  },
+  "D4": {
+   "name": "Logic",
+   "verdict": "PASS",
+   "inventory": [
+    {
+     "dir": "extracted/logic",
+     "files": 39,
+     "bytes": 5025169
+    }
+   ],
+   "key_files": [
+    {
+     "path": "extracted/logic/README.md",
+     "bytes": 10611,
+     "sha256": "f217820901f0952713642c0b43210dc753c2dbe393d4b072f480fbb6eacba749"
+    },
+    {
+     "path": "extracted/logic/witnesses.json",
+     "bytes": 2972,
+     "sha256": "57b7756efafb8a8059895e3e886010c2553f07677a74bf2870833a012335f78b"
+    },
+    {
+     "path": "extracted/logic/domino/manifest.json",
+     "bytes": 7453,
+     "sha256": "460102a4f5ce93d7748bed4256a687d4eb30284ef6e7ffc21f3e2216d4a0c7f0"
+    },
+    {
+     "path": "extracted/logic/domino/summary.json",
+     "bytes": 4552,
+     "sha256": "bf5b50457618071add6ad1a15af496fca809d99a97efa03256e3aa9acf9f9d93"
+    },
+    {
+     "path": "extracted/logic/domino/scripts_catalog.tsv",
+     "bytes": 1165186,
+     "sha256": "1958c216f4a39c852d3bf8076260a18e3a57e6a6bf3a3492e7f89b050cb7db04"
+    },
+    {
+     "path": "extracted/logic/domino/domino_classes.tsv",
+     "bytes": 164053,
+     "sha256": "1cad343d0528f58db2e33a1e9571993cea44218d91b90b91b18625d375eb90b5"
+    },
+    {
+     "path": "extracted/logic/domino/domino_classes.json",
+     "bytes": 587334,
+     "sha256": "8a43779169afd806671afdb67138abb7d691f5ae8d42c17f0a18a85dd45996ca"
+    },
+    {
+     "path": "tools/logic/domino_lib.py",
+     "bytes": 17068,
+     "sha256": "cb3c173752287af0f7328f651e211c8c685fca46211b1f0b3b55e716f2f6ca96"
+    },
+    {
+     "path": "tools/logic/extract_domino.py",
+     "bytes": 34488,
+     "sha256": "d5c416294792fd7a203f077898f46502c02fd96c0d926effeb9625f94e8884ad"
+    },
+    {
+     "path": "tools/logic/verify_logic.py",
+     "bytes": 20981,
+     "sha256": "df17206bbbfef4e61a8a4f09cdbb7fe77272e87c102ed42abda89d8bd98ba406"
+    }
+   ],
+   "verifier_commands": [
+    "py -I -B tools/logic/verify_logic.py"
+   ],
+   "author_reports": [
+    {
+     "path": "reports/T-007.md",
+     "bytes": 21694,
+     "sha256": "28c7533ae0a6b3447e63d397109e89754327acbb2fa8f935c74dd5276544f205"
+    }
+   ],
+   "m1_report": "reports/M1-D4.md",
+   "t009_independent_checks": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0
+   }
+  },
+  "D5": {
+   "name": "Systems",
+   "verdict": "PASS",
+   "inventory": [
+    {
+     "dir": "extracted/systems",
+     "files": 11,
+     "bytes": 5905622
+    }
+   ],
+   "key_files": [
+    {
+     "path": "extracted/systems/subsystems.json",
+     "bytes": 155145,
+     "sha256": "7457b252a21182d0fab21210523abe377cfa1385af2cca13709583a9eed9df92"
+    },
+    {
+     "path": "extracted/systems/subsystems.csv",
+     "bytes": 17902,
+     "sha256": "0b92d95e9c029acdb4a3132a343d2c5bc15aea369456579324b9cfa4e64edd2b"
+    },
+    {
+     "path": "extracted/systems/classes.csv",
+     "bytes": 1321461,
+     "sha256": "2776de02b6f082c1540baf2a21ad8e259f66cc7a3f5fbdba2745e6eef5c2d37d"
+    },
+    {
+     "path": "extracted/systems/services.csv",
+     "bytes": 59794,
+     "sha256": "73c4889ece623da35021c90d5d500329c95417d0790c2ced7509747fd285de3a"
+    },
+    {
+     "path": "extracted/systems/manifest.json",
+     "bytes": 24877,
+     "sha256": "2aefb85daea52f162ae41274ea9b5851b8498b04c156e25f1747809969c87bc5"
+    },
+    {
+     "path": "extracted/systems/ida_live_checks.json",
+     "bytes": 133403,
+     "sha256": "9274121c9ec4af15e242cf1d2efb2b15e46da2969f6813f929682c597af8d018"
+    },
+    {
+     "path": "extracted/systems/ida_export/manifest.json",
+     "bytes": 591,
+     "sha256": "9a452b54ea70d66a8a5da73e6107fd603d664fcbe23ea47141ef23489672a7bb"
+    },
+    {
+     "path": "extracted/systems/ida_export/names.tsv",
+     "bytes": 939877,
+     "sha256": "27752e68bb978435fc5c6366eda3be5d2344c702e2e8e04827579f78af512996"
+    },
+    {
+     "path": "extracted/systems/ida_export/functions.tsv",
+     "bytes": 53173,
+     "sha256": "02cacbddbb925b21514eef01e63109e6a8742813dc661da219eea01685c77fdb"
+    },
+    {
+     "path": "extracted/systems/ida_export/comments.tsv",
+     "bytes": 3178970,
+     "sha256": "694485aadbe6d9c04e349c8613a7eb7f80009dcf7f685e590ca212ab77f65ad1"
+    },
+    {
+     "path": "extracted/systems/ida_export/types.tsv",
+     "bytes": 20429,
+     "sha256": "245e70cfdadd311a5ac58b72657f448aa28e06a18295e72c366ce1e95d15b654"
+    },
+    {
+     "path": "tools/systems/build_systems.py",
+     "bytes": 40580,
+     "sha256": "eaa6c82047b5f5250caf37f27a5f373119d7bc0f99bbbda5f08295c64ea74734"
+    },
+    {
+     "path": "tools/systems/verify_systems.py",
+     "bytes": 27414,
+     "sha256": "2ca79b6d2166ec98e97d1147060637a80e427b19ff953d69b39512e66fbe4754"
+    },
+    {
+     "path": "tools/systems/verify_systems_live.py",
+     "bytes": 20431,
+     "sha256": "c2f6d82ab7578fda35b13b2c97f11c154d1e6765bfffae9cd4ae7b3552b0540b"
+    }
+   ],
+   "verifier_commands": [
+    "py -I -B tools/systems/verify_systems.py"
+   ],
+   "author_reports": [
+    {
+     "path": "reports/T-008.md",
+     "bytes": 30627,
+     "sha256": "c84595e3f4269ea9dc8c6d4a2d91979a368e6e867fae3c05d788c04df755b2ce"
+    }
+   ],
+   "m1_report": "reports/M1-D5.md",
+   "t009_independent_checks": {
+    "total": 21,
+    "passed": 21,
+    "failed": 0
+   }
+  }
+ },
+ "extracted_totals": {
+  "files": 215,
+  "bytes": 58117288
+ },
+ "reproduction": {
+  "dir": "work/t009/repro",
+  "results": {
+   "D1 catalog (build_forge_catalog --out-dir repro)": "byte-identical 3/3 files",
+   "D1 assets (extract_assets copy -> repro)": "68/68 files; 4 differ only by absolute output path/timestamp embedded in 3 texture probe JSONs + decoded_manifest rows",
+   "D2 models (t005_export.exe + build_manifest + verify_models -> repro)": "69/69 files identical; manifest sha256 identical",
+   "D3 T-006 (extract_mechanics copy -> repro)": "10/10 CSVs + hash-resolution.json + schema.json identical; dataset JSON differs only meta.extracted_utc",
+   "D3 T-010 (extract_mechanics_extra copy -> repro)": "4/4 CSVs + extra_hash_resolution.json + schema_t010.json identical; dataset JSON differs only meta.extracted_utc",
+   "D4 logic (extract_domino --out repro)": "38/38 files identical (README not regenerated)",
+   "D5 systems (build_systems copy -> repro)": "classes.csv/services.csv/subsystems.csv identical; subsystems.json differs only meta.generated_utc + meta.project_output_dir"
+  }
+ },
+ "t009_tools": [
+  {
+   "path": "tools/m1/independent_checks.py",
+   "bytes": 43424,
+   "sha256": "8a2dc4fc83f98681cbfd199f14f24b4aaae81650ca53e661142836fd53f6ff7f"
+  },
+  {
+   "path": "tools/m1/compare_repro.py",
+   "bytes": 4676,
+   "sha256": "4d463b401d370d3a559e9e9338a8023ed4c5eb3711abb28eb1c7f44b6abfda21"
+  },
+  {
+   "path": "tools/m1/build_m1_manifest.py",
+   "bytes": 20352,
+   "sha256": "66718aa60cea076797cab6acf3c336951fbf6a3e64c69e623dc4d63c5692d44a"
+  }
+ ],
+ "fu1_detail_file": "work/t009/fu1_ida_results.json",
+ "t009_checks": {
+  "total": 94,
+  "failed": 0,
+  "by_domain": {
+   "common": {
+    "total": 3,
+    "passed": 3
+   },
+   "D1": {
+    "total": 19,
+    "passed": 19
+   },
+   "D2": {
+    "total": 11,
+    "passed": 11
+   },
+   "D3": {
+    "total": 23,
+    "passed": 23
+   },
+   "D4": {
+    "total": 17,
+    "passed": 17
+   },
+   "D5": {
+    "total": 21,
+    "passed": 21
+   }
+  },
+  "detail_file": "work/t009/independent_checks.json",
+  "logs_dir": "work/t009/logs"
+ },
+ "report_claim_discrepancies": [
+  {
+   "where": "reports/T-003.md (lines 37, 313)",
+   "claim": "tools/forge_v26.py sha256 = a81ef310...513e16b5",
+   "actual": "a81ef310...513e16b1 (last nibble; size 4,538 matches)",
+   "impact": "report hash typo only; tool unchanged/unaffected, verify_catalog/crosscheck PASS"
+  },
+  {
+   "where": "reports/T-006.md (section 3)",
+   "claim": "extracted/mechanics/extraction-summary.json = 3,737 B",
+   "actual": "3,861 B; its recorded hashes match the current T-006 output files (0 mismatches)",
+   "impact": "stale size in report prose only; artifact/hash chain intact"
+  }
+ ],
+ "followups": [
+  {
+   "id": "FU-1",
+   "domain": "D4",
+   "status": "DONE",
+   "item": "IDA-live (.i64) confirmation — done via ida MCP session 50b5ad69: IDB sha256 == target exe; class-info VAs 0x02754ED8, 0x029EAA08 (In/Out/ForceCameraCut), 0x027465B0, 0x027A1750 (+0x027BBA78, 0x0277D770); 0x7211C0 -> 0x1e666b0 'DominoTargetTracker'; 0x01E3E984 'DominoAndCondition'/aDominoandcondi"
+  },
+  {
+   "id": "FU-1b",
+   "domain": "D4",
+   "status": "OPEN (optional)",
+   "item": "Read the Domino deserialiser in the IDB to resolve dynamic-array type 0x9d / ValueProvider pointer tag (391+366 of 984 failing records); re-extract a source .bin from a forge payload"
+  },
+  {
+   "id": "FU-2",
+   "domain": "D5",
+   "status": "DONE",
+   "item": "Re-exported canonical IDB (extracted/systems/ida_export, 34,443 names / 1,073 functions / 111,043 comments / 427 types) and live-verified D5 witnesses (ida MCP t012 + idalib tools/systems/verify_systems_live.py -> extracted/systems/ida_live_checks.json; 4/4 W class-infos, 5,990/5,990 classes.csv class-info rows, 206/206 key_classes, 26/26 key_services, 78/78 services class rows; verify_systems.py still 43/43 PASS). See reports/T-013.md."
+  },
+  {
+   "id": "FU-3",
+   "domain": "D4",
+   "item": "Decode remaining 984/3,920 Domino records (dyn array 0x9d, ValueProvider ptr tag, unknown class) from Domino deserialiser in IDB; re-extract source .bin from forges rather than prior-art dumps"
+  },
+  {
+   "id": "FU-4",
+   "domain": "D2",
+   "item": "v26 multi/ payloads (22 archives) beyond 7 verified entries; export remaining model types (TerrainChunkMesh, ClutterMeshData, MaterialTemplate, etc.)"
+  },
+  {
+   "id": "FU-5",
+   "domain": "D1",
+   "item": "Wwise .pck audio (sounddata/PC_DX11) not extracted; 89/108 catalog types skipped in pilot"
+  },
+  {
+   "id": "FU-6",
+   "domain": "D3",
+   "item": "Scope beyond GBS + SHP_BRG_Jackdaw datafiles; blocked classes (NavalBoardingSettings, HealthSettings, EconomicSystemSettings, PlayerProgressionManager); FightDataItem/WeaponStats/DamageData location"
+  }
+ ]
+}

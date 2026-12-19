@@ -20,6 +20,9 @@ knowledge only**: no mod code, no game files.
 | the forge archive, world and map formats | [`formats/forge-and-maps/FORMATS.md`](formats/forge-and-maps/FORMATS.md) and the map evidence beside it |
 | a specific question (ship health, faction hostility, objectives, perception, HUD markers …) | [`evidence/`](evidence/): 200+ dated findings, each with method and verdict |
 | healing, rope dart, weapons, combat, graphics, blunderbuss, Community Patches | [`topics/`](topics/) |
+| Domino visual scripting: format, complete catalog, readable graphs, **proven in-game patch path** | [`topics/domino/README.md`](topics/domino/README.md) |
+| AC3 multiplayer maps inside AC4 (`multi/` v26), decoded placement, map-editor v26 read, own-map slot | [`topics/ac3-multiplayer-maps/README.md`](topics/ac3-multiplayer-maps/README.md) |
+| Extraction suite: assets, models, mechanics, systems, audio (SP + MP), milestones M1 | [`topics/extraction-suite/README.md`](topics/extraction-suite/README.md) |
 | everything, listed | [`INDEX.md`](INDEX.md) |
 
 ## Data tables
@@ -32,6 +35,9 @@ knowledge only**: no mod code, no game files.
 | [`engine/subsystem-re/LENGTHS.tsv`](engine/subsystem-re/LENGTHS.tsv) | object sizes |
 | [`topics/combat/class-dump.txt`](topics/combat/class-dump.txt) | 45 combat classes with every reflected property (FightSettings has 334) |
 | [`topics/graphics/shaders.json`](topics/graphics/shaders.json) | the 942 shaders embedded in the exe: address, type, constant buffers (metadata only) |
+| [`topics/domino/tables/operator_catalog.tsv`](topics/domino/tables/operator_catalog.tsv) | 425 Domino scripting classes with 1,812 descriptors (raw bytes, records, observed usage) |
+| [`topics/domino/tables/scripts_catalog.tsv`](topics/domino/tables/scripts_catalog.tsv) | 3,920 Domino `DominoScriptDefinition` records (3,145 unique resource ids), decode/round-trip status |
+| [`topics/domino/tables/completeness_summary.json`](topics/domino/tables/completeness_summary.json) | 62-forge Domino completeness sweep and reconciliation |
 
 ## How to read a claim
 

@@ -1,0 +1,3341 @@
+{
+ "format": "ac4-domino-bindings/1",
+ "task": "T-020",
+ "generated": "2026-12-19 16:32:39",
+ "constants_note": "codec decodes reflection Bool fields as unsigned bytes (FMT[0]=<B), i.e. Python int 0/1, so const_bool counts only Python bool objects (0); bool-valued constants are in const_int. Const stats cover ConstantData subtrees, variable definition InitialValue/ValueProvider subtrees and every dynamic-property (_dyn) value.",
+ "dyn_note": "classes_used = embedded object classes (_class of every decoded object, incl. script root, ports, arguments, operators, operator data, variables, conditions) + class crcs carried by DominoDynamic property entries (_dyn class field; enums/data classes such as Entity); the latter are the classes without exe class-info.",
+ "root_ids_note": "external ref ids are ids in ptr/handle/ref/ref0/ObjectID tuples that are not an embedded object id of the same script; target_is_script=yes when the id equals a known DominoScriptDefinition resource id (3,145 catalog rids). Target ids are resource/engine ids, not CRC32 names.",
+ "inputs": {
+  "scripts_dir": "D:\\AC4-DOMINO\\out\\scripts",
+  "scripts_catalog": "D:\\Default Project\\projects\\ac4-extraction\\extracted\\logic\\domino\\scripts_catalog.tsv",
+  "scripts_catalog_sha256": "8a3e6b7c1f48fd3885203f88a89b8c9924ce1f7e7a2297996624e58a1808f14e",
+  "inventory_tsv_sha256": "8faaf7f9ab5bd734296baefd058adebaf788d50461b19a78cd48392b027350a9",
+  "usage2": "D:\\AC4-DOMINO\\out\\dom_usage2.tsv",
+  "usage2_sha256": "9530c7be799b4eaa58658edfc25e3cd15cb1917201110f9ac42bb6cdecb7bb2c",
+  "exe": "D:\\SteamLibrary\\steamapps\\common\\Assassin's Creed IV Black Flag\\AC4BFSP.exe",
+  "exe_sha256": "bc11ad7924e1eca7363ee86aa3332c05386d0a05896c0b7370131daee9ab5150",
+  "hashes": "D:\\AC4-RE\\ac4tweaker\\hashes\\Hashes.hl",
+  "hashes_sha256": "9c7c453bb23f57978303dccdeec2b26486fd216a427c6fb64362bd0df9ddef49"
+ },
+ "coverage": {
+  "catalog_rows": 3920,
+  "decoded_ok": 3920,
+  "roundtrip_ok": 3920,
+  "decode_failed": 0,
+  "unique_bodies": 3354,
+  "matched_inventory_pairs": 3920,
+  "catalog_pairs_with_hosts": 3920,
+  "host_entries_missing": 0,
+  "forge_only_pairs_in_inventory": 706,
+  "forge_only_pairs_decoded_ok": 706,
+  "forge_only_pairs_mapped_to_binding": 706,
+  "forge_only_binding_files": [
+   "DataPC_CaribbeanSea_0x64a9baa9e_Domino_ShipUpgradeManager.bin",
+   "DataPC_CaribbeanSea_0x66c9ba673_SUB_Domino_RHP_Camera.bin",
+   "DataPC_CaribbeanSea_0x672731a48_GEN_Domino_RHP_Eagle.bin",
+   "DataPC_CaribbeanSea_0x715838e17_SS_BuriedChest_Parent.bin",
+   "DataPC_CaribbeanSea_0x75033e8c6_SavePirates_Ground_Parent_Domino.bin",
+   "DataPC_CaribbeanSea_0x776f657c7_Systemic_Warehouse_Sucess_Domino.bin",
+   "DataPC_CaribbeanSea_0x77d289e80_ASC_Domino_Interact_Manager.bin",
+   "DataPC_CaribbeanSea_0x7912dda26_Domino_Warehouse.bin",
+   "DataPC_CaribbeanSea_0x7916efcfe_RHP_SUB_Gameplay.bin",
+   "DataPC_CaribbeanSea_0x797b941d9_RHP_Sync.bin",
+   "DataPC_CaribbeanSea_0x7a354cf21_WRH_Subscript_GameplayArea_Check.bin",
+   "DataPC_CaribbeanSea_0x7a9496cf1_ASC_Domino_Subscript_GameplayArea_Check.bin",
+   "DataPC_CaribbeanSea_0x7b0cf34fa_TreasureMap_OnCadaver.bin",
+   "DataPC_CaribbeanSea_0x7b5cad980_WRH_Subscript_GameplayArea_Abort.bin",
+   "DataPC_CaribbeanSea_0x7be8528c7_Economy_Tavern_GameplayInteract_Domino.bin",
+   "DataPC_CaribbeanSea_0x7c18564d9_ACGA_Eavesdrop_2NPC.bin",
+   "DataPC_CaribbeanSea_0x7c185678a_ACGA_Eavesdrop_Loop.bin",
+   "DataPC_CaribbeanSea_0x7cf0b7893_Systemic_Tavern_ThugLeader_Crew_RecruitShop_WelcomeDomino.bin",
+   "DataPC_CaribbeanSea_0x7d9da6417_ASC_Domino_Subscript_MissionFail.bin",
+   "DataPC_CaribbeanSea_0x7eca95209_ASC_Domino_MissionReset.bin",
+   "DataPC_CaribbeanSea_0x7f5ddb5d3_GEN_Warehouse_Bell_Domino.bin",
+   "DataPC_CaribbeanSea_0x80ffefbaa_ShipCabin_InsideTeleport.bin",
+   "DataPC_CaribbeanSea_0x810576701_GEN_Rowboat_ActivationManager.bin",
+   "DataPC_CaribbeanSea_0x8134cd494_RHP_MissionListenRHP_Domino.bin",
+   "DataPC_CaribbeanSea_0x8139fb588_GEN_Collectible_TreasureChest_01A_001.bin",
+   "DataPC_CaribbeanSea_0x814d28828_Domino_FleetManagerDebugMenuActivator_DOM.bin",
+   "DataPC_CaribbeanSea_0x828f10396_ShipCabin_InsideTeleport_To_Ship.bin",
+   "DataPC_CaribbeanSea_0x83f39a093_Barman_Interact_Coord_Domino.bin",
+   "DataPC_CaribbeanSea_0x8732558ce_TEST_CONSOLE_Domino_LaunchWhiteRoom.bin",
+   "DataPC_CaribbeanSea_0x89ed19802_SUB_ReloadFader.bin",
+   "DataPC_CaribbeanSea_0x8ca0ac954_ASC_PigeonCoop_Fisherman_Village.bin",
+   "DataPC_CaribbeanSea_0x8e19474b2_GEN_ShipCabin_PlayerOutfit.bin",
+   "DataPC_CaribbeanSea_0x8fc646377_ManuscriptCollectable_Oddzone.bin",
+   "DataPC_CaribbeanSea_0x932181f0d_SUB_DoWhileNoInterrupt_Domino.bin",
+   "DataPC_CaribbeanSea_0x938ae771b_ASC_Domino_EndingFXs.bin",
+   "DataPC_CaribbeanSea_0x95be0d8b4_GEN_Fishnet_Sewing_Domino.bin",
+   "DataPC_CaribbeanSea_0x9c184ce05_GEN_Shop_GeneralStore.bin",
+   "DataPC_CaribbeanSea_0x9d988d249_POIDisplayAbort_SubDomino.bin",
+   "DataPC_CaribbeanSea_0xa53fd3fa3_GEN_BuriedChest_Parent_Domino.bin",
+   "DataPC_CaribbeanSea_0xa55530705_LocalOfficer_Failure_LackOfMoney.bin",
+   "DataPC_CaribbeanSea_0xa55530759_LocalOfficer_Success_Farewell.bin",
+   "DataPC_CaribbeanSea_0xa5553078a_GEN_LocalOfficer_Welcome.bin",
+   "DataPC_CaribbeanSea_0xa67f87fcc_ASC_WaitForResumeTalking_Domino.bin",
+   "DataPC_CaribbeanSea_0xa691a3335_ASC_QuickDialogLines_Domino.bin",
+   "DataPC_CaribbeanSea_0xa90a3347d_GEN_HarborMaster_Stant_Intro.bin",
+   "DataPC_CaribbeanSea_0xacecc0edd_SUB_ProximityAccomplishmentBroadcaster_Domino.bin",
+   "DataPC_CaribbeanSea_0xb3d8e48fd_Domino_CinematicIntroFadeFromGameplay.bin",
+   "DataPC_CaribbeanSea_0xb6bcff64a_ASC_Domino_ShowMap.bin",
+   "DataPC_CaribbeanSea_0xbb47d4210_SQ06_M10_DivingBell_FindMoney_Domino.bin",
+   "DataPC_CaribbeanSea_0xbb47d421a_SQ06_M10_DivingBell_BuyBell_Domino.bin",
+   "DataPC_CaribbeanSea_0xbcbe9d98c_POIDisplayOnAccomplishmentComplete_SubDomino.bin",
+   "DataPC_CaribbeanSea_0xc45a3e9d2_SS_SystemicTheatre_DistanceCheck_Streaming.bin",
+   "DataPC_CaribbeanSea_0xd64f4268e_SS_StreamPerformance_PreSetup.bin",
+   "DataPC_CaribbeanSea_0xddb1f9781_GEN_WareHouse_CinematicStreaming_Domino.bin",
+   "DataPC_Cozumel_0x75027a044_SUB_ConditionOnSpawnedChanged_MultyNPC.bin",
+   "DataPC_Cozumel_0x99f0705ce_CIT_WaitForPlayerArrival_Domino.bin",
+   "DataPC_Havana_0x6202b0b3d_TST_FPP_SGY_Docking.bin",
+   "DataPC_Havana_0x6597dbe21_SUB_Cinematic_Setup.bin",
+   "DataPC_Havana_0x6a199f4c2_SQ02_M20_Intro_Domino.bin",
+   "DataPC_Havana_0x6abb0ab38_SQ02_M000_SC010_Domino_WelcomeToHavana.bin",
+   "DataPC_Havana_0x6addc3a50_GEN_CityGate_WorldToCarSea.bin",
+   "DataPC_Havana_0x6c84ad153_SQ13_M10_SC010_Domino_FX.bin",
+   "DataPC_Havana_0x6c84ae79c_SQ12_M20_SC040_Escape_SendEvent.bin",
+   "DataPC_Havana_0x6e19a8c5b_SQ12_M20_SC035_WhiteRoomConfession.bin",
+   "DataPC_Havana_0x6e19aa128_SQ12_M20_SC040_ShootBoat.bin",
+   "DataPC_Havana_0x6ee218178_SQ02_M030_gun_tutorial_domino.bin",
+   "DataPC_Havana_0x6ee218f03_SQ02_M50_Tiburon_ambush_domino.bin",
+   "DataPC_Havana_0x711f3673c_SQ02_M50_player_teleport.bin",
+   "DataPC_Havana_0x7158341ff_SQ02_M10_StedeGetsLost_Domino.bin",
+   "DataPC_Havana_0x73b460dd8_SQ02_M020_SC070_Domino_CallMeEdwardStede.bin",
+   "DataPC_Havana_0x7444bd76b_SQ02_M020_SC050_Domino_GroupManipTeaser.bin",
+   "DataPC_Havana_0x745cc7f55_SQ02_M10_WalkAndTalk_Domino.bin",
+   "DataPC_Havana_0x748d69673_SQ02_M010_SC030_Domino_BarFight.bin",
+   "DataPC_Havana_0x748d6bae1_SQ02_M010_SC050_Domino_EscapeTheSpaniards.bin",
+   "DataPC_Havana_0x7498f933d_SQ12_M30_SC020_Domino_Locate.bin",
+   "DataPC_Havana_0x757489903_SQ12_M30_SC030_Tail01Constraint_Domino.bin",
+   "DataPC_Havana_0x7574899fa_SQ12_M30_SC030_Tail03Constraint_Domino.bin",
+   "DataPC_Havana_0x757489b31_SQ12_M30_SC030_Station01_Domino.bin",
+   "DataPC_Havana_0x75748a889_SQ12_M30_SC030_FinalStation_Domino.bin",
+   "DataPC_Havana_0x75748a8a5_SQ12_M30_SC030_Tail04Constraint_Domino.bin",
+   "DataPC_Havana_0x75e8755b8_SQ02_M30_door_guards.bin",
+   "DataPC_Havana_0x75e87566d_SQ02_M030_SC010_Domino_MeetTheTemplars.bin",
+   "DataPC_Havana_0x75e8758e7_SQ02_M030_SC030_Domino_TheHiddenBlade.bin",
+   "DataPC_Havana_0x75e875b3d_SQ02_M030_SC080_Domino_MeetTorres.bin",
+   "DataPC_Havana_0x75e875d88_SQ02_M30_SC100_domino_outro.bin",
+   "DataPC_Havana_0x7631f46b9_SQ12_M30_SC060_FightElTiburon_Part01_Domino.bin",
+   "DataPC_Havana_0x7631f6fb9_SQ12_M30_Corner_Constraint.bin",
+   "DataPC_Havana_0x7672866ab_SQ12_M30_SC060_RefillCrate01_Domino.bin",
+   "DataPC_Havana_0x767286827_SQ12_M30_SC060_RefillCrate02_Domino.bin",
+   "DataPC_Havana_0x768802e4b_DOMINO_DoorOpening.bin",
+   "DataPC_Havana_0x78226e80a_SQ02_M020_SC010_Domino_RecoverEdwardsMaps.bin",
+   "DataPC_Havana_0x78319484f_SQ02_M030_SC005_Open_the_Gate.bin",
+   "DataPC_Havana_0x783194886_SQ02_M050_SC010_Domino_LetsRescueTheSage.bin",
+   "DataPC_Havana_0x783194ac7_SQ02_M050_SC040_Domino_tiburon_ambush.bin",
+   "DataPC_Havana_0x783194d0d_SQ02_M050_SC060_Domino_Arrested.bin",
+   "DataPC_Havana_0x78d3f224b_SQ02_M30_SC020_templar_chatter.bin",
+   "DataPC_Havana_0x791362a42_SQ02_M30_SC050_MisbehavingTemplar.bin",
+   "DataPC_Havana_0x79204735e_SQ02_M030_SC070_Domino_FirstKill.bin",
+   "DataPC_Havana_0x793b70415_SQ02_M030_SC090_Domino_WhatIsTheObservatory.bin",
+   "DataPC_Havana_0x798400a4b_SQ02_M040_SC010_Domino_MeetTheSage.bin",
+   "DataPC_Havana_0x79840259c_SQ02_M040_SC040_Domino_SageEscape.bin",
+   "DataPC_Havana_0x7989c956f_SQ12_M030_SC010_Domino_ElTiburonKillIntro.bin",
+   "DataPC_Havana_0x7989c97a0_SQ12_M030_SC110_Domino_Leaving.bin",
+   "DataPC_Havana_0x798cd9ab1_SQ02_M30_assassination_tutorial_player_domino.bin",
+   "DataPC_Havana_0x798cd9ac6_SQ02_M30_tuto_dummy_domino_001.bin",
+   "DataPC_Havana_0x79ed66c91_SQ02_M30_tuto_dummy_domino_002.bin",
+   "DataPC_Havana_0x79ed670fd_SQ02_M30_tuto_dummy_domino_003.bin",
+   "DataPC_Havana_0x79ed670fe_SQ02_M30_tuto_dummy_domino_004.bin",
+   "DataPC_Havana_0x79ed670ff_SQ02_M30_tuto_dummy_domino_005.bin",
+   "DataPC_Havana_0x79ed67100_SQ02_M30_tuto_dummy_domino_006.bin",
+   "DataPC_Havana_0x79ed67101_SQ02_M30_tuto_dummy_domino_007.bin",
+   "DataPC_Havana_0x79ed67102_SQ02_M30_tuto_dummy_domino_008.bin",
+   "DataPC_Havana_0x79ed67103_SQ02_M30_tuto_dummy_domino_009.bin",
+   "DataPC_Havana_0x79ed6766f_SQ02_M30_SC080_pre_scene_actors.bin",
+   "DataPC_Havana_0x79ed67742_SQ02_M30_templar_target_manager.bin",
+   "DataPC_Havana_0x7a21c862f_WRH_Subscript_KeyHolder_Manager.bin",
+   "DataPC_Havana_0x7a3c1f275_WRH_Havana_DominoSpawn_KeyHolder.bin",
+   "DataPC_Havana_0x7a50b7d30_SQ02_M040_SC070_Domino_EdwardsReward.bin",
+   "DataPC_Havana_0x7a9bba0ce_SQ02_M020_SC030_Domino_HookingUp.bin",
+   "DataPC_Havana_0x7aa35d28b_SQ02_M10_SpawnStedeAtTavern_Domino.bin",
+   "DataPC_Havana_0x7ac3a95e8_SQ02_M030_SC110_Domino_WhatIsTheObservatoryPart3.bin",
+   "DataPC_Havana_0x7b3971d71_SQ02_M30_guard_escort.bin",
+   "DataPC_Havana_0x7bda74cc9_SavePirates_Hanging_Domino.bin",
+   "DataPC_Havana_0x7bdb70cf0_WRH_Havana_Domino_GameplayArea.bin",
+   "DataPC_Havana_0x7bdb70d14_WRH_Havana_Domino_GameplayAbort.bin",
+   "DataPC_Havana_0x7c61aded1_SQ02_M010_SC010_Domino_FindAnInn.bin",
+   "DataPC_Havana_0x7ca61f859_SQ02_M50_tutorial_domino.bin",
+   "DataPC_Havana_0x7d072eaef_SQ02_M30_templar_controller.bin",
+   "DataPC_Havana_0x7d890e45b_AVT02_M030_SC010_Domino_SE.bin",
+   "DataPC_Havana_0x7dbee034e_SQ02_M10_player_carry_domnio.bin",
+   "DataPC_Havana_0x7e2107f87_AVT02_M020_SC010_Domino_MissionStart.bin",
+   "DataPC_Havana_0x7e2138a32_AVT_02_M20_Domino_Locate_Handler.bin",
+   "DataPC_Havana_0x7e2138a95_AVT02_M020_SC020_Domino_Pickpocket.bin",
+   "DataPC_Havana_0x7e2138b72_AVT_02_M20_Domino_Loot_Handler.bin",
+   "DataPC_Havana_0x7e2864618_AVT_02_M30_Domino_Powder_Reserve_A.bin",
+   "DataPC_Havana_0x7e2864f6a_AVT_02_M30_Domino_Powder_Reserve_B.bin",
+   "DataPC_Havana_0x7e2865078_AVT_02_M30_Domino_Powder_Reserve_C.bin",
+   "DataPC_Havana_0x7e5f07ed6_SQ02_M10_chase_checkpoint_breather.bin",
+   "DataPC_Havana_0x7eee1b634_Economy_Tavern_Musicians_Domino.bin",
+   "DataPC_Havana_0x7f1c78ad3_AVT02_M10_Domino_Defend_001_Handler.bin",
+   "DataPC_Havana_0x7f1c796f2_AVT_02_M10_Domino_Delay_001.bin",
+   "DataPC_Havana_0x7f1c79713_AVT_02_M10_Domino_Delay_002.bin",
+   "DataPC_Havana_0x7f1c79717_AVT_02_M10_Domino_Delay_003.bin",
+   "DataPC_Havana_0x7f1ef0a89_ASC_Havana_S1_C1_CheckArea.bin",
+   "DataPC_Havana_0x7f1ef25e3_ASC_Havana_S1_C2_AreaCheck.bin",
+   "DataPC_Havana_0x7f1ef335f_ASC_Havana_S1_C3_AreaCheck.bin",
+   "DataPC_Havana_0x7f3dbb620_SQ02_M40_Sage_fight_domino.bin",
+   "DataPC_Havana_0x7f5418f3a_AVT02_M010_SC040_Domino_Aftermath.bin",
+   "DataPC_Havana_0x7f6190e71_WRH_Subscript_EagleAFS.bin",
+   "DataPC_Havana_0x7f99beea2_SavePirates_Static_Domino.bin",
+   "DataPC_Havana_0x7f9a6f3e5_SQ02_M40_chase_acrobatic_moment_001.bin",
+   "DataPC_Havana_0x7f9fe10b7_SQ02_M40_chase_acrobatic_moment_002.bin",
+   "DataPC_Havana_0x7fa899192_SQ02_M40_assassin_ambush_001.bin",
+   "DataPC_Havana_0x7fd88059b_SQ02_M40_soldier_abduction_001.bin",
+   "DataPC_Havana_0x8049168c6_AVT_02_M10_Domino_Defend_Success_Condition.bin",
+   "DataPC_Havana_0x80599ab86_SQ02_M40_shackled_sage_script_001.bin",
+   "DataPC_Havana_0x806a89333_GEN_Rowboat_FastTravelToShip.bin",
+   "DataPC_Havana_0x80dc01f28_Sub_GetOffsetFromPlayerShipWheel.bin",
+   "DataPC_Havana_0x80e4cee98_SQ12_M30_Tail02_Prisonner.bin",
+   "DataPC_Havana_0x814f6176b_SQ12_M30_Tail04_GuardPost_Domino.bin",
+   "DataPC_Havana_0x81b88df37_SQ12_M30_KillTorres_TalkingGuard_Domino.bin",
+   "DataPC_Havana_0x81b88f69c_SQ12_M30_KillTorres_Domino.bin",
+   "DataPC_Havana_0x832619477_SQ02_M20_Domino_VO_DuringTail.bin",
+   "DataPC_Havana_0x8344e5f57_SQ02_M40_assassin_ambush_002.bin",
+   "DataPC_Havana_0x8344e6999_SQ02_M40_assassin_ambush_003.bin",
+   "DataPC_Havana_0x8344e73e6_SQ02_M40_assassin_ambush_004.bin",
+   "DataPC_Havana_0x8344e74d0_SQ02_M40_assassin_ambush_005.bin",
+   "DataPC_Havana_0x8344e75b6_SQ02_M40_assassin_ambush_006.bin",
+   "DataPC_Havana_0x8344e79b9_SQ02_M40_assassin_ambush_007.bin",
+   "DataPC_Havana_0x835025797_SQ02_M40_defender_domino.bin",
+   "DataPC_Havana_0x83f051c18_DrinkingKit_Interaction_Coordinator_Domino.bin",
+   "DataPC_Havana_0x84049b373_AVT02_M010_SC010_Domino_MeetRhona.bin",
+   "DataPC_Havana_0x849649e3f_SQ02_M30_entrance_chatter_001.bin",
+   "DataPC_Havana_0x849649f46_SQ02_M30_entrance_chatter_002.bin",
+   "DataPC_Havana_0x84964b7e4_SQ02_M30_woodes_challenge.bin",
+   "DataPC_Havana_0x84990c51f_HAV_SQ02M10_FightRing_FightControl_Domino.bin",
+   "DataPC_Havana_0x84bf28042_SQ02_M30_kicked_out.bin",
+   "DataPC_Havana_0x84c2333b6_SQ02_M20_Domino_NPCManager_DuringTailCaptain.bin",
+   "DataPC_Havana_0x84f1448d3_ASC_HAV_S2_C1_CheckArea.bin",
+   "DataPC_Havana_0x84f145b93_ASC_HAV_S2_C2_AreaCheck.bin",
+   "DataPC_Havana_0x84f145bb3_ASC_10_TemplarEnvoy.bin",
+   "DataPC_Havana_0x84f1467a3_ASC_12_TargetManager.bin",
+   "DataPC_Havana_0x84f1467a8_ASC_HAV_S2_C3_CheckArea.bin",
+   "DataPC_Havana_0x8504e73a7_FightAndMove.bin",
+   "DataPC_Havana_0x85484b07b_DOMINO_ReloadInstantFade.bin",
+   "DataPC_Havana_0x8572e8823_SQ12_M030_SC030_Domino_DecoyWhiteroom.bin",
+   "DataPC_Havana_0x85b22dad0_AVT02_M040_SC010_Domino_MissionStart.bin",
+   "DataPC_Havana_0x85c2aeb43_SQ02_M40_chase_acrobatic_moment_003.bin",
+   "DataPC_Havana_0x85c2aebf7_SQ02_M40_chase_acrobatic_moment_004.bin",
+   "DataPC_Havana_0x85c2aecc9_SQ02_M40_chase_acrobatic_moment_007.bin",
+   "DataPC_Havana_0x8668ea306_SQ02_M010_SC040_Domino_ReloadHoodDown.bin",
+   "DataPC_Havana_0x86c4da3a5_ASC_08_CarryPowderKeg.bin",
+   "DataPC_Havana_0x86d0135c4_SQ02_M40_chase_acrobatic_moment_008.bin",
+   "DataPC_Havana_0x86db6c55a_SQ02_M40_chase_acrobatic_moment_009.bin",
+   "DataPC_Havana_0x86db6c9f2_SQ02_M40_chase_acrobatic_moment_010.bin",
+   "DataPC_Havana_0x86db6caac_SQ02_M40_chase_acrobatic_moment_011.bin",
+   "DataPC_Havana_0x86db6cf34_SQ02_M40_chase_acrobatic_moment_012.bin",
+   "DataPC_Havana_0x86db6ded3_SQ02_M40_chase_acrobatic_moment_013.bin",
+   "DataPC_Havana_0x87231e667_WRH_Havana_EagleAFS_Manager.bin",
+   "DataPC_Havana_0x883649f47_ASC_10_CarryBarrels.bin",
+   "DataPC_Havana_0x8844c08ba_SQ02_M10_Domini_ChasePickpocket.bin",
+   "DataPC_Havana_0x88464f1a2_SQ02_M30_pre_cin_templars.bin",
+   "DataPC_Havana_0x887505f94_SQ02_M40_chase_acrobatic_moment_014.bin",
+   "DataPC_Havana_0x88925042d_SQ02_M40_ninja_domino_001.bin",
+   "DataPC_Havana_0x889250fb0_SQ02_M40_ninja_domino_002.bin",
+   "DataPC_Havana_0x889251bcd_SQ02_M40_ninja_domino_003.bin",
+   "DataPC_Havana_0x8892523c5_SQ02_M40_ninja_domino_004.bin",
+   "DataPC_Havana_0x895a14218_SQ02_M40_turning_point_domino.bin",
+   "DataPC_Havana_0x89f5154de_ASC_10_AbortMissionTrigger.bin",
+   "DataPC_Havana_0x8b19ba6d3_LocalOfficer_Failure_NoWanted_Level.bin",
+   "DataPC_Havana_0x8bd83c427_ASC_07_AbortMissionTrigger.bin",
+   "DataPC_Havana_0x8bd83c7d1_ASC_08_AbortMissionTrigger.bin",
+   "DataPC_Havana_0x8bd83c84f_ASC_09_AbortMissionTrigger.bin",
+   "DataPC_Havana_0x8bd83c8d3_ASC_11_AbortMissionTrigger.bin",
+   "DataPC_Havana_0x8bd83c951_ASC_12_AbortMissionTrigger.bin",
+   "DataPC_Havana_0x8bef1b4b1_SQ02_M50_constraint_domino.bin",
+   "DataPC_Havana_0x8c0d22762_SQ02_M30_player_restraint.bin",
+   "DataPC_Havana_0x8c64b45aa_SQ02_M30_pickpocket_constraint.bin",
+   "DataPC_Havana_0x8c6984c65_SUB_LightOptimInZone.bin",
+   "DataPC_Havana_0x8c803b04c_ASC_CarryingBarrelsFromAToB.bin",
+   "DataPC_Havana_0x8c9d1c307_HAV_CAS_Fortress_LightOptim_Domino.bin",
+   "DataPC_Havana_0x8f9b14fef_SQ02_M40_map_marker.bin",
+   "DataPC_Havana_0x907704ea8_SQ02_M20_Domino_MeetUpWithStede.bin",
+   "DataPC_Havana_0x90ae0e6b7_SQ02_M40_chase_acrobatic_moment_015.bin",
+   "DataPC_Havana_0x91e81bf1d_SQ02_M10_Constraint_Chase.bin",
+   "DataPC_Havana_0x91f9002fe_SQ02_M10_Constraint_UseSmokeBomb.bin",
+   "DataPC_Havana_0x932fb59a8_ASC_10_End_FXs.bin",
+   "DataPC_Havana_0x93756d631_SQ02_M10_SC023_SE_Domino_Struggle.bin",
+   "DataPC_Havana_0x938ae7750_ASC_07_EndingFxs.bin",
+   "DataPC_Havana_0x938ae7b00_ASC_08_EndingFXs.bin",
+   "DataPC_Havana_0x938ae7b14_ASC_09_EndingFxs.bin",
+   "DataPC_Havana_0x938ae7b27_ASC_12_EndingFXs.bin",
+   "DataPC_Havana_0x938ae7edf_ASC_11_EndingFXs.bin",
+   "DataPC_Havana_0x94638d9e3_SQ12_M30_Tail01_Turn_Domino.bin",
+   "DataPC_Havana_0x94638f8ce_SQ12_M30_Tail01_Peak_01_Domino.bin",
+   "DataPC_Havana_0x94638fd96_SQ12_M30_Tail01_Respawn_Domino.bin",
+   "DataPC_Havana_0x94b8e1ee0_SQ12_M30_Tail02_SearchHay_Domino.bin",
+   "DataPC_Havana_0x9589557c8_SQ12_M30_Tail02_Respawn_Domino.bin",
+   "DataPC_Havana_0x9589573af_SQ12_M30_KillTorres_Domino.bin",
+   "DataPC_Havana_0x9590f6546_SQ12_M30_SC60_ElTiburonFight_Guards_Domino.bin",
+   "DataPC_Havana_0x95ac5a5c1_SQ02_M10_SC023_SE_struggle_EndOfStedeAnimation.bin",
+   "DataPC_Havana_0x96527f248_SQ02_M50_Domino_Fields_Listener.bin",
+   "DataPC_Havana_0x96aff0865_SQ12_M30_Fort_Training_Domino.bin",
+   "DataPC_Havana_0x9783c38a9_SQ12_M30_Tail01_Guardpost_Domino.bin",
+   "DataPC_Havana_0x97a26c78b_SQ12_M30_Tail01_Patrol_Domino.bin",
+   "DataPC_Havana_0x983ad7207_SQ02_M40_SC005_SE_Domino_Roger_idle.bin",
+   "DataPC_Havana_0x9a41e9be3_AVT02_M010_SC035_Domino_RhonaInjuredBarks.bin",
+   "DataPC_Havana_0x9a47942be_AVT02_M020_SC030_Domino_BeatUpTheThiefLine.bin",
+   "DataPC_Havana_0x9c2918458_SQ02_M30_templar_chatter_finale.bin",
+   "DataPC_Havana_0x9d273a13c_AVT02_M40_Domino_Follow_VOs.bin",
+   "DataPC_Havana_0x9f7b81a6f_SUB_QuickUnspawn.bin",
+   "DataPC_Havana_0xa04ed87b7_SQ12_M30_ConstraintPart01_Domino.bin",
+   "DataPC_Havana_0xa10e92009_SQ02_DisableTakeRevengeWheel_Domino.bin",
+   "DataPC_Havana_0xa135a74b9_SQ12_M30_SC40_Reaction_Domino.bin",
+   "DataPC_Havana_0xa14aadd7b_SQ02_M40_tiburon_ambushers_001.bin",
+   "DataPC_Havana_0xa15d5ad4c_SQ02_M20_Domino_PickpocketCharacterManager.bin",
+   "DataPC_Havana_0xa1bc2c88a_SS_ScriptedEvent_CinematicMode.bin",
+   "DataPC_Havana_0xa1be15322_SQ02_M020_SC049_Domino_DoorInteract.bin",
+   "DataPC_Havana_0xa1df3c54b_SQ02_M40_walk_n_talk_VOs.bin",
+   "DataPC_Havana_0xa2d3ad434_SQ02_M40_woodes_ambushers_001.bin",
+   "DataPC_Havana_0xa2d3ad549_SQ02_M40_ducasse_ambushers_001.bin",
+   "DataPC_Havana_0xa40ec8f38_GEN_HarborMaster_Outro.bin",
+   "DataPC_Havana_0xa444ffe47_SQ02_M50_SC005_StedeIdle.bin",
+   "DataPC_Havana_0xa5b15693f_ASC_07_VOs.bin",
+   "DataPC_Havana_0xa79e52f1c_ASC_08_Domino_VOs.bin",
+   "DataPC_Havana_0xa7b6abc66_GEN_Bell_Renforcements_Domino_02.bin",
+   "DataPC_Havana_0xa7b8975a1_SQ02_M40_edward_chase_VOs.bin",
+   "DataPC_Havana_0xa90a3347e_GEN_HarborMaster_Stand_Outro.bin",
+   "DataPC_Havana_0xaadfb8fe7_SQ02_M10_Domino_ShopTutorial.bin",
+   "DataPC_Havana_0xab4d198d6_ASC_10_VOs.bin",
+   "DataPC_Havana_0xab4d19bca_ASC_11_VOs.bin",
+   "DataPC_Havana_0xac5b6bdeb_SQ02_M50_Domino_Handle_Warden.bin",
+   "DataPC_Havana_0xad0386caa_SQ02_M10_Domino_SmokeBombTutorial.bin",
+   "DataPC_Havana_0xad9fa0195_ASC_09_ApprenticeGunner.bin",
+   "DataPC_Havana_0xada455e5d_ASC_09_VOs.bin",
+   "DataPC_Havana_0xaea26d4e8_SQ02_M20_SCXX_SE_guard_saluting.bin",
+   "DataPC_Havana_0xafba8857f_SQ02_M20_Domino_VO_DuringLongTail02.bin",
+   "DataPC_Havana_0xafba88720_SQ02_M20_Domino_WalkingEavesdrop_NPCManager.bin",
+   "DataPC_Havana_0xafbfa4f45_SQ12_M030_SC010_InteractDomino.bin",
+   "DataPC_Havana_0xafbfa4f8c_SQ12_M030_SC010_CinematicSetup.bin",
+   "DataPC_Havana_0xb183eedd6_NoMorePigeon_Domino.bin",
+   "DataPC_Havana_0xb18406f97_AVT02_M40_Domino_Gunfight_001.bin",
+   "DataPC_Havana_0xb18d5acab_SQ02_M50_SC010_Loop.bin",
+   "DataPC_Havana_0xb19db8fb4_SQ02_M020_SC069_Domino_StedeIdle.bin",
+   "DataPC_Havana_0xb2380b518_HAV_Havana_Tavern_Accomplishment_Control.bin",
+   "DataPC_Havana_0xb2d06206a_AVT02_M30_Domino_Completion_Checker_003.bin",
+   "DataPC_Havana_0xb2d06206f_AVT02_M30_Domino_Completion_Checker_002.bin",
+   "DataPC_Havana_0xb2d062074_AVT02_M30_Domino_Completion_Checker_001.bin",
+   "DataPC_Havana_0xb2f4e862d_SQ12_M30_LocateFail_Domino.bin",
+   "DataPC_Havana_0xb6b3ff969_ASC_07_Domino_ShowMap.bin",
+   "DataPC_Havana_0xb6bcff641_ASC_08_Domino_ShowMap.bin",
+   "DataPC_Havana_0xb6d4a3ae6_ASC_09_Domino_ShowMap.bin",
+   "DataPC_Havana_0xb77ba94f8_ASC_10_Domino_ShowMap.bin",
+   "DataPC_Havana_0xb77ba9551_ASC_11_Domino_showMap.bin",
+   "DataPC_Havana_0xb77ba95b0_ASC_12_Domino_ShowMap.bin",
+   "DataPC_Havana_0xb8bef9084_SUB_Cinematic_DateTime_Setup.bin",
+   "DataPC_Havana_0xb90b61f4a_SQ12_M30_RefillCrate_Master_Domino.bin",
+   "DataPC_Havana_0xbf685b388_GEN_Shop_GeneralStore_Interact.bin",
+   "DataPC_Havana_0xbfe3a39cb_SQ02_M050_SC005_Domino_InteractFade.bin",
+   "DataPC_Havana_0xc0b136b01_SQ12_M30_Fort_Door_Close_Domino.bin",
+   "DataPC_Havana_0xc102070a1_ASC_11_MusicStop.bin",
+   "DataPC_Havana_0xc11ea1386_SQ02_M040_SC006_Domino_InteractFade.bin",
+   "DataPC_Havana_0xc13dafe14_SQ12_M30_Ingredient_Patrol_Spanish_Spawn_1_Agile_005_Trigger.bin",
+   "DataPC_Havana_0xc13daff1f_SQ12_M30_Ingredient_Patrol_Spanish_Spawn_1_Agile_004_Trigger_Domino.bin",
+   "DataPC_Havana_0xc1df3bd09_SQ12_M30_Ingredient_BlockingGuard_Spanish_Spawn_2_Normal_001_Domino.bin",
+   "DataPC_Havana_0xc2442864e_SQ12_M30_Ingredient_Patrol_Spanish_Spawn_Super_001_Domino.bin",
+   "DataPC_Havana_0xc28920ff6_SQ12_M30_SC070_Escape_01_Domino.bin",
+   "DataPC_Havana_0xc4297cabf_SQ02_M40_shooting_ambushers_001.bin",
+   "DataPC_Havana_0xc438a9e96_SQ02_M40_shooting_ambushers_002.bin",
+   "DataPC_Havana_0xc438aa024_SQ02_M40_shooting_ambushers_003.bin",
+   "DataPC_Havana_0xc458ea2e5_SQ02_M40_head_shot_constraint.bin",
+   "DataPC_Havana_0xc487cfe15_SQ02_M40_tackle_constraint.bin",
+   "DataPC_Havana_0xc5118a825_AVT02_M20_Domino_Mission_Complete_Screen.bin",
+   "DataPC_Havana_0xc5a7d0804_SQ02_M20_Domino_ShortTail.bin",
+   "DataPC_Havana_0xc6a547e3a_HAV_AMBIENT_Boat_Patrols.bin",
+   "DataPC_Havana_0xc6e5dbf14_SQ02_M30_dummies_persist.bin",
+   "DataPC_Havana_0xc70a02b5a_AVT02_M20_Domino_Spawn_Checker.bin",
+   "DataPC_Havana_0xc77cfb0df_SUB_Cinematic_Setup_PersistHUD.bin",
+   "DataPC_Havana_0xc7e75bb27_SQ02_M20_Domino_FailCondition.bin",
+   "DataPC_Havana_0xc7e75bd58_SQ02_M20_Domino_FailCondition02.bin",
+   "DataPC_Havana_0xc8ab2c69d_AVT02_M30_Domino_RhonaHandler.bin",
+   "DataPC_Havana_0xcaa8f2ce9_SQ02_M030_Domino_TemplarTableProps.bin",
+   "DataPC_Havana_0xcab724485_GEN_SavePirates_RescueDiving.bin",
+   "DataPC_Havana_0xcb9de4c1e_AVT02_M10_Domino_ClearCrowd.bin",
+   "DataPC_Havana_0xcc46e8c77_GEN_Trigger_InteriorDoorHider.bin",
+   "DataPC_Havana_0xcc48dae42_SQ02_M20_dancer_constraint.bin",
+   "DataPC_Havana_0xcf86d93ab_AVT02_M20_Domino_RhonaHolder.bin",
+   "DataPC_Havana_0xd2509c95d_SS_SavePirates_DiveAndGoTo.bin",
+   "DataPC_Havana_0xd2c2cc314_SQ12_M30_SniperTurn_Domino.bin",
+   "DataPC_Havana_0xd3a59f3e0_SQ12_M30_Turn_Close_Domino.bin",
+   "DataPC_Havana_0xd3af9591e_SQ12_M30_Tail01_PlayVO_Domino.bin",
+   "DataPC_Havana_0xd40b66cdf_SQ12_M30_Escape_Assassin_Domino.bin",
+   "DataPC_Havana_0xd5483ef4a_SQ02_M10_follow_tavern_VOs.bin",
+   "DataPC_Havana_0xd658c8498_ASC_11_Setup.bin",
+   "DataPC_Havana_0xd9afdc2ca_GEN_SavePirates_Hostage_Coord.bin",
+   "DataPC_Havana_0xda2382ab9_AVT02_M10_RhonaSpawnedChecker.bin",
+   "DataPC_Havana_0xdae1160d3_SQ02_M50_Domino_Whistle_tutorial.bin",
+   "DataPC_Havana_0xdc19b8255_SQ12_M30_Tail_RopeDart_Failure.bin",
+   "DataPC_Havana_0xdc3c427a6_SQ02_M40_player_agile_attak.bin",
+   "DataPC_Havana_0xdda1f0d6e_SQ02_M20_no_shopping.bin",
+   "DataPC_Havana_0xddb2b74f7_SQ02_M10_SetPosTable_Replay_Domino.bin",
+   "DataPC_Havana_0xddb512405_SQ02_M10_BarFight_Stede_Domino.bin",
+   "DataPC_Havana_0xddd53e4dd_SQ02_M01_Escape_SmokeBomb_Tuto_Domino.bin",
+   "DataPC_Havana_0xddde96212_SQ02_M10_Escape_LaunchAmbush_Domino.bin",
+   "DataPC_Havana_0xdfe778cfc_SQ02_M040_FollowPart2_CameraCut_RELOAD.bin",
+   "DataPC_Havana_0xe173e8c90_SQ02_M050_SC059_Domino_InteractFade.bin",
+   "DataPC_Havana_0xe2a81eec9_SQ02_M000_Domino_IntroStepFade.bin",
+   "DataPC_Havana_0xe2ce08e4d_SQ02_M50_reload_door_position.bin",
+   "DataPC_Havana_0xe55cc6e8f_SQ02_M10_HarborMaster_Domino.bin",
+   "DataPC_Havana_0xe68652bb4_GEN_SavePirates_ReleaseToPatrol.bin",
+   "DataPC_Havana_0xe6c016fbf_AVT02_M40_Domino_HideBoat.bin",
+   "DataPC_Havana_0xe82148cc0_SQ02_M20_stage_desynch_domino.bin",
+   "DataPC_Havana_0xeccecfb1d_SQ12_M30_StalkHide_Domino.bin"
+  ],
+  "unmapped_decoded_scripts": 0,
+  "distinct_classes_used": 984,
+  "classes_in_exe_classinfo": 775,
+  "classes_without_classinfo": 209,
+  "classes_without_classinfo_list": [
+   [
+    "0x0013a1c6",
+    "Skeleton::BipedBoneID"
+   ],
+   [
+    "0x033e80f5",
+    "PlayerCharacterFilter"
+   ],
+   [
+    "0x0851e730",
+    "ActivityAcrobatics::Direction"
+   ],
+   [
+    "0x09416093",
+    "MiniFightSide"
+   ],
+   [
+    "0x0bb971c4",
+    "TagAIAction::RuleInsertionPriority"
+   ],
+   [
+    "0x0bfce977",
+    "WeaponDesc"
+   ],
+   [
+    "0x0cde7586",
+    "ActionPlayerBreath::SetBreathMode"
+   ],
+   [
+    "0x0e04fa13",
+    "MissionState"
+   ],
+   [
+    "0x0f631e4b",
+    "MapIconLocationEvent::Action"
+   ],
+   [
+    "0x0f98c8e9",
+    "MissionGameplayInputEventType"
+   ],
+   [
+    "0x106748a4",
+    "DamageType"
+   ],
+   [
+    "0x11df9764",
+    "PlayerEntityBuilderCondition::BuilderEvaluationType"
+   ],
+   [
+    "0x12c2994c",
+    "CrowdInteractionMode"
+   ],
+   [
+    "0x14124bc3",
+    "AIConditionEntity::EntitySelectionMode"
+   ],
+   [
+    "0x167f73b4",
+    "WhiteRoomCondition::WhiteRoomState"
+   ],
+   [
+    "0x1b72c227",
+    "ActivityFight::TargetMode"
+   ],
+   [
+    "0x1b780a52",
+    "SaveGameManager::SaveGameAction"
+   ],
+   [
+    "0x1de20fa5",
+    "ActivityPauseCoordinator::Mode"
+   ],
+   [
+    "0x1e82505a",
+    "ActivityAssassinate::DoubleAssassinationSettings"
+   ],
+   [
+    "0x1f36a139",
+    "CharacterAIReactionEmoStateCondition::UseEntity"
+   ],
+   [
+    "0x20b267ee",
+    "DiscoverySharingItem::DiscoverySharingCategory"
+   ],
+   [
+    "0x20b84ee9",
+    "ActionSetPlayerEntityBuilder::BuilderAction"
+   ],
+   [
+    "0x21aebe53",
+    "DeathCondition::DeadResolveType"
+   ],
+   [
+    "0x23f65710",
+    "ActionDLCMapMarker::AlternateIcon"
+   ],
+   [
+    "0x2599ccaf",
+    "InventoryItemCategory"
+   ],
+   [
+    "0x259ba8c1",
+    "259ba8c1"
+   ],
+   [
+    "0x26176692",
+    "Pad::PadButton"
+   ],
+   [
+    "0x279aa076",
+    "ZoneCondition::ZoneConditionMode"
+   ],
+   [
+    "0x28244c90",
+    "MissionStateContainerType"
+   ],
+   [
+    "0x2af8e45d",
+    "2af8e45d"
+   ],
+   [
+    "0x2b518221",
+    "ReactionCondition::ReactionResolveType"
+   ],
+   [
+    "0x2b69b76a",
+    "InteractCondition::FaceThisEntitySelectionType"
+   ],
+   [
+    "0x2b8362ba",
+    "BoundingVolumeBasedDistanceCondition::BVSource"
+   ],
+   [
+    "0x2c874a05",
+    "NavigationSpeed"
+   ],
+   [
+    "0x2d34be13",
+    "PropertyControllerBlendType"
+   ],
+   [
+    "0x2dad13e3",
+    "Language"
+   ],
+   [
+    "0x2dc0a985",
+    "LifeCondition::CompareType"
+   ],
+   [
+    "0x301cbd67",
+    "ActionFortTowerManager::FortTowerManagerAction"
+   ],
+   [
+    "0x3142aaaa",
+    "EntityDescriptor::EntityDescriptorExplicitShip"
+   ],
+   [
+    "0x31815f9f",
+    "ActivitySheathWeapon::SheathWeaponMode"
+   ],
+   [
+    "0x33553051",
+    "ShipInfoEventType"
+   ],
+   [
+    "0x36133163",
+    "DistanceCondition::DistanceConditionType"
+   ],
+   [
+    "0x3829f0e1",
+    "3829f0e1"
+   ],
+   [
+    "0x383f15f3",
+    "RotationType"
+   ],
+   [
+    "0x390769c0",
+    "ActivityCarryEntity::CarryEntityCommandType"
+   ],
+   [
+    "0x39d3924b",
+    "ValueComparisonSource"
+   ],
+   [
+    "0x3a3985fd",
+    "CharacterLocationCondition::CharacterLocationType"
+   ],
+   [
+    "0x3a91e0cd",
+    "GcLNavalTowerACGA::FortTowerState"
+   ],
+   [
+    "0x3adc5797",
+    "ShipDamageCondition::DamagerCheck"
+   ],
+   [
+    "0x3bebd61c",
+    "InventoryCondition::ItemType"
+   ],
+   [
+    "0x3c7a4f17",
+    "3c7a4f17"
+   ],
+   [
+    "0x3c8eb0f4",
+    "ZoneCondition::ZoneConditionType"
+   ],
+   [
+    "0x3d6de38b",
+    "ShipHealthCondition::WatchType"
+   ],
+   [
+    "0x3e22d969",
+    "AFSCategory"
+   ],
+   [
+    "0x3ef2ef15",
+    "ActivityJump::ActivityJumpResolveType"
+   ],
+   [
+    "0x3fe26061",
+    "WeatherGameplayUsage"
+   ],
+   [
+    "0x442a6340",
+    "PresentDayEntityStateAction::ActionHint"
+   ],
+   [
+    "0x457bc0d1",
+    "HitLocation"
+   ],
+   [
+    "0x4638bb00",
+    "DestructionLevel"
+   ],
+   [
+    "0x4b771948",
+    "ActionAFSMessage::AFSMessageType"
+   ]
+  ],
+  "classes_in_425_catalog": 343,
+  "classes_not_in_425_catalog": 641,
+  "distinct_operator_classes": 109,
+  "distinct_external_target_ids": 22744,
+  "script_ref_edges": 1454
+ },
+ "totals": {
+  "objects": 2185544,
+  "holders": 148348,
+  "operators": 64777,
+  "variables": 55577,
+  "variable_definitions": 27994,
+  "ports": 380871,
+  "curves": 2,
+  "dyn_properties": 298716,
+  "external_ref_occurrences": 73144,
+  "external_ref_edges": 43578,
+  "script_ref_edges": 1454,
+  "strings_all": 1493050,
+  "strings_nonempty": 389470,
+  "string_chars": 2293913,
+  "distinct_nonempty_strings": 5869,
+  "const_bool": 0,
+  "const_int": 1645557,
+  "const_float": 62228,
+  "const_vector": 18699,
+  "const_string": 7609,
+  "const_ref": 228707,
+  "const_null": 35002,
+  "const_total": 1997802,
+  "operator_parent_root": 64777,
+  "operator_parent_other": 0
+ },
+ "top_operators": [
+  {
+   "class_crc": "0xfb2b990e",
+   "class_name": "AIConditionOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 2789,
+   "n_occurrences": 9380,
+   "data_classes": "AIConditionOperatorData:0x43c37eec:9380",
+   "ports_used": "In:d1:13093;NotVerified:d2:13093;Stop:d1:13093;Stopped:d2:13093;Verified:d2:13093",
+   "args_used": "ArgumentData:d1:44663;Duration:d1:13093;Entity:d1:13093;Entity2:d1:13093",
+   "descriptor_ports": "In,Stop,Verified,NotVerified,Stopped"
+  },
+  {
+   "class_crc": "0x4cc1ed78",
+   "class_name": "AIActionOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 2227,
+   "n_occurrences": 8810,
+   "data_classes": "AIActionEntityOperatorData:0x304b0c85:8810",
+   "ports_used": "In:d1:12942;Out:d2:12942;Stop:d1:12942",
+   "args_used": "ArgumentData:d1:80862;Entity:d1:12942;Entity2:d1:12942",
+   "descriptor_ports": "In,Stop,Out"
+  },
+  {
+   "class_crc": "0x74040593",
+   "class_name": "NopOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 1773,
+   "n_occurrences": 8695,
+   "data_classes": "DominoOperatorData:0x0ec6c309:8695",
+   "ports_used": "In:d1:11764;Out:d2:11764",
+   "args_used": "",
+   "descriptor_ports": "In,Out"
+  },
+  {
+   "class_crc": "0xb1a8a226",
+   "class_name": "DelayOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 1532,
+   "n_occurrences": 3686,
+   "data_classes": "DelayOperatorData:0x88dc904a:3686",
+   "ports_used": "Finished:d2:4928;Pause:d1:4928;Resume:d1:4928;Start:d1:4928;Stop:d1:4928;Stopped:d2:4928",
+   "args_used": "DelayInSeconds:d1:4928;ElapsedSeconds:d2:4928;RemainingSeconds:d2:4928",
+   "descriptor_ports": "Start,Stop,Pause,Resume,Finished,Stopped"
+  },
+  {
+   "class_crc": "0x6e3a1ab6",
+   "class_name": "WaitForPlayerOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 1514,
+   "n_occurrences": 1612,
+   "data_classes": "DominoOperatorData:0x0ec6c309:1612",
+   "ports_used": "In:d1:1846;Out:d2:1846",
+   "args_used": "",
+   "descriptor_ports": "In,Out"
+  },
+  {
+   "class_crc": "0x500ba672",
+   "class_name": "WaitAllOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 1206,
+   "n_occurrences": 1994,
+   "data_classes": "WaitAllOperatorData:0x999d9da7:1994",
+   "ports_used": "All In:d2:3259;In1:d1:3259;In2:d1:3259;Reset:d1:3259;In3:d1:1266;In4:d1:537;In5:d1:320;In6:d1:188;In7:d1:117;In8:d1:87;In9:d1:50;In10:d1:33;In11:d1:20;In12:d1:16;In13:d1:14;In14:d1:11;In15:d1:8;In16:d1:7;In17:d1:5;In18:d1:5;In19:d1:4;In20:d1:4",
+   "args_used": "",
+   "descriptor_ports": "Reset,AllIn"
+  },
+  {
+   "class_crc": "0x2e41eff3",
+   "class_name": "EmbeddedScriptOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 957,
+   "n_occurrences": 2525,
+   "data_classes": "DominoSingleContextScopedOperatorData:0x87181ae1:2525",
+   "ports_used": "In:d1:2928;Out:d2:2896;Stop:d1:560;Stopped:d2:234;InStop:d1:115;InStart:d1:83;Interupt:d1:22;Interupted:d2:22;Interrupt:d1:19;OutStop:d2:18;Fail:d2:17;stop:d1:17;Out_Success:d2:15;Success:d2:15;Cancel:d1:14;Interrupted:d2:13;Out_Fail:d2:13;Cancelled:d2:12;Skip:d1:12;Skipped:d2:12;Start:d1:11;InMonit",
+   "args_used": "",
+   "descriptor_ports": ""
+  },
+  {
+   "class_crc": "0x563df12d",
+   "class_name": "DominoSubScriptOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 933,
+   "n_occurrences": 1641,
+   "data_classes": "DominoSubScriptOperatorData:0x037f8e26:1641",
+   "ports_used": "In:d1:1573;Out:d2:1416;Stop:d1:516;Faded:d2:163;NotFaded:d2:163;Stopped:d2:101;InLoad:d1:67;InUnload:d1:67;Stopped Checks:d2:61;Abort Action:d2:56;Stop Checks:d1:56;Cancel:d1:42;Cancelled:d2:42;Start:d1:38;Fail:d2:37;Abort:d1:33;Aborted:d2:32;PlayerInputAborted:d2:30;Interrupt:d1:20;Loud_Crew:d1:19;",
+   "args_used": "",
+   "descriptor_ports": ""
+  },
+  {
+   "class_crc": "0x734bb3f8",
+   "class_name": "ReferenceOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 908,
+   "n_occurrences": 2094,
+   "data_classes": "ReferenceOperatorData:0x538a9414:2094",
+   "ports_used": "In:d1:2272;Out:d2:2272",
+   "args_used": "AcquiredEntity:d2:2272;EntityAliasSelector:d1:2272;ReferencedEntity:d1:2272",
+   "descriptor_ports": "In,Out"
+  },
+  {
+   "class_crc": "0x70a764e2",
+   "class_name": "FxOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 886,
+   "n_occurrences": 2252,
+   "data_classes": "FxOperatorData:0x8f2aed00:2252",
+   "ports_used": "Ended:d2:2555;Start Fx:d1:2555;Stop Fx:d1:2555",
+   "args_used": "ArgumentData:d1:5110;Entity:d1:2555",
+   "descriptor_ports": "StartFx,StopFx,Ended"
+  },
+  {
+   "class_crc": "0xc5e20b58",
+   "class_name": "SpawnOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 838,
+   "n_occurrences": 2015,
+   "data_classes": "SpawnOperatorData:0x886b33a0:2015",
+   "ports_used": "In:d1:2423;Out:d2:2423",
+   "args_used": "Entity:d1:2423;EntityAliasSelector:d1:2423;SpawnedEntity:d2:2423",
+   "descriptor_ports": "In,Out"
+  },
+  {
+   "class_crc": "0xfc61750f",
+   "class_name": "SetVariableOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 829,
+   "n_occurrences": 2362,
+   "data_classes": "SetVariableOperatorData:0xcf750261:2362",
+   "ports_used": "In:d1:4341;Out:d2:4341",
+   "args_used": "Max:d1:4341;Min:d1:4341;Target:d2:4341;Value:d1:4341",
+   "descriptor_ports": "In,Out"
+  },
+  {
+   "class_crc": "0x5e0759d4",
+   "class_name": "ActorCustomActionOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 655,
+   "n_occurrences": 2524,
+   "data_classes": "ActorCustomActionOperatorData:0x04088d98:2524",
+   "ports_used": "Failed:d2:3299;In:d1:3299;Out:d2:3299;Stop:d1:3299;Stopped:d2:3299",
+   "args_used": "ActorEntity:d1:3299;CustomActionPack:d1:3299;CustomActionPlayType:d1:3299;DisplaceToPositionReference:d1:3299;ExitActionMovementState:d1:3299;ForceLODToNearest:d1:3299;KeepRunningOnExit:d1:3299;LookAtEntity:d1:3299;PlaybackMode:d1:3299;PositionalReference:d1:3299;SkipWhenDead:d1:3299;StopCycleBreake",
+   "descriptor_ports": "In,Stop,Out,Stopped,Failed"
+  },
+  {
+   "class_crc": "0x7682912f",
+   "class_name": "DynamicActionBlockLoaderOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 619,
+   "n_occurrences": 665,
+   "data_classes": "DynamicActionBlockLoaderOperatorData:0xb9921f32:665",
+   "ports_used": "In:d1:677;Out:d2:677",
+   "args_used": "DynamicActionBlockReferences:d1:677;TargetActionKit:d1:677",
+   "descriptor_ports": "In,Out"
+  },
+  {
+   "class_crc": "0xaf7a8a87",
+   "class_name": "AIActivityOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 577,
+   "n_occurrences": 1184,
+   "data_classes": "AIActivityOperatorData:0x0254638c:1184",
+   "ports_used": "In:d1:1438;Out:d2:1438;Stop:d1:1438",
+   "args_used": "ArgumentData:d1:8247;Entity:d1:1438;Entity2:d1:1438",
+   "descriptor_ports": "In,Stop,Out"
+  },
+  {
+   "class_crc": "0x0907971b",
+   "class_name": "GetPlayerShipEntityOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 504,
+   "n_occurrences": 542,
+   "data_classes": "GetPlayerShipEntityData:0x5a2cbe02:542",
+   "ports_used": "In:d1:572;Out:d2:572",
+   "args_used": "PlayerShipEntity:d2:572",
+   "descriptor_ports": "In,Out"
+  },
+  {
+   "class_crc": "0xf9dec204",
+   "class_name": "SetEntityPositionOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 490,
+   "n_occurrences": 1008,
+   "data_classes": "SetEntityPositionOperatorData:0xcb522b0d:1008",
+   "ports_used": "In:d1:1175;Out:d2:1175",
+   "args_used": "Entity:d1:1175;Pitch:d1:1175;Roll:d1:1175;TargetOrientation:d1:1175;TargetPosition:d1:1175;Yaw:d1:1175",
+   "descriptor_ports": "In,Out"
+  },
+  {
+   "class_crc": "0x3f1a6608",
+   "class_name": "ActorGotoOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 482,
+   "n_occurrences": 1143,
+   "data_classes": "ActorGotoOperatorData:0x826414c6:1143",
+   "ports_used": "Failed:d2:1355;In:d1:1355;Reacted:d2:1355;Stop:d1:1355;Stopped:d2:1355;Success:d2:1355",
+   "args_used": "EntityInputData:d1:11090;ActorEntity:d1:1355;AllowAcrobatics:d1:1355;CanChargePlayer:d1:1355;Destination:d1:1355;DestinationReachDist:d1:1355;EnableCharge:d1:1355;EnableNavigationErrorDetection:d1:1355;FollowedTarget:d1:1355;ForceGentlePushCrowdInteractionMode:d1:1355;GoToSpeed:d1:1355;HighPriorityN",
+   "descriptor_ports": "In,Stop,Out,Stopped,Reacted,Failed"
+  },
+  {
+   "class_crc": "0x8569d0e0",
+   "class_name": "CompareOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 441,
+   "n_occurrences": 1129,
+   "data_classes": "CompareOperatorData:0x7fda8f14:1129",
+   "ports_used": "In:d1:1510;A == B:d2:1337;A != B:d2:1332;StopWait:d1:434;StoppedWait:d2:434;A < B:d2:113;A >= B:d2:108;A > B:d2:70;A <= B:d2:65",
+   "args_used": "",
+   "descriptor_ports": ""
+  },
+  {
+   "class_crc": "0xdba04ed8",
+   "class_name": "ObjectLoadedOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 403,
+   "n_occurrences": 622,
+   "data_classes": "ObjectLoadedOperatorData:0x2b23da54:622",
+   "ports_used": "All Loaded:d2:923;Else:d2:923;In:d1:923;StopWait:d1:879;StoppedWait:d2:879",
+   "args_used": "",
+   "descriptor_ports": ""
+  },
+  {
+   "class_crc": "0x3307c315",
+   "class_name": "CinematicOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 363,
+   "n_occurrences": 437,
+   "data_classes": "CinematicOperatorData:0x097e2438:437",
+   "ports_used": "Abort:d1:437;Aborted:d2:437;Loop Stopped:d2:437;Pause:d1:437;Paused:d2:437;Skip to End:d1:437;Started:d2:437;Stop Loop:d1:437;Stop Loop Now:d1:437;Completed:d2:432;Start:d1:420;Loop:d1:416;Completed at 'EndLoop':d2:5;Loop between 'Cin_Start' and End:d1:5;Loop between 'Start_Cin' and End:d1:5;Loop be",
+   "args_used": "ArgumentData:d1:2937;ReferentialOverride:d1:437;TracksToDisable:d1:437;TracksToEnable:d1:437",
+   "descriptor_ports": "Start,Abort,Pause,SkipToEnd,StartLoop,StopLoop,StopLoopNow,Completed,Aborted,Started,Paused,LoopStopped"
+  },
+  {
+   "class_crc": "0xf18632f0",
+   "class_name": "CinematicSyncPointOperator2",
+   "root": "DominoScriptObject",
+   "n_scripts": 339,
+   "n_occurrences": 671,
+   "data_classes": "CinematicSyncPointOperator2Data:0x0b2b8643:671",
+   "ports_used": "In:d1:697;Stop:d1:697;Stopped:d2:697;Sync Point Reached:d2:697",
+   "args_used": "",
+   "descriptor_ports": "In,Stop,SyncPointReached,Stopped"
+  },
+  {
+   "class_crc": "0xa7e68033",
+   "class_name": "AbilitySetOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 289,
+   "n_occurrences": 373,
+   "data_classes": "AbilitySetOperatorData:0x4efc72b3:373",
+   "ports_used": "Reverted:d2:390;Start:d1:390;Stop:d1:390",
+   "args_used": "",
+   "descriptor_ports": "Start,Stop,Reverted"
+  },
+  {
+   "class_crc": "0x50959037",
+   "class_name": "SoundPostEventOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 225,
+   "n_occurrences": 364,
+   "data_classes": "SoundPlaybackOperatorData:0x6999b906:364",
+   "ports_used": "Play:d1:415;Posted:d2:405;Ended:d2:10",
+   "args_used": "Sound:d1:415;Target:d1:415",
+   "descriptor_ports": "Play,Out"
+  },
+  {
+   "class_crc": "0x914eb85e",
+   "class_name": "SoundSpeechOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 224,
+   "n_occurrences": 870,
+   "data_classes": "SoundSpeechOperatorData:0x04ac4a3d:870",
+   "ports_used": "Play:d1:999;Ended:d2:950;Posted:d2:49",
+   "args_used": "Speech:d1:999;Target:d1:999",
+   "descriptor_ports": ""
+  },
+  {
+   "class_crc": "0xaafe9fef",
+   "class_name": "DoWhileOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 218,
+   "n_occurrences": 316,
+   "data_classes": "DoWhileOperatorData:0xc9ae743b:316",
+   "ports_used": "Done:d2:398;Interrupt:d1:398;Interrupted:d2:398;Start:d1:398",
+   "args_used": "",
+   "descriptor_ports": "ContentDone"
+  },
+  {
+   "class_crc": "0x0e3f09f6",
+   "class_name": "ActingOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 205,
+   "n_occurrences": 639,
+   "data_classes": "ActingOperatorData:0x1e7b2992:639",
+   "ports_used": "Finished:d2:819;Start:d1:819;Stop:d1:819;Stopped:d2:819",
+   "args_used": "Action:d1:819;ActionBlendOverride:d1:819;Loop:d1:819;PositionalReference:d1:819;TargetActor:d1:819;UseActionBlendOverride:d1:819",
+   "descriptor_ports": "In,Stop,Out,Stopped"
+  },
+  {
+   "class_crc": "0x5ebc2498",
+   "class_name": "DataLayerOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 184,
+   "n_occurrences": 273,
+   "data_classes": "DataLayerOperatorData:0x8ed2e66d:273",
+   "ports_used": "In:d1:281;Stop:d1:281;Stopped:d2:281",
+   "args_used": "ArgumentData:d1:562;AttachEntity:d1:281;AttachOffset:d1:281",
+   "descriptor_ports": "In,Stop,Out"
+  },
+  {
+   "class_crc": "0xb80713c4",
+   "class_name": "HideHudOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 183,
+   "n_occurrences": 197,
+   "data_classes": "HideHudOperatorData:0x6075955c:197",
+   "ports_used": "Reverted:d2:199;Start:d1:199;Stop:d1:199",
+   "args_used": "",
+   "descriptor_ports": "Start,Stop,Reverted"
+  },
+  {
+   "class_crc": "0x90305111",
+   "class_name": "ForEachOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 170,
+   "n_occurrences": 294,
+   "data_classes": "ForEachOperatorData:0xa7538d97:294",
+   "ports_used": "Done:d2:406;Interrupt:d1:406;Interrupted:d2:406;Start:d1:406",
+   "args_used": "Array:d1:406",
+   "descriptor_ports": ""
+  },
+  {
+   "class_crc": "0x2b6604db",
+   "class_name": "OnSpawnChangedOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 167,
+   "n_occurrences": 247,
+   "data_classes": "OnSpawnChangedOperatorData:0x6486ff78:247",
+   "ports_used": "In:d1:250;Shutdown:d2:250;Stop:d1:250;Stopped:d2:250;Unspawned:d2:250",
+   "args_used": "SpawnedEntity:d1:250",
+   "descriptor_ports": "In,Stop,Unspawned,Shutdown,Stopped"
+  },
+  {
+   "class_crc": "0x6651e102",
+   "class_name": "DynamicActionBlockUnloaderOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 161,
+   "n_occurrences": 169,
+   "data_classes": "DynamicActionBlockUnloaderOperatorData:0x08998639:169",
+   "ports_used": "In:d1:170;Out:d2:170",
+   "args_used": "",
+   "descriptor_ports": "In,Out"
+  },
+  {
+   "class_crc": "0x4e900049",
+   "class_name": "DebugTextOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 153,
+   "n_occurrences": 378,
+   "data_classes": "DebugTextOperatorData:0x0bf8ad67:378",
+   "ports_used": "In:d1:400;Out:d2:400;Stop:d1:400",
+   "args_used": "ArgumentData:d1:1590;Entity:d1:400",
+   "descriptor_ports": "In,Stop,Out"
+  },
+  {
+   "class_crc": "0x0e3c2900",
+   "class_name": "CinematicStreamingOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 144,
+   "n_occurrences": 192,
+   "data_classes": "CinematicStreamingOperatorData:0xae1675ca:192",
+   "ports_used": "In:d1:209;Out:d2:209;Stop:d1:209",
+   "args_used": "CinematicScenes:d1:209",
+   "descriptor_ports": "In,Stop,Out"
+  },
+  {
+   "class_crc": "0x8b375225",
+   "class_name": "ParallelForEachOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 141,
+   "n_occurrences": 217,
+   "data_classes": "ParallelForEachOperatorData:0x1f780313:217",
+   "ports_used": "All Finished:d2:376;Interrupt:d1:376;Interrupted:d2:376;Start:d1:376",
+   "args_used": "Data:d1:376;Data2:d1:376;Data3:d1:376",
+   "descriptor_ports": "Start,Break,Done,Broken,ContentStart,ContentDone,ContentBreak"
+  },
+  {
+   "class_crc": "0x3d528db2",
+   "class_name": "BasicMathOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 126,
+   "n_occurrences": 241,
+   "data_classes": "BasicMathOperatorData:0x83b22158:241",
+   "ports_used": "False:d2:306;In:d1:306;Out:d2:306;True:d2:306",
+   "args_used": "ArgumentData:d1:609;ArgumentData:d2:306",
+   "descriptor_ports": ""
+  },
+  {
+   "class_crc": "0xaf213910",
+   "class_name": "RandomFlowOutputOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 123,
+   "n_occurrences": 187,
+   "data_classes": "DominoOperatorData:0x0ec6c309:187",
+   "ports_used": "0.50:d2:224;In:d1:210;0.33:d2:156;0.20:d2:63;0.25:d2:52;0.17:d2:42;0.13:d2:32;0.14:d2:14;0.10:d2:5;0.90:d2:5;0.80:d2:3;0.00:d2:2",
+   "args_used": "",
+   "descriptor_ports": "In"
+  },
+  {
+   "class_crc": "0xbf5bb75a",
+   "class_name": "ActorLookAtOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 121,
+   "n_occurrences": 300,
+   "data_classes": "ActorLookAtOperatorData:0x6bf1718c:300",
+   "ports_used": "In:d1:323;Stop:d1:323;Stopped:d2:323",
+   "args_used": "ActorEntity:d1:323;LookAtEntity:d1:323;LookAtStyle:d1:323;TurnFeetOnly:d1:323",
+   "descriptor_ports": "In,Stop,Stopped"
+  },
+  {
+   "class_crc": "0xf8f40125",
+   "class_name": "GetShipSubEntitiesOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 107,
+   "n_occurrences": 137,
+   "data_classes": "GetShipSubEntitiesData:0x6e55e649:137",
+   "ports_used": "In:d1:230;Out:d2:230",
+   "args_used": "EntityLabel:d1:230;ShipSubEntities:d2:230;TargetShipEntity:d1:230",
+   "descriptor_ports": "In,Out"
+  },
+  {
+   "class_crc": "0xe64b3fe9",
+   "class_name": "AnimateEntityOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 103,
+   "n_occurrences": 229,
+   "data_classes": "AnimateEntityOperatorData:0xd36521c1:229",
+   "ports_used": "Done:d2:250;Start:d1:250;Stop:d1:250;Stopped:d2:250",
+   "args_used": "TargetEntity:d1:250",
+   "descriptor_ports": "Start,Stop,Done,Stopped"
+  }
+ ],
+ "top_referenced_ids": [
+  {
+   "target_id_hex": "0x57ca7b76",
+   "n_scripts": 643,
+   "n_refs": 1772,
+   "kinds": "ref:1772",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_Abstergo_0x7426bbf6b_P01_M010_SC020_Domino_Camera_Tutorial.bin",
+    "DataPC_Abstergo_0x7426bbf86_P01_M060_SC100_Domino_Working_Area_Free_Roam.bin",
+    "DataPC_Abstergo_0x7426bbf8b_P01_M060_SC090_Domino_Walk_and_Talk_Working_Area.bin",
+    "DataPC_Abstergo_0x7426bbf9a_P01_M040_Domino_Free_Roam.bin",
+    "DataPC_Abstergo_0x75084d5dc_P03_M030_Domino_Hack_Camera_Control_Panel.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0x8099a",
+   "n_scripts": 569,
+   "n_refs": 859,
+   "kinds": "handle:859",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_Abstergo_0x7d398a7db_ABE_E_SCL_Man_Sitting_On_Chair_01.bin",
+    "DataPC_CaribbeanSea_0x672ffad11_BOARDING_Domino_BoardingEnd.bin",
+    "DataPC_CaribbeanSea_0x76ef752a5_SQ06_M30_Domino_LocateBlackbeard.bin",
+    "DataPC_CaribbeanSea_0x7a2427e46_SQ03_M20_HornigoldOnJackdaw_DominoSpawner.bin",
+    "DataPC_CaribbeanSea_0x7be8529e0_Economy_Tavern_FightRing_Domino.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0x6597dbe21",
+   "n_scripts": 267,
+   "n_refs": 267,
+   "kinds": "ref:267",
+   "target_is_script": "yes",
+   "target_script_names": "SUB_Cinematic_Setup",
+   "scripts_sample": [
+    "DataPC_Abstergo_0x81aaa1521_P01_SC030_Domino_WelcomeImMelanie.bin",
+    "DataPC_Abstergo_0x81aaa17d0_P01_SC040_Domino_MelanieGivesYouTheCommunicator.bin",
+    "DataPC_Abstergo_0x81aaa1a17_P01_SC080_Domino_ImTheBoss.bin",
+    "DataPC_Abstergo_0x81aaa1c8f_P01_SC010_Domino_PresentReveal.bin",
+    "DataPC_Abstergo_0x81aaa1e7f_P01_SC110_Domino_YourOwnCubicle.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0x6597dbe22",
+   "n_scripts": 267,
+   "n_refs": 267,
+   "kinds": "handle:267",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_Abstergo_0x81aaa1521_P01_SC030_Domino_WelcomeImMelanie.bin",
+    "DataPC_Abstergo_0x81aaa17d0_P01_SC040_Domino_MelanieGivesYouTheCommunicator.bin",
+    "DataPC_Abstergo_0x81aaa1a17_P01_SC080_Domino_ImTheBoss.bin",
+    "DataPC_Abstergo_0x81aaa1c8f_P01_SC010_Domino_PresentReveal.bin",
+    "DataPC_Abstergo_0x81aaa1e7f_P01_SC110_Domino_YourOwnCubicle.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0x6597dbe23",
+   "n_scripts": 267,
+   "n_refs": 267,
+   "kinds": "handle:267",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_Abstergo_0x81aaa1521_P01_SC030_Domino_WelcomeImMelanie.bin",
+    "DataPC_Abstergo_0x81aaa17d0_P01_SC040_Domino_MelanieGivesYouTheCommunicator.bin",
+    "DataPC_Abstergo_0x81aaa1a17_P01_SC080_Domino_ImTheBoss.bin",
+    "DataPC_Abstergo_0x81aaa1c8f_P01_SC010_Domino_PresentReveal.bin",
+    "DataPC_Abstergo_0x81aaa1e7f_P01_SC110_Domino_YourOwnCubicle.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0x660f30675",
+   "n_scripts": 267,
+   "n_refs": 267,
+   "kinds": "handle:267",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_Abstergo_0x81aaa1521_P01_SC030_Domino_WelcomeImMelanie.bin",
+    "DataPC_Abstergo_0x81aaa17d0_P01_SC040_Domino_MelanieGivesYouTheCommunicator.bin",
+    "DataPC_Abstergo_0x81aaa1a17_P01_SC080_Domino_ImTheBoss.bin",
+    "DataPC_Abstergo_0x81aaa1c8f_P01_SC010_Domino_PresentReveal.bin",
+    "DataPC_Abstergo_0x81aaa1e7f_P01_SC110_Domino_YourOwnCubicle.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0x697b751f5",
+   "n_scripts": 267,
+   "n_refs": 267,
+   "kinds": "handle:267",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_Abstergo_0x81aaa1521_P01_SC030_Domino_WelcomeImMelanie.bin",
+    "DataPC_Abstergo_0x81aaa17d0_P01_SC040_Domino_MelanieGivesYouTheCommunicator.bin",
+    "DataPC_Abstergo_0x81aaa1a17_P01_SC080_Domino_ImTheBoss.bin",
+    "DataPC_Abstergo_0x81aaa1c8f_P01_SC010_Domino_PresentReveal.bin",
+    "DataPC_Abstergo_0x81aaa1e7f_P01_SC110_Domino_YourOwnCubicle.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0xc49f6fe02",
+   "n_scripts": 267,
+   "n_refs": 267,
+   "kinds": "handle:267",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_Abstergo_0x81aaa1521_P01_SC030_Domino_WelcomeImMelanie.bin",
+    "DataPC_Abstergo_0x81aaa17d0_P01_SC040_Domino_MelanieGivesYouTheCommunicator.bin",
+    "DataPC_Abstergo_0x81aaa1a17_P01_SC080_Domino_ImTheBoss.bin",
+    "DataPC_Abstergo_0x81aaa1c8f_P01_SC010_Domino_PresentReveal.bin",
+    "DataPC_Abstergo_0x81aaa1e7f_P01_SC110_Domino_YourOwnCubicle.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0x870bc01b2",
+   "n_scripts": 181,
+   "n_refs": 263,
+   "kinds": "ref:263",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_Abstergo_0x6597dbe21_SUB_Cinematic_Setup.bin",
+    "DataPC_Abstergo_0x75084d5e6_P03_M020_SC020_Domino_Meet_Melanie_At_Elevator.bin",
+    "DataPC_CaribbeanSea_0x6597dbe21_SUB_Cinematic_Setup.bin",
+    "DataPC_CaribbeanSea_0x6b4e94920_SQ02_M060_SC080_Domino_CalmAfterTheStorm.bin",
+    "DataPC_CaribbeanSea_0x715838e17_SS_BuriedChest_Parent.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0x89ed19802",
+   "n_scripts": 163,
+   "n_refs": 163,
+   "kinds": "ref:163",
+   "target_is_script": "yes",
+   "target_script_names": "SUB_ReloadFader",
+   "scripts_sample": [
+    "DataPC_CaribbeanSea_0x690e6000b_SQ06_M030_SC090_Domino_SendThemToHell.bin",
+    "DataPC_CaribbeanSea_0x69a30b55c_SQ03_M040_SC010_Domino_ProperDefenses.bin",
+    "DataPC_CaribbeanSea_0x6b55fcc7b_SQ06_M030_SC100_Domino_DyingCaptain.bin",
+    "DataPC_CaribbeanSea_0x6c013c909_SQ03_M040_SC050_Domino_SpotManOfWar.bin",
+    "DataPC_CaribbeanSea_0x6ce465b71_SQ06_M020_SC010_Domino_MeetingBlackbeard.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0x89ed19803",
+   "n_scripts": 163,
+   "n_refs": 163,
+   "kinds": "handle:163",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_CaribbeanSea_0x690e6000b_SQ06_M030_SC090_Domino_SendThemToHell.bin",
+    "DataPC_CaribbeanSea_0x69a30b55c_SQ03_M040_SC010_Domino_ProperDefenses.bin",
+    "DataPC_CaribbeanSea_0x6b55fcc7b_SQ06_M030_SC100_Domino_DyingCaptain.bin",
+    "DataPC_CaribbeanSea_0x6c013c909_SQ03_M040_SC050_Domino_SpotManOfWar.bin",
+    "DataPC_CaribbeanSea_0x6ce465b71_SQ06_M020_SC010_Domino_MeetingBlackbeard.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0x89ed19804",
+   "n_scripts": 163,
+   "n_refs": 163,
+   "kinds": "handle:163",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_CaribbeanSea_0x690e6000b_SQ06_M030_SC090_Domino_SendThemToHell.bin",
+    "DataPC_CaribbeanSea_0x69a30b55c_SQ03_M040_SC010_Domino_ProperDefenses.bin",
+    "DataPC_CaribbeanSea_0x6b55fcc7b_SQ06_M030_SC100_Domino_DyingCaptain.bin",
+    "DataPC_CaribbeanSea_0x6c013c909_SQ03_M040_SC050_Domino_SpotManOfWar.bin",
+    "DataPC_CaribbeanSea_0x6ce465b71_SQ06_M020_SC010_Domino_MeetingBlackbeard.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0x89ed19806",
+   "n_scripts": 163,
+   "n_refs": 163,
+   "kinds": "handle:163",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_CaribbeanSea_0x690e6000b_SQ06_M030_SC090_Domino_SendThemToHell.bin",
+    "DataPC_CaribbeanSea_0x69a30b55c_SQ03_M040_SC010_Domino_ProperDefenses.bin",
+    "DataPC_CaribbeanSea_0x6b55fcc7b_SQ06_M030_SC100_Domino_DyingCaptain.bin",
+    "DataPC_CaribbeanSea_0x6c013c909_SQ03_M040_SC050_Domino_SpotManOfWar.bin",
+    "DataPC_CaribbeanSea_0x6ce465b71_SQ06_M020_SC010_Domino_MeetingBlackbeard.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0x89ed1984a",
+   "n_scripts": 163,
+   "n_refs": 163,
+   "kinds": "handle:163",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_CaribbeanSea_0x690e6000b_SQ06_M030_SC090_Domino_SendThemToHell.bin",
+    "DataPC_CaribbeanSea_0x69a30b55c_SQ03_M040_SC010_Domino_ProperDefenses.bin",
+    "DataPC_CaribbeanSea_0x6b55fcc7b_SQ06_M030_SC100_Domino_DyingCaptain.bin",
+    "DataPC_CaribbeanSea_0x6c013c909_SQ03_M040_SC050_Domino_SpotManOfWar.bin",
+    "DataPC_CaribbeanSea_0x6ce465b71_SQ06_M020_SC010_Domino_MeetingBlackbeard.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0x61569458",
+   "n_scripts": 130,
+   "n_refs": 140,
+   "kinds": "ref:140",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_Abstergo_0x81aaa282c_P03_SC080_Domino_EavesdropOnMelanieAndOlivier.bin",
+    "DataPC_Abstergo_0x81aaa2f0d_P04_SC040_Domino_SecurityFootage.bin",
+    "DataPC_CaribbeanSea_0x45ce35fde_GEN_NGL_LowerTheDivingBell_Domino.bin",
+    "DataPC_CaribbeanSea_0x66c9ba673_SUB_Domino_RHP_Camera.bin",
+    "DataPC_CaribbeanSea_0x672ffad11_BOARDING_Domino_BoardingEnd.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0x5fd638903",
+   "n_scripts": 126,
+   "n_refs": 522,
+   "kinds": "handle:522",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_CaribbeanSea_0x45ce360c8_GEN_NGL_RaiseTheDivingBell_Domino.bin",
+    "DataPC_CaribbeanSea_0x6d4a79515_SQ06_M020_SC050_CIN_BecomingBlackbeard.bin",
+    "DataPC_CaribbeanSea_0x715838e17_SS_BuriedChest_Parent.bin",
+    "DataPC_CaribbeanSea_0x7180a472f_SQ05_M010_SC070_Domino_MeetTorres.bin",
+    "DataPC_CaribbeanSea_0x730e65b28_SQ03_M030_SC050_Domino_ItAintWorkIfYouLoveIt.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0x1d8dccfcf",
+   "n_scripts": 103,
+   "n_refs": 460,
+   "kinds": "handle:460",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_CaribbeanSea_0x81e470129_AVT01_M40_SC030_Domino_SE_Defend.bin",
+    "DataPC_CaribbeanSea_0xe45f0b438_CAR_C_BAH_TorturedSlave_SE_Domino.bin",
+    "DataPC_Charleston_0x7f55a4c57_SQ06_M40_Tail2_PatrolGuard.bin",
+    "DataPC_Charleston_0x803881f6f_SQ06_M40_GroundTail_PatrolPost_03.bin",
+    "DataPC_Charleston_0x816dbc278_SQ06_M40_GroundTail_Guards_Post1.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0x16f7aa732",
+   "n_scripts": 84,
+   "n_refs": 203,
+   "kinds": "handle:203",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_Abstergo_0x7426bbf9a_P01_M040_Domino_Free_Roam.bin",
+    "DataPC_Abstergo_0x75084cefc_P02_M070_Domino_Go_To_Shaun_And_Rebecca.bin",
+    "DataPC_Abstergo_0x75084cf01_P02_M060_Domino_Hack_Colleague_PC.bin",
+    "DataPC_Abstergo_0x75084cf06_P02_M050_Domino_Go_To_Colleague_Workstation.bin",
+    "DataPC_Abstergo_0x75084cf0b_P02_M040_SC040_Domino_Black_Beard_Footage.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0x6a823277a",
+   "n_scripts": 70,
+   "n_refs": 71,
+   "kinds": "handle:71",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_Abstergo_0x7426bbf6b_P01_M010_SC020_Domino_Camera_Tutorial.bin",
+    "DataPC_Abstergo_0x7426bbf86_P01_M060_SC100_Domino_Working_Area_Free_Roam.bin",
+    "DataPC_Abstergo_0x7426bbf8b_P01_M060_SC090_Domino_Walk_and_Talk_Working_Area.bin",
+    "DataPC_Abstergo_0x7426bbf95_P01_M040_SC070_Domino_Walk_and_Talk_To_The_Elevator.bin",
+    "DataPC_Abstergo_0x7426bbf9a_P01_M040_Domino_Free_Roam.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0x16f7aa728",
+   "n_scripts": 68,
+   "n_refs": 198,
+   "kinds": "handle:198",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_CaribbeanSea_0x7be8529e0_Economy_Tavern_FightRing_Domino.bin",
+    "DataPC_CaribbeanSea_0x7c0940bee_CAR_NVC_10_MidActivityScripting.bin",
+    "DataPC_CaribbeanSea_0x7e26cfd9e_SQ03_M20_SC50_CountPlunderTargets.bin",
+    "DataPC_CaribbeanSea_0x7e9543dc4_SQ03_M20_SC22_PlunderTutorial.bin",
+    "DataPC_CaribbeanSea_0x861684dc8_AVT01_M10_Domino_Reactivate007.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0x115dde935",
+   "n_scripts": 62,
+   "n_refs": 257,
+   "kinds": "ref:257",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_CaribbeanSea_0x7ed87d9b7_SQ06_M30_Domino_BeachKillTracking.bin",
+    "DataPC_CaribbeanSea_0x8251f1803_ASC_24_EventManager.bin",
+    "DataPC_CaribbeanSea_0x9d37b224a_SQ10_M10_NavalGameplay.bin",
+    "DataPC_CaribbeanSea_0xae3d6ef11_SQ03_M35_SC005_IdleQuestGiver.bin",
+    "DataPC_CaribbeanSea_0xb6840a865_SQ03_M035_SC010_Domino_AfterCinIddle.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0xc45a3e9d2",
+   "n_scripts": 52,
+   "n_refs": 77,
+   "kinds": "ref:77",
+   "target_is_script": "yes",
+   "target_script_names": "SS_SystemicTheatre_DistanceCheck_Streaming",
+   "scripts_sample": [
+    "DataPC_CaribbeanSea_0x45ce35ceb_SQ06_M20_SC030_SE_TreasureCollapse_Domino.bin",
+    "DataPC_CaribbeanSea_0x75033e8c6_SavePirates_Ground_Parent_Domino.bin",
+    "DataPC_CaribbeanSea_0x7c472cf05_savePirates_Ground_Marooned_Domino.bin",
+    "DataPC_CaribbeanSea_0x81ec2e28c_Systemic_Collectible_Letters_Domino.bin",
+    "DataPC_CaribbeanSea_0x8550dd7fe_SaveBilboesPirates.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0xc45a3e9d3",
+   "n_scripts": 52,
+   "n_refs": 77,
+   "kinds": "handle:77",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_CaribbeanSea_0x45ce35ceb_SQ06_M20_SC030_SE_TreasureCollapse_Domino.bin",
+    "DataPC_CaribbeanSea_0x75033e8c6_SavePirates_Ground_Parent_Domino.bin",
+    "DataPC_CaribbeanSea_0x7c472cf05_savePirates_Ground_Marooned_Domino.bin",
+    "DataPC_CaribbeanSea_0x81ec2e28c_Systemic_Collectible_Letters_Domino.bin",
+    "DataPC_CaribbeanSea_0x8550dd7fe_SaveBilboesPirates.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0xc45a3e9d4",
+   "n_scripts": 52,
+   "n_refs": 77,
+   "kinds": "handle:77",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_CaribbeanSea_0x45ce35ceb_SQ06_M20_SC030_SE_TreasureCollapse_Domino.bin",
+    "DataPC_CaribbeanSea_0x75033e8c6_SavePirates_Ground_Parent_Domino.bin",
+    "DataPC_CaribbeanSea_0x7c472cf05_savePirates_Ground_Marooned_Domino.bin",
+    "DataPC_CaribbeanSea_0x81ec2e28c_Systemic_Collectible_Letters_Domino.bin",
+    "DataPC_CaribbeanSea_0x8550dd7fe_SaveBilboesPirates.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0xc45a3e9d6",
+   "n_scripts": 52,
+   "n_refs": 77,
+   "kinds": "handle:77",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_CaribbeanSea_0x45ce35ceb_SQ06_M20_SC030_SE_TreasureCollapse_Domino.bin",
+    "DataPC_CaribbeanSea_0x75033e8c6_SavePirates_Ground_Parent_Domino.bin",
+    "DataPC_CaribbeanSea_0x7c472cf05_savePirates_Ground_Marooned_Domino.bin",
+    "DataPC_CaribbeanSea_0x81ec2e28c_Systemic_Collectible_Letters_Domino.bin",
+    "DataPC_CaribbeanSea_0x8550dd7fe_SaveBilboesPirates.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0xc45a3e9d7",
+   "n_scripts": 52,
+   "n_refs": 77,
+   "kinds": "handle:77",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_CaribbeanSea_0x45ce35ceb_SQ06_M20_SC030_SE_TreasureCollapse_Domino.bin",
+    "DataPC_CaribbeanSea_0x75033e8c6_SavePirates_Ground_Parent_Domino.bin",
+    "DataPC_CaribbeanSea_0x7c472cf05_savePirates_Ground_Marooned_Domino.bin",
+    "DataPC_CaribbeanSea_0x81ec2e28c_Systemic_Collectible_Letters_Domino.bin",
+    "DataPC_CaribbeanSea_0x8550dd7fe_SaveBilboesPirates.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0xc45a3e9d9",
+   "n_scripts": 52,
+   "n_refs": 77,
+   "kinds": "handle:77",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_CaribbeanSea_0x45ce35ceb_SQ06_M20_SC030_SE_TreasureCollapse_Domino.bin",
+    "DataPC_CaribbeanSea_0x75033e8c6_SavePirates_Ground_Parent_Domino.bin",
+    "DataPC_CaribbeanSea_0x7c472cf05_savePirates_Ground_Marooned_Domino.bin",
+    "DataPC_CaribbeanSea_0x81ec2e28c_Systemic_Collectible_Letters_Domino.bin",
+    "DataPC_CaribbeanSea_0x8550dd7fe_SaveBilboesPirates.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0xc45a3e9db",
+   "n_scripts": 52,
+   "n_refs": 77,
+   "kinds": "handle:77",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_CaribbeanSea_0x45ce35ceb_SQ06_M20_SC030_SE_TreasureCollapse_Domino.bin",
+    "DataPC_CaribbeanSea_0x75033e8c6_SavePirates_Ground_Parent_Domino.bin",
+    "DataPC_CaribbeanSea_0x7c472cf05_savePirates_Ground_Marooned_Domino.bin",
+    "DataPC_CaribbeanSea_0x81ec2e28c_Systemic_Collectible_Letters_Domino.bin",
+    "DataPC_CaribbeanSea_0x8550dd7fe_SaveBilboesPirates.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0xc45a3e9dd",
+   "n_scripts": 52,
+   "n_refs": 77,
+   "kinds": "handle:77",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_CaribbeanSea_0x45ce35ceb_SQ06_M20_SC030_SE_TreasureCollapse_Domino.bin",
+    "DataPC_CaribbeanSea_0x75033e8c6_SavePirates_Ground_Parent_Domino.bin",
+    "DataPC_CaribbeanSea_0x7c472cf05_savePirates_Ground_Marooned_Domino.bin",
+    "DataPC_CaribbeanSea_0x81ec2e28c_Systemic_Collectible_Letters_Domino.bin",
+    "DataPC_CaribbeanSea_0x8550dd7fe_SaveBilboesPirates.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0xaec0fea4d",
+   "n_scripts": 48,
+   "n_refs": 273,
+   "kinds": "handle:273",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "dlc_10_DataPC_DLC_CN_CaribbeanSea_10_dlc_0x672ffad11_DLC_CN_BOARDING_Domino_BoardingEnd.bin",
+    "dlc_10_DataPC_DLC_CN_CaribbeanSea_10_dlc_0xaf87d11c6_DLC_CN_PLA_Intro_SUB.bin",
+    "dlc_10_DataPC_DLC_CN_CaribbeanSea_10_dlc_0xaf87d124a_DLC_CN_PLA_Manager_Day_SUB.bin",
+    "dlc_10_DataPC_DLC_CN_CaribbeanSea_10_dlc_0xba5682bf0_MonitoringDomino.bin",
+    "dlc_10_DataPC_DLC_CN_CaribbeanSea_10_dlc_0xbb1005e14_DLC_CN_Plantation_Result_SUB.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0x336b4946",
+   "n_scripts": 45,
+   "n_refs": 74,
+   "kinds": "ref:74",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_CaribbeanSea_0x7912dda26_Domino_Warehouse.bin",
+    "DataPC_CaribbeanSea_0x7b0cf34fa_TreasureMap_OnCadaver.bin",
+    "DataPC_CaribbeanSea_0x814d28828_Domino_FleetManagerDebugMenuActivator_DOM.bin",
+    "DataPC_CaribbeanSea_0x81ec2e28c_Systemic_Collectible_Letters_Domino.bin",
+    "DataPC_CaribbeanSea_0x8c0b434bb_SQ02_M60_ScriptedEvent_GuardsSpeak.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0xd64f4268e",
+   "n_scripts": 44,
+   "n_refs": 45,
+   "kinds": "ref:45",
+   "target_is_script": "yes",
+   "target_script_names": "SS_StreamPerformance_PreSetup",
+   "scripts_sample": [
+    "DataPC_CaribbeanSea_0x6c013c909_SQ03_M040_SC050_Domino_SpotManOfWar.bin",
+    "DataPC_CaribbeanSea_0x722f5d1b0_SQ03_M030_SC010_Domino_TheBlackFlag.bin",
+    "DataPC_CaribbeanSea_0x730e65b28_SQ03_M030_SC050_Domino_ItAintWorkIfYouLoveIt.bin",
+    "DataPC_CaribbeanSea_0x745ef94f4_SQ06_M040_SC010_Domino_LobstersAshore.bin",
+    "DataPC_CaribbeanSea_0x8114b401c_SQ08_M020_SC060_Domino_RescueVane.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0xd64f4268f",
+   "n_scripts": 44,
+   "n_refs": 45,
+   "kinds": "handle:45",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_CaribbeanSea_0x6c013c909_SQ03_M040_SC050_Domino_SpotManOfWar.bin",
+    "DataPC_CaribbeanSea_0x722f5d1b0_SQ03_M030_SC010_Domino_TheBlackFlag.bin",
+    "DataPC_CaribbeanSea_0x730e65b28_SQ03_M030_SC050_Domino_ItAintWorkIfYouLoveIt.bin",
+    "DataPC_CaribbeanSea_0x745ef94f4_SQ06_M040_SC010_Domino_LobstersAshore.bin",
+    "DataPC_CaribbeanSea_0x8114b401c_SQ08_M020_SC060_Domino_RescueVane.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0xd64f42690",
+   "n_scripts": 44,
+   "n_refs": 45,
+   "kinds": "handle:45",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_CaribbeanSea_0x6c013c909_SQ03_M040_SC050_Domino_SpotManOfWar.bin",
+    "DataPC_CaribbeanSea_0x722f5d1b0_SQ03_M030_SC010_Domino_TheBlackFlag.bin",
+    "DataPC_CaribbeanSea_0x730e65b28_SQ03_M030_SC050_Domino_ItAintWorkIfYouLoveIt.bin",
+    "DataPC_CaribbeanSea_0x745ef94f4_SQ06_M040_SC010_Domino_LobstersAshore.bin",
+    "DataPC_CaribbeanSea_0x8114b401c_SQ08_M020_SC060_Domino_RescueVane.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0xd64f42692",
+   "n_scripts": 44,
+   "n_refs": 45,
+   "kinds": "handle:45",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_CaribbeanSea_0x6c013c909_SQ03_M040_SC050_Domino_SpotManOfWar.bin",
+    "DataPC_CaribbeanSea_0x722f5d1b0_SQ03_M030_SC010_Domino_TheBlackFlag.bin",
+    "DataPC_CaribbeanSea_0x730e65b28_SQ03_M030_SC050_Domino_ItAintWorkIfYouLoveIt.bin",
+    "DataPC_CaribbeanSea_0x745ef94f4_SQ06_M040_SC010_Domino_LobstersAshore.bin",
+    "DataPC_CaribbeanSea_0x8114b401c_SQ08_M020_SC060_Domino_RescueVane.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0xd64f42694",
+   "n_scripts": 44,
+   "n_refs": 45,
+   "kinds": "handle:45",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_CaribbeanSea_0x6c013c909_SQ03_M040_SC050_Domino_SpotManOfWar.bin",
+    "DataPC_CaribbeanSea_0x722f5d1b0_SQ03_M030_SC010_Domino_TheBlackFlag.bin",
+    "DataPC_CaribbeanSea_0x730e65b28_SQ03_M030_SC050_Domino_ItAintWorkIfYouLoveIt.bin",
+    "DataPC_CaribbeanSea_0x745ef94f4_SQ06_M040_SC010_Domino_LobstersAshore.bin",
+    "DataPC_CaribbeanSea_0x8114b401c_SQ08_M020_SC060_Domino_RescueVane.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0xd64f42696",
+   "n_scripts": 44,
+   "n_refs": 45,
+   "kinds": "handle:45",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_CaribbeanSea_0x6c013c909_SQ03_M040_SC050_Domino_SpotManOfWar.bin",
+    "DataPC_CaribbeanSea_0x722f5d1b0_SQ03_M030_SC010_Domino_TheBlackFlag.bin",
+    "DataPC_CaribbeanSea_0x730e65b28_SQ03_M030_SC050_Domino_ItAintWorkIfYouLoveIt.bin",
+    "DataPC_CaribbeanSea_0x745ef94f4_SQ06_M040_SC010_Domino_LobstersAshore.bin",
+    "DataPC_CaribbeanSea_0x8114b401c_SQ08_M020_SC060_Domino_RescueVane.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0x2ee9f968",
+   "n_scripts": 41,
+   "n_refs": 143,
+   "kinds": "ref:143",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_CaribbeanSea_0x64a9baa9e_Domino_ShipUpgradeManager.bin",
+    "DataPC_CaribbeanSea_0x6f1290bce_Domino_Stele_LightPuzzle.bin",
+    "DataPC_CaribbeanSea_0x8918c490c_SQ02_M60_SC020_SE_FreeingYourself.bin",
+    "DataPC_CaribbeanSea_0x9ddfa7748_CAR_F_FortDestruction_KillCamSequence.bin",
+    "DataPC_Charleston_0x94016634e_SQ06_M040_SC090_SE_NPC_FailAssassination_Domino.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0x8b207c7fd",
+   "n_scripts": 41,
+   "n_refs": 41,
+   "kinds": "ref:41",
+   "target_is_script": "yes",
+   "target_script_names": "NativeStalker",
+   "scripts_sample": [
+    "DataPC_Observatory_0x7989cb91b_SQ10_M30_SC20_ClearJungle01_ZATarget01.bin",
+    "DataPC_Observatory_0x8584dae50_SQ10_M30_SC20_ClearJungle01_ZATarget02.bin",
+    "DataPC_Observatory_0x8584db112_SQ10_M30_SC20_ClearJungle01_ZATarget03.bin",
+    "DataPC_Observatory_0x8584db3d4_SQ10_M30_SC20_ClearJungle01_ZATarget04.bin",
+    "DataPC_Observatory_0x8584db76e_SQ10_M30_SC20_ClearJungle01_ZBTarget01.bin"
+   ]
+  },
+  {
+   "target_id_hex": "0x8b207c7fe",
+   "n_scripts": 41,
+   "n_refs": 41,
+   "kinds": "handle:41",
+   "target_is_script": "no",
+   "target_script_names": "",
+   "scripts_sample": [
+    "DataPC_Observatory_0x7989cb91b_SQ10_M30_SC20_ClearJungle01_ZATarget01.bin",
+    "DataPC_Observatory_0x8584dae50_SQ10_M30_SC20_ClearJungle01_ZATarget02.bin",
+    "DataPC_Observatory_0x8584db112_SQ10_M30_SC20_ClearJungle01_ZATarget03.bin",
+    "DataPC_Observatory_0x8584db3d4_SQ10_M30_SC20_ClearJungle01_ZATarget04.bin",
+    "DataPC_Observatory_0x8584db76e_SQ10_M30_SC20_ClearJungle01_ZBTarget01.bin"
+   ]
+  }
+ ],
+ "top_strings": [
+  {
+   "text": "In",
+   "n_scripts": 3920,
+   "occurrences": 87425
+  },
+  {
+   "text": "Out",
+   "n_scripts": 3880,
+   "occurrences": 65635
+  },
+  {
+   "text": "Stop",
+   "n_scripts": 3657,
+   "occurrences": 49411
+  },
+  {
+   "text": "Stopped",
+   "n_scripts": 3371,
+   "occurrences": 29914
+  },
+  {
+   "text": "Verified",
+   "n_scripts": 2930,
+   "occurrences": 14030
+  },
+  {
+   "text": "NotVerified",
+   "n_scripts": 2930,
+   "occurrences": 14029
+  },
+  {
+   "text": "Start",
+   "n_scripts": 2233,
+   "occurrences": 11020
+  },
+  {
+   "text": "Finished",
+   "n_scripts": 1809,
+   "occurrences": 6593
+  },
+  {
+   "text": "Pause",
+   "n_scripts": 1785,
+   "occurrences": 6064
+  },
+  {
+   "text": "Resume",
+   "n_scripts": 1714,
+   "occurrences": 5526
+  },
+  {
+   "text": "Reset",
+   "n_scripts": 1483,
+   "occurrences": 3913
+  },
+  {
+   "text": "In2",
+   "n_scripts": 1483,
+   "occurrences": 3909
+  },
+  {
+   "text": "All In",
+   "n_scripts": 1483,
+   "occurrences": 3907
+  },
+  {
+   "text": "In1",
+   "n_scripts": 1483,
+   "occurrences": 3907
+  },
+  {
+   "text": "Ended",
+   "n_scripts": 1161,
+   "occurrences": 4298
+  },
+  {
+   "text": "Failed",
+   "n_scripts": 1047,
+   "occurrences": 5932
+  },
+  {
+   "text": "Start Fx",
+   "n_scripts": 958,
+   "occurrences": 3009
+  },
+  {
+   "text": "Stop Fx",
+   "n_scripts": 958,
+   "occurrences": 3009
+  },
+  {
+   "text": "Interrupt",
+   "n_scripts": 835,
+   "occurrences": 2962
+  },
+  {
+   "text": "Interrupted",
+   "n_scripts": 800,
+   "occurrences": 1812
+  },
+  {
+   "text": "Loop",
+   "n_scripts": 781,
+   "occurrences": 1645
+  },
+  {
+   "text": "In3",
+   "n_scripts": 771,
+   "occurrences": 1604
+  },
+  {
+   "text": "StopWait",
+   "n_scripts": 587,
+   "occurrences": 1747
+  },
+  {
+   "text": "StoppedWait",
+   "n_scripts": 587,
+   "occurrences": 1747
+  },
+  {
+   "text": "Done",
+   "n_scripts": 578,
+   "occurrences": 2081
+  },
+  {
+   "text": "Reverted",
+   "n_scripts": 577,
+   "occurrences": 1165
+  },
+  {
+   "text": "Success",
+   "n_scripts": 569,
+   "occurrences": 1773
+  },
+  {
+   "text": "Else",
+   "n_scripts": 553,
+   "occurrences": 1356
+  },
+  {
+   "text": "Reacted",
+   "n_scripts": 533,
+   "occurrences": 1573
+  },
+  {
+   "text": "A == B",
+   "n_scripts": 520,
+   "occurrences": 1565
+  },
+  {
+   "text": "A != B",
+   "n_scripts": 520,
+   "occurrences": 1560
+  },
+  {
+   "text": "Abort",
+   "n_scripts": 510,
+   "occurrences": 740
+  },
+  {
+   "text": "Aborted",
+   "n_scripts": 509,
+   "occurrences": 736
+  },
+  {
+   "text": "Play",
+   "n_scripts": 504,
+   "occurrences": 1846
+  },
+  {
+   "text": "Completed",
+   "n_scripts": 493,
+   "occurrences": 740
+  },
+  {
+   "text": "All Loaded",
+   "n_scripts": 484,
+   "occurrences": 1144
+  },
+  {
+   "text": "Current Iteration",
+   "n_scripts": 464,
+   "occurrences": 1082
+  },
+  {
+   "text": "Interrupt Requested",
+   "n_scripts": 464,
+   "occurrences": 1082
+  },
+  {
+   "text": "Stop Loop",
+   "n_scripts": 416,
+   "occurrences": 582
+  },
+  {
+   "text": "Loop Stopped",
+   "n_scripts": 413,
+   "occurrences": 568
+  }
+ ],
+ "top_classes": [
+  {
+   "class_crc": "0x49ba9edd",
+   "class_name": "DominoPort",
+   "root": "DominoScriptObject",
+   "n_scripts": 3920,
+   "n_embedded": 371923,
+   "n_dyn": 0,
+   "roles": {
+    "port": 3920
+   }
+  },
+  {
+   "class_crc": "0xe802b9da",
+   "class_name": "DominoScriptDefinition",
+   "root": "DominoScriptObject",
+   "n_scripts": 3920,
+   "n_embedded": 3920,
+   "n_dyn": 0,
+   "roles": {
+    "script": 3920
+   }
+  },
+  {
+   "class_crc": "0x86f59438",
+   "class_name": "DominoType",
+   "root": "-",
+   "n_scripts": 3843,
+   "n_embedded": 361330,
+   "n_dyn": 0,
+   "roles": {
+    "embedded_object": 3843
+   }
+  },
+  {
+   "class_crc": "0x1a24be34",
+   "class_name": "DominoDynamic",
+   "root": "-",
+   "n_scripts": 3833,
+   "n_embedded": 335119,
+   "n_dyn": 0,
+   "roles": {
+    "embedded_object": 3833
+   }
+  },
+  {
+   "class_crc": "0x900ff919",
+   "class_name": "DominoOperatorArgument",
+   "root": "DominoScriptObject",
+   "n_scripts": 3742,
+   "n_embedded": 432555,
+   "n_dyn": 0,
+   "roles": {
+    "argument": 3742
+   }
+  },
+  {
+   "class_crc": "0x0984415e",
+   "class_name": "Entity",
+   "root": "-",
+   "n_scripts": 3536,
+   "n_embedded": 0,
+   "n_dyn": 106593,
+   "roles": {
+    "dyn_value_class": 3536
+   }
+  },
+  {
+   "class_crc": "0x295e9b7d",
+   "class_name": "DominoDataProviderData",
+   "root": "DominoDataInterface",
+   "n_scripts": 3455,
+   "n_embedded": 60038,
+   "n_dyn": 0,
+   "roles": {
+    "embedded_object": 3455
+   }
+  },
+  {
+   "class_crc": "0x21a48b19",
+   "class_name": "DominoVariable",
+   "root": "DominoScriptObject",
+   "n_scripts": 3406,
+   "n_embedded": 79964,
+   "n_dyn": 0,
+   "roles": {
+    "variable": 3406
+   }
+  },
+  {
+   "class_crc": "0x5f1bc3e6",
+   "class_name": "DominoVariableDefinition",
+   "root": "DominoScriptObject",
+   "n_scripts": 3406,
+   "n_embedded": 41265,
+   "n_dyn": 0,
+   "roles": {
+    "vardef": 3406
+   }
+  },
+  {
+   "class_crc": "0x946d8b7e",
+   "class_name": "DominoScriptArgument",
+   "root": "DominoScriptObject",
+   "n_scripts": 3094,
+   "n_embedded": 26211,
+   "n_dyn": 0,
+   "roles": {
+    "script_argument": 3094
+   }
+  },
+  {
+   "class_crc": "0xfb2b990e",
+   "class_name": "AIConditionOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 2930,
+   "n_embedded": 14027,
+   "n_dyn": 0,
+   "roles": {
+    "operator": 2789,
+    "embedded_object": 141
+   }
+  },
+  {
+   "class_crc": "0x43c37eec",
+   "class_name": "AIConditionOperatorData",
+   "root": "DominoOperatorData",
+   "n_scripts": 2930,
+   "n_embedded": 14027,
+   "n_dyn": 0,
+   "roles": {
+    "operator_data": 2789,
+    "embedded_object": 141
+   }
+  },
+  {
+   "class_crc": "0x0ec6c309",
+   "class_name": "DominoOperatorData",
+   "root": "DominoOperatorData",
+   "n_scripts": 2486,
+   "n_embedded": 14811,
+   "n_dyn": 0,
+   "roles": {
+    "operator_data": 2376,
+    "embedded_object": 110
+   }
+  },
+  {
+   "class_crc": "0x304b0c85",
+   "class_name": "AIActionEntityOperatorData",
+   "root": "DominoOperatorData",
+   "n_scripts": 2408,
+   "n_embedded": 14055,
+   "n_dyn": 0,
+   "roles": {
+    "operator_data": 2227,
+    "embedded_object": 181
+   }
+  },
+  {
+   "class_crc": "0x4cc1ed78",
+   "class_name": "AIActionOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 2408,
+   "n_embedded": 14055,
+   "n_dyn": 0,
+   "roles": {
+    "operator": 2227,
+    "embedded_object": 181
+   }
+  },
+  {
+   "class_crc": "0x9b45cc21",
+   "class_name": "DominoPortsGroup",
+   "root": "-",
+   "n_scripts": 1943,
+   "n_embedded": 17256,
+   "n_dyn": 0,
+   "roles": {
+    "embedded_object": 1943
+   }
+  },
+  {
+   "class_crc": "0x74040593",
+   "class_name": "NopOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 1918,
+   "n_embedded": 12218,
+   "n_dyn": 0,
+   "roles": {
+    "operator": 1773,
+    "embedded_object": 145
+   }
+  },
+  {
+   "class_crc": "0xbbc48abd",
+   "class_name": "PlayerValueProvider",
+   "root": "-",
+   "n_scripts": 1716,
+   "n_embedded": 7330,
+   "n_dyn": 0,
+   "roles": {
+    "embedded_object": 1716
+   }
+  },
+  {
+   "class_crc": "0xb1a8a226",
+   "class_name": "DelayOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 1705,
+   "n_embedded": 5468,
+   "n_dyn": 0,
+   "roles": {
+    "operator": 1532,
+    "embedded_object": 173
+   }
+  },
+  {
+   "class_crc": "0x88dc904a",
+   "class_name": "DelayOperatorData",
+   "root": "DominoOperatorData",
+   "n_scripts": 1705,
+   "n_embedded": 5468,
+   "n_dyn": 0,
+   "roles": {
+    "operator_data": 1532,
+    "embedded_object": 173
+   }
+  },
+  {
+   "class_crc": "0x6e3a1ab6",
+   "class_name": "WaitForPlayerOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 1584,
+   "n_embedded": 1917,
+   "n_dyn": 0,
+   "roles": {
+    "operator": 1514,
+    "embedded_object": 70
+   }
+  },
+  {
+   "class_crc": "0xdcb6cc1f",
+   "class_name": "DominoArgumentConnection",
+   "root": "-",
+   "n_scripts": 1545,
+   "n_embedded": 18773,
+   "n_dyn": 0,
+   "roles": {
+    "embedded_object": 1545
+   }
+  },
+  {
+   "class_crc": "0xf36d978e",
+   "class_name": "DominoScopedOperatorArgument",
+   "root": "DominoScriptObject",
+   "n_scripts": 1545,
+   "n_embedded": 18773,
+   "n_dyn": 0,
+   "roles": {
+    "embedded_object": 1545
+   }
+  },
+  {
+   "class_crc": "0x050ad3a0",
+   "class_name": "DominoScopedOperatorArgumentsData",
+   "root": "-",
+   "n_scripts": 1545,
+   "n_embedded": 18773,
+   "n_dyn": 0,
+   "roles": {
+    "embedded_object": 1545
+   }
+  },
+  {
+   "class_crc": "0x500ba672",
+   "class_name": "WaitAllOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 1483,
+   "n_embedded": 3907,
+   "n_dyn": 0,
+   "roles": {
+    "operator": 1206,
+    "embedded_object": 277
+   }
+  },
+  {
+   "class_crc": "0x999d9da7",
+   "class_name": "WaitAllOperatorData",
+   "root": "DominoOperatorData",
+   "n_scripts": 1483,
+   "n_embedded": 3907,
+   "n_dyn": 0,
+   "roles": {
+    "operator_data": 1206,
+    "embedded_object": 277
+   }
+  },
+  {
+   "class_crc": "0x58b71726",
+   "class_name": "DominoPortConnection",
+   "root": "-",
+   "n_scripts": 1455,
+   "n_embedded": 13156,
+   "n_dyn": 0,
+   "roles": {
+    "embedded_object": 1455
+   }
+  },
+  {
+   "class_crc": "0x9899b175",
+   "class_name": "AIActionEntity::EntitySelectionMode",
+   "root": "-",
+   "n_scripts": 1270,
+   "n_embedded": 0,
+   "n_dyn": 3961,
+   "roles": {
+    "dyn_value_class": 1270
+   }
+  },
+  {
+   "class_crc": "0x8b24feaa",
+   "class_name": "DominoScriptContent",
+   "root": "DominoScriptObject",
+   "n_scripts": 1265,
+   "n_embedded": 4890,
+   "n_dyn": 0,
+   "roles": {
+    "embedded_object": 1265
+   }
+  },
+  {
+   "class_crc": "0x2cd2f661",
+   "class_name": "DominoEntityAliasSelector",
+   "root": "-",
+   "n_scripts": 1232,
+   "n_embedded": 4798,
+   "n_dyn": 1108,
+   "roles": {
+    "embedded_object": 1232,
+    "dyn_class": 244
+   }
+  },
+  {
+   "class_crc": "0xc5e20b58",
+   "class_name": "SpawnOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 1189,
+   "n_embedded": 3690,
+   "n_dyn": 0,
+   "roles": {
+    "operator": 838,
+    "embedded_object": 351
+   }
+  },
+  {
+   "class_crc": "0x886b33a0",
+   "class_name": "SpawnOperatorData",
+   "root": "DominoOperatorData",
+   "n_scripts": 1189,
+   "n_embedded": 3690,
+   "n_dyn": 0,
+   "roles": {
+    "operator_data": 838,
+    "embedded_object": 351
+   }
+  },
+  {
+   "class_crc": "0x60121a9e",
+   "class_name": "EntityDescriptor",
+   "root": "-",
+   "n_scripts": 1179,
+   "n_embedded": 3595,
+   "n_dyn": 24,
+   "roles": {
+    "embedded_object": 1179,
+    "dyn_class": 10
+   }
+  },
+  {
+   "class_crc": "0x8a2588e8",
+   "class_name": "ZoneCondition",
+   "root": "-",
+   "n_scripts": 1159,
+   "n_embedded": 2846,
+   "n_dyn": 69,
+   "roles": {
+    "embedded_object": 1157,
+    "dyn_class": 50,
+    "dyn_value_class": 2
+   }
+  },
+  {
+   "class_crc": "0xfc61750f",
+   "class_name": "SetVariableOperator",
+   "root": "DominoScriptObject",
+   "n_scripts": 1136,
+   "n_embedded": 5943,
+   "n_dyn": 0,
+   "roles": {
+    "operator": 829,
+    "embedded_object": 307
+   }
+  },
+  {
+   "class_crc": "0xcf750261",
+   "class_name": "SetVariableOperatorData",
+   "root": "DominoOperatorData",
+   "n_scripts": 1136,
+   "n_embedded": 5943,
+   "n_dyn": 0,
+   "roles": {
+    "operator_data": 829,
+    "embedded_object": 307
+   }
+  },
+  {
+   "class_crc": "0xe320ac94",
+   "class_name": "TriggerType",
+   "root": "-",
+   "n_scripts": 1124,
+   "n_embedded": 0,
+   "n_dyn": 2847,
+   "roles": {
+    "dyn_value_class": 1124
+   }
+  },
+  {
+   "class_crc": "0x279aa076",
+   "class_name": "ZoneCondition::ZoneConditionMode",
+   "root": "-",
+   "n_scripts": 1124,
+   "n_embedded": 0,
+   "n_dyn": 2791,
+   "roles": {
+    "dyn_value_class": 1124
+   }
+  },
+  {
+   "class_crc": "0x3c8eb0f4",
+   "class_name": "ZoneCondition::ZoneConditionType",
+   "root": "-",
+   "n_scripts": 1124,
+   "n_embedded": 0,
+   "n_dyn": 2776,
+   "roles": {
+    "dyn_value_class": 1124
+   }
+  },
+  {
+   "class_crc": "0x86b95965",
+   "class_name": "DynamicPropertiesContainer",
+   "root": "-",
+   "n_scripts": 1009,
+   "n_embedded": 6873,
+   "n_dyn": 0,
+   "roles": {
+    "embedded_object": 1009
+   }
+  }
+ ],
+ "top_constant_ints": [
+  {
+   "value": 0,
+   "occurrences": 775577
+  },
+  {
+   "value": 63,
+   "occurrences": 223694
+  },
+  {
+   "value": 1,
+   "occurrences": 124812
+  },
+  {
+   "value": 3,
+   "occurrences": 77190
+  },
+  {
+   "value": 18,
+   "occurrences": 72931
+  },
+  {
+   "value": 159662430,
+   "occurrences": 67684
+  },
+  {
+   "value": 25,
+   "occurrences": 31276
+  },
+  {
+   "value": 29,
+   "occurrences": 13723
+  },
+  {
+   "value": 2,
+   "occurrences": 10806
+  },
+  {
+   "value": 19,
+   "occurrences": 10408
+  },
+  {
+   "value": 10,
+   "occurrences": 8720
+  },
+  {
+   "value": 4294967295,
+   "occurrences": 8302
+  },
+  {
+   "value": 291080806,
+   "occurrences": 7335
+  },
+  {
+   "value": 6,
+   "occurrences": 6935
+  },
+  {
+   "value": -1,
+   "occurrences": 6547
+  },
+  {
+   "value": 22,
+   "occurrences": 6054
+  },
+  {
+   "value": 4,
+   "occurrences": 4923
+  },
+  {
+   "value": 20,
+   "occurrences": 3630
+  },
+  {
+   "value": 5,
+   "occurrences": 3297
+  },
+  {
+   "value": 255,
+   "occurrences": 2878
+  }
+ ],
+ "top_constant_floats": [
+  {
+   "value": 1.0,
+   "occurrences": 20678
+  },
+  {
+   "value": 0.0,
+   "occurrences": 18696
+  },
+  {
+   "value": 3.0,
+   "occurrences": 2793
+  },
+  {
+   "value": 2.0,
+   "occurrences": 2695
+  },
+  {
+   "value": 5.0,
+   "occurrences": 2671
+  },
+  {
+   "value": 0.5,
+   "occurrences": 1310
+  },
+  {
+   "value": 7.0,
+   "occurrences": 1287
+  },
+  {
+   "value": 0.8999999761581421,
+   "occurrences": 1137
+  },
+  {
+   "value": 0.25,
+   "occurrences": 1079
+  },
+  {
+   "value": 50.0,
+   "occurrences": 948
+  },
+  {
+   "value": 0.20000000298023224,
+   "occurrences": 848
+  },
+  {
+   "value": 200.0,
+   "occurrences": 572
+  },
+  {
+   "value": 10.0,
+   "occurrences": 556
+  },
+  {
+   "value": 0.612500011920929,
+   "occurrences": 546
+  },
+  {
+   "value": 0.10000000149011612,
+   "occurrences": 518
+  },
+  {
+   "value": 20.0,
+   "occurrences": 412
+  },
+  {
+   "value": 4.0,
+   "occurrences": 364
+  },
+  {
+   "value": 15.0,
+   "occurrences": 347
+  },
+  {
+   "value": 30.0,
+   "occurrences": 299
+  },
+  {
+   "value": 1.5,
+   "occurrences": 258
+  }
+ ],
+ "parent_child": {
+  "operator_parent_root": 64777,
+  "operator_parent_other": 0,
+  "operator_parent_other_classes": {},
+  "script_ref_edges": 1454,
+  "top_callee_scripts": [
+   {
+    "callee_rid_hex": "0x6597dbe21",
+    "callee_script_names": "SUB_Cinematic_Setup",
+    "n_callers": 267,
+    "n_refs": 267,
+    "callers_sample": [
+     "DataPC_Abstergo_0x81aaa1521_P01_SC030_Domino_WelcomeImMelanie.bin",
+     "DataPC_Abstergo_0x81aaa17d0_P01_SC040_Domino_MelanieGivesYouTheCommunicator.bin",
+     "DataPC_Abstergo_0x81aaa1a17_P01_SC080_Domino_ImTheBoss.bin",
+     "DataPC_Abstergo_0x81aaa1c8f_P01_SC010_Domino_PresentReveal.bin",
+     "DataPC_Abstergo_0x81aaa1e7f_P01_SC110_Domino_YourOwnCubicle.bin"
+    ]
+   },
+   {
+    "callee_rid_hex": "0x89ed19802",
+    "callee_script_names": "SUB_ReloadFader",
+    "n_callers": 163,
+    "n_refs": 163,
+    "callers_sample": [
+     "DataPC_CaribbeanSea_0x690e6000b_SQ06_M030_SC090_Domino_SendThemToHell.bin",
+     "DataPC_CaribbeanSea_0x69a30b55c_SQ03_M040_SC010_Domino_ProperDefenses.bin",
+     "DataPC_CaribbeanSea_0x6b55fcc7b_SQ06_M030_SC100_Domino_DyingCaptain.bin",
+     "DataPC_CaribbeanSea_0x6c013c909_SQ03_M040_SC050_Domino_SpotManOfWar.bin",
+     "DataPC_CaribbeanSea_0x6ce465b71_SQ06_M020_SC010_Domino_MeetingBlackbeard.bin"
+    ]
+   },
+   {
+    "callee_rid_hex": "0xc45a3e9d2",
+    "callee_script_names": "SS_SystemicTheatre_DistanceCheck_Streaming",
+    "n_callers": 52,
+    "n_refs": 77,
+    "callers_sample": [
+     "DataPC_CaribbeanSea_0x45ce35ceb_SQ06_M20_SC030_SE_TreasureCollapse_Domino.bin",
+     "DataPC_CaribbeanSea_0x75033e8c6_SavePirates_Ground_Parent_Domino.bin",
+     "DataPC_CaribbeanSea_0x7c472cf05_savePirates_Ground_Marooned_Domino.bin",
+     "DataPC_CaribbeanSea_0x81ec2e28c_Systemic_Collectible_Letters_Domino.bin",
+     "DataPC_CaribbeanSea_0x8550dd7fe_SaveBilboesPirates.bin"
+    ]
+   },
+   {
+    "callee_rid_hex": "0xd64f4268e",
+    "callee_script_names": "SS_StreamPerformance_PreSetup",
+    "n_callers": 44,
+    "n_refs": 45,
+    "callers_sample": [
+     "DataPC_CaribbeanSea_0x6c013c909_SQ03_M040_SC050_Domino_SpotManOfWar.bin",
+     "DataPC_CaribbeanSea_0x722f5d1b0_SQ03_M030_SC010_Domino_TheBlackFlag.bin",
+     "DataPC_CaribbeanSea_0x730e65b28_SQ03_M030_SC050_Domino_ItAintWorkIfYouLoveIt.bin",
+     "DataPC_CaribbeanSea_0x745ef94f4_SQ06_M040_SC010_Domino_LobstersAshore.bin",
+     "DataPC_CaribbeanSea_0x8114b401c_SQ08_M020_SC060_Domino_RescueVane.bin"
+    ]
+   },
+   {
+    "callee_rid_hex": "0x8b207c7fd",
+    "callee_script_names": "NativeStalker",
+    "n_callers": 41,
+    "n_refs": 41,
+    "callers_sample": [
+     "DataPC_Observatory_0x7989cb91b_SQ10_M30_SC20_ClearJungle01_ZATarget01.bin",
+     "DataPC_Observatory_0x8584dae50_SQ10_M30_SC20_ClearJungle01_ZATarget02.bin",
+     "DataPC_Observatory_0x8584db112_SQ10_M30_SC20_ClearJungle01_ZATarget03.bin",
+     "DataPC_Observatory_0x8584db3d4_SQ10_M30_SC20_ClearJungle01_ZATarget04.bin",
+     "DataPC_Observatory_0x8584db76e_SQ10_M30_SC20_ClearJungle01_ZBTarget01.bin"
+    ]
+   },
+   {
+    "callee_rid_hex": "0x932181f0d",
+    "callee_script_names": "SUB_DoWhileNoInterrupt_Domino",
+    "n_callers": 35,
+    "n_refs": 87,
+    "callers_sample": [
+     "DataPC_CaribbeanSea_0x7bc6e77a3_ASC_23_EventManagerScript.bin",
+     "DataPC_CaribbeanSea_0x7ddc13266_SQ10_M10_MovePlayerShip.bin",
+     "DataPC_CaribbeanSea_0x7e5d85f40_SQ10_M10_Parking2.bin",
+     "DataPC_CaribbeanSea_0x7e7c9a09b_SQ10_M10_Parking3.bin",
+     "DataPC_CaribbeanSea_0x8251f1803_ASC_24_EventManager.bin"
+    ]
+   },
+   {
+    "callee_rid_hex": "0x7d9da6417",
+    "callee_script_names": "ASC_Domino_Subscript_MissionFail",
+    "n_callers": 34,
+    "n_refs": 36,
+    "callers_sample": [
+     "DataPC_CaribbeanSea_0x7ba0fe328_ASC_17_AbortMissionTrigger.bin",
+     "DataPC_CaribbeanSea_0x7eca95209_ASC_Domino_MissionReset.bin",
+     "DataPC_CaribbeanSea_0x82df63527_ASC_15_Domino_AbortMissionTrigger.bin",
+     "DataPC_CaribbeanSea_0x82e748681_ASC_27_Domino_AbortMissionTrigger.bin",
+     "DataPC_CaribbeanSea_0x94e92ca11_ASC_26_AbortMissionTrigger.bin"
+    ]
+   },
+   {
+    "callee_rid_hex": "0x7a9496cf1",
+    "callee_script_names": "ASC_Domino_Subscript_GameplayArea_Check",
+    "n_callers": 31,
+    "n_refs": 31,
+    "callers_sample": [
+     "DataPC_CaribbeanSea_0x7ac063fd8_ASC_17_AreaCheck.bin",
+     "DataPC_CaribbeanSea_0x7b37395be_ASC_19_AreaCheck.bin",
+     "DataPC_CaribbeanSea_0x7bc6e776f_ASC_IleAVache_S1_C1_AreaCheck.bin",
+     "DataPC_CaribbeanSea_0x7ec6dfe50_ASC_Corozal_AreaCheck.bin",
+     "DataPC_CaribbeanSea_0x7eca967a7_ASC_27_Domino_AreaCheck.bin"
+    ]
+   },
+   {
+    "callee_rid_hex": "0x7eca95209",
+    "callee_script_names": "ASC_Domino_MissionReset",
+    "n_callers": 30,
+    "n_refs": 32,
+    "callers_sample": [
+     "DataPC_CaribbeanSea_0x7ba0fe328_ASC_17_AbortMissionTrigger.bin",
+     "DataPC_CaribbeanSea_0x82df63527_ASC_15_Domino_AbortMissionTrigger.bin",
+     "DataPC_CaribbeanSea_0x82e748681_ASC_27_Domino_AbortMissionTrigger.bin",
+     "DataPC_CaribbeanSea_0x94e92ca11_ASC_26_AbortMissionTrigger.bin",
+     "DataPC_CaribbeanSea_0x9565426d6_ASC_18_AbortMissionTrigger.bin"
+    ]
+   },
+   {
+    "callee_rid_hex": "0x938ae771b",
+    "callee_script_names": "ASC_Domino_EndingFXs",
+    "n_callers": 30,
+    "n_refs": 30,
+    "callers_sample": [
+     "DataPC_CaribbeanSea_0x941b20abe_ASC_21_Domino_EndingFXs.bin",
+     "DataPC_CaribbeanSea_0x94349513f_ASC_28_Domino_EndingFXs.bin",
+     "DataPC_CaribbeanSea_0x94c6bb9d6_ASC_26_Domino_EndingFXs.bin",
+     "DataPC_CaribbeanSea_0x956542068_ASC_18_Domino_EndingFXs.bin",
+     "DataPC_CaribbeanSea_0x9712c20b6_ASC_24_EndingFXs.bin"
+    ]
+   },
+   {
+    "callee_rid_hex": "0x9d988d249",
+    "callee_script_names": "POIDisplayAbort_SubDomino",
+    "n_callers": 30,
+    "n_refs": 30,
+    "callers_sample": [
+     "DataPC_CaribbeanSea_0x83faf2324_CAR_S_NGL_WaitForPlayerArrival_Domino.bin",
+     "DataPC_CaribbeanSea_0xbcbe9d98c_POIDisplayOnAccomplishmentComplete_SubDomino.bin",
+     "DataPC_Cozumel_0x99f0705ce_CIT_WaitForPlayerArrival_Domino.bin",
+     "DataPC_Cozumel_0xbcbe9d98c_POIDisplayOnAccomplishmentComplete_SubDomino.bin",
+     "DataPC_Havana_0x99f0705ce_CIT_WaitForPlayerArrival_Domino.bin"
+    ]
+   },
+   {
+    "callee_rid_hex": "0x64576b316",
+    "callee_script_names": "SUB_SetVariableSafe",
+    "n_callers": 25,
+    "n_refs": 52,
+    "callers_sample": [
+     "DataPC_Abstergo_0xc5d8c7b64_ABE_Domino_WA_Cubicles_Working_Screens_01.bin",
+     "DataPC_Abstergo_0xc5d8c7ddd_ABE_Domino_WA_Cubicles_Working_Screens_02.bin",
+     "DataPC_Abstergo_0xc5d8c7de2_ABE_Domino_WA_Cubicles_Working_Screens_03.bin",
+     "DataPC_CaribbeanSea_0x81d3b2329_SQ05_M10_Forts_Scripted_Boat_Tutorial.bin",
+     "DataPC_CaribbeanSea_0x86faaf778_CAR_NVC_09_MidActivityScripting.bin"
+    ]
+   },
+   {
+    "callee_rid_hex": "0xacecc0edd",
+    "callee_script_names": "SUB_ProximityAccomplishmentBroadcaster_Domino",
+    "n_callers": 21,
+    "n_refs": 21,
+    "callers_sample": [
+     "DataPC_CaribbeanSea_0x8134cd494_RHP_MissionListenRHP_Domino.bin",
+     "DataPC_CaribbeanSea_0xacecc3736_Domino_Stele_AccomplishmentProximity.bin",
+     "DataPC_Cozumel_0x8134cd494_RHP_MissionListenRHP_Domino.bin",
+     "DataPC_Cozumel_0xacecc3736_Domino_Stele_AccomplishmentProximity.bin",
+     "DataPC_Havana_0x8134cd494_RHP_MissionListenRHP_Domino.bin"
+    ]
+   },
+   {
+    "callee_rid_hex": "0xc5255c18b",
+    "callee_script_names": "SUB_Cinematic_DateAndTime_Setup_Persistent",
+    "n_callers": 19,
+    "n_refs": 19,
+    "callers_sample": [
+     "DataPC_CaribbeanSea_0x690e6000b_SQ06_M030_SC090_Domino_SendThemToHell.bin",
+     "DataPC_CaribbeanSea_0x745ef94f4_SQ06_M040_SC010_Domino_LobstersAshore.bin",
+     "DataPC_CaribbeanSea_0x7823efc81_SQ06_M30_Domino_MonitorCombat.bin",
+     "DataPC_CaribbeanSea_0x7f32e60cb_SQ06_M30_Domino_SpawnShips.bin",
+     "DataPC_CaribbeanSea_0xb75f673a5_SQ06_M30_Domino_IntroBeaufort.bin"
+    ]
+   },
+   {
+    "callee_rid_hex": "0xc77cfb0df",
+    "callee_script_names": "SUB_Cinematic_Setup_PersistHUD",
+    "n_callers": 18,
+    "n_refs": 18,
+    "callers_sample": [
+     "DataPC_CaribbeanSea_0x818196a6c_SQ12_M020_SC010_CIN_OffToKillRoberts.bin",
+     "DataPC_CaribbeanSea_0x8270d6039_AVT01_M10_SC030_Domino_SE_Jaguar.bin",
+     "DataPC_CaribbeanSea_0x83c31169a_SQ09_M20_sail_to_prince.bin",
+     "DataPC_CaribbeanSea_0xcbd54c6b4_SQ03_M005_SC100_AdewaleIntroFade.bin",
+     "DataPC_CaribbeanSea_0xe17df7380_SQ10_M010_Pre_SC050_Fade_Setup.bin"
+    ]
+   },
+   {
+    "callee_rid_hex": "0xb7dee5a48",
+    "callee_script_names": "SUB_SetWeaponVisibility",
+    "n_callers": 17,
+    "n_refs": 33,
+    "callers_sample": [
+     "DataPC_CaribbeanSea_0x745ef94f4_SQ06_M040_SC010_Domino_LobstersAshore.bin",
+     "DataPC_CaribbeanSea_0x748933b4f_SQ05_M010_SC010_Domino_AttackTheFort.bin",
+     "DataPC_CaribbeanSea_0x8729244bc_SQ02_M060_SC025_Domino_GetFullCostume.bin",
+     "DataPC_Hideout_0x83937aae5_SQ08_M000_SC010_Domino_DiscussionWithMary.bin",
+     "DataPC_Intro_0x6bda2d3df_SQ01_M010_SC010_Domino_MeetEdward.bin"
+    ]
+   },
+   {
+    "callee_rid_hex": "0xc529726e5",
+    "callee_script_names": "SUB_TurnOffCrewVoice",
+    "n_callers": 17,
+    "n_refs": 19,
+    "callers_sample": [
+     "DataPC_CaribbeanSea_0x81019f0b2_SQ08_M20_Vane_Chase_Controller_Domino.bin",
+     "DataPC_CaribbeanSea_0x8435324b8_SQ03_M40_PlayerShipSetup.bin",
+     "DataPC_CaribbeanSea_0x84593abd3_SQ07_M40_Domino_ExplodeBarricade.bin",
+     "DataPC_CaribbeanSea_0x84a61b5b1_SQ10_M20_Benjamin_Hornigold_Holder_Domino.bin",
+     "DataPC_CaribbeanSea_0x84f1828b4_SQ03_M40_Ambush_Script.bin"
+    ]
+   },
+   {
+    "callee_rid_hex": "0x80dc01f28",
+    "callee_script_names": "Sub_GetOffsetFromPlayerShipWheel",
+    "n_callers": 15,
+    "n_refs": 29,
+    "callers_sample": [
+     "DataPC_CaribbeanSea_0x806a89333_GEN_Rowboat_FastTravelToShip.bin",
+     "DataPC_Cozumel_0x806a89333_GEN_Rowboat_FastTravelToShip.bin",
+     "DataPC_Havana_0x806a89333_GEN_Rowboat_FastTravelToShip.bin",
+     "DataPC_Hideout_0x806a89333_GEN_Rowboat_FastTravelToShip.bin",
+     "DataPC_Hideout_0x814d505df_HID_ACGA_SQ03_M50_GPI_JackDawManager_DOM.bin"
+    ]
+   },
+   {
+    "callee_rid_hex": "0x66c9ba673",
+    "callee_script_names": "SUB_Domino_RHP_Camera",
+    "n_callers": 15,
+    "n_refs": 15,
+    "callers_sample": [
+     "DataPC_CaribbeanSea_0x7916efcfe_RHP_SUB_Gameplay.bin",
+     "DataPC_Cozumel_0x7916efcfe_RHP_SUB_Gameplay.bin",
+     "DataPC_Havana_0x7916efcfe_RHP_SUB_Gameplay.bin",
+     "DataPC_Hideout_0x7916efcfe_RHP_SUB_Gameplay.bin",
+     "DataPC_Intro_0x7916efcfe_RHP_SUB_Gameplay.bin"
+    ]
+   },
+   {
+    "callee_rid_hex": "0x7916efcfe",
+    "callee_script_names": "RHP_SUB_Gameplay",
+    "n_callers": 15,
+    "n_refs": 15,
+    "callers_sample": [
+     "DataPC_CaribbeanSea_0x797b941d9_RHP_Sync.bin",
+     "DataPC_Cozumel_0x797b941d9_RHP_Sync.bin",
+     "DataPC_Havana_0x797b941d9_RHP_Sync.bin",
+     "DataPC_Hideout_0x797b941d9_RHP_Sync.bin",
+     "DataPC_Intro_0x797b941d9_RHP_Sync.bin"
+    ]
+   },
+   {
+    "callee_rid_hex": "0xb8bef9084",
+    "callee_script_names": "SUB_Cinematic_DateTime_Setup",
+    "n_callers": 15,
+    "n_refs": 15,
+    "callers_sample": [
+     "DataPC_CaribbeanSea_0x7f32e60cb_SQ06_M30_Domino_SpawnShips.bin",
+     "DataPC_CaribbeanSea_0x8114df35d_SQ12_M000_SC010_Domino_Sequence12Intro.bin",
+     "DataPC_CaribbeanSea_0x834547098_SQ10_M000_SC010_Domino_Sequence10_Intro.bin",
+     "DataPC_Cozumel_0x94d6e2138_SQ04_M050_SC010_Domino_JamesExplains.bin",
+     "DataPC_Havana_0x6abb0ab38_SQ02_M000_SC010_Domino_WelcomeToHavana.bin"
+    ]
+   },
+   {
+    "callee_rid_hex": "0xbcbe9d98c",
+    "callee_script_names": "POIDisplayOnAccomplishmentComplete_SubDomino",
+    "n_callers": 15,
+    "n_refs": 15,
+    "callers_sample": [
+     "DataPC_CaribbeanSea_0x83faf2324_CAR_S_NGL_WaitForPlayerArrival_Domino.bin",
+     "DataPC_Cozumel_0x99f0705ce_CIT_WaitForPlayerArrival_Domino.bin",
+     "DataPC_Havana_0x99f0705ce_CIT_WaitForPlayerArrival_Domino.bin",
+     "DataPC_Hideout_0x99f0705ce_CIT_WaitForPlayerArrival_Domino.bin",
+     "DataPC_Intro_0x99f0705ce_CIT_WaitForPlayerArrival_Domino.bin"
+    ]
+   },
+   {
+    "callee_rid_hex": "0x911b616fb",
+    "callee_script_names": "ABE_Domino_Map_Marker_Between_Floors",
+    "n_callers": 14,
+    "n_refs": 14,
+    "callers_sample": [
+     "DataPC_Abstergo_0x7426bbf86_P01_M060_SC100_Domino_Working_Area_Free_Roam.bin",
+     "DataPC_Abstergo_0x75084cefc_P02_M070_Domino_Go_To_Shaun_And_Rebecca.bin",
+     "DataPC_Abstergo_0x75084cf01_P02_M060_Domino_Hack_Colleague_PC.bin",
+     "DataPC_Abstergo_0x75084cf06_P02_M050_Domino_Go_To_Colleague_Workstation.bin",
+     "DataPC_Abstergo_0x75084cf10_P02_M030_Domino_Go_To_CCO_Office.bin"
+    ]
+   },
+   {
+    "callee_rid_hex": "0x84fa3eba6",
+    "callee_script_names": "ABE_Present_Day_Actor_Safe_Spawn",
+    "n_callers": 11,
+    "n_refs": 15,
+    "callers_sample": [
+     "DataPC_Abstergo_0x75084cefc_P02_M070_Domino_Go_To_Shaun_And_Rebecca.bin",
+     "DataPC_Abstergo_0x75084d980_P03_M070_Domino_Go_To_Shaun_And_Rebecca.bin",
+     "DataPC_Abstergo_0x7d398a955_ABE_E_SCL_DeskHelp_01.bin",
+     "DataPC_Abstergo_0x7f1576b4a_ABE_E_SCL_Melanie.bin",
+     "DataPC_Abstergo_0x92148d9fd_P01_SC037_Domino_Nancy_After.bin"
+    ]
+   },
+   {
+    "callee_rid_hex": "0xc13ec0505",
+    "callee_script_names": "SS_Cinematic_ShipCrew_Lock",
+    "n_callers": 11,
+    "n_refs": 13,
+    "callers_sample": [
+     "DataPC_CaribbeanSea_0x6c013c909_SQ03_M040_SC050_Domino_SpotManOfWar.bin",
+     "DataPC_CaribbeanSea_0x745ef94f4_SQ06_M040_SC010_Domino_LobstersAshore.bin",
+     "DataPC_CaribbeanSea_0x748933b4f_SQ05_M010_SC010_Domino_AttackTheFort.bin",
+     "DataPC_CaribbeanSea_0x7a02650cc_Activity_Harpooning_Domino_OutroSuccessfull.bin",
+     "DataPC_CaribbeanSea_0x813a29f21_SQ10_M010_SC010_Domino_BartPlan.bin"
+    ]
+   }
+  ],
+  "script_ref_edge_list": [
+   {
+    "caller_script_key": "DataPC_WhiteRoom_0xa48cccd63_WR_WhiteroomTips_Domino.bin",
+    "caller_archive": "DataPC_WhiteRoom.forge",
+    "caller_rid_hex": "0xa48cccd63",
+    "callee_rid_hex": "0xc8c21a67f",
+    "callee_script_names": "SUB_CurrentProgressIsBetweenTheseMission",
+    "refs": 22,
+    "kinds": "ref:22"
+   },
+   {
+    "caller_script_key": "DataPC_Kingston_0x813870bf7_AVT03_M40_Domino_Tail_Handler.bin",
+    "caller_archive": "DataPC_Kingston.forge",
+    "caller_rid_hex": "0x813870bf7",
+    "callee_rid_hex": "0xcc445c18d",
+    "callee_script_names": "AVT03M40_ContinueSpeech",
+    "refs": 21,
+    "kinds": "ref:21"
+   },
+   {
+    "caller_script_key": "DataPC_Kingston_0x8892dd028_SQ09_M10_Domino_SCx0_SE_Tail_VoiceOvers.bin",
+    "caller_archive": "DataPC_Kingston.forge",
+    "caller_rid_hex": "0x8892dd028",
+    "callee_rid_hex": "0x932181f0d",
+    "callee_script_names": "SUB_DoWhileNoInterrupt_Domino",
+    "refs": 21,
+    "kinds": "ref:21"
+   },
+   {
+    "caller_script_key": "DataPC_Abstergo_0x886599a30_ABE_GFX_ScreensController.bin",
+    "caller_archive": "DataPC_Abstergo.forge",
+    "caller_rid_hex": "0x886599a30",
+    "callee_rid_hex": "0x886599a64",
+    "callee_script_names": "ABE_GFX_screenblock",
+    "refs": 16,
+    "kinds": "ref:16"
+   },
+   {
+    "caller_script_key": "DataPC_Cozumel_0x8809d631f_SQ04_M40_Domino_Big_Counter_Hostages.bin",
+    "caller_archive": "DataPC_Cozumel.forge",
+    "caller_rid_hex": "0x8809d631f",
+    "callee_rid_hex": "0xc3b14898f",
+    "callee_script_names": "SS_SQ04M40_AssassinHostageMonitor",
+    "refs": 16,
+    "kinds": "ref:16"
+   },
+   {
+    "caller_script_key": "DataPC_Nassau_0x759ab437e_SQ06_M10_Domino_WalkAndTalk.bin",
+    "caller_archive": "DataPC_Nassau.forge",
+    "caller_rid_hex": "0x759ab437e",
+    "callee_rid_hex": "0xa5b06cdaf",
+    "callee_script_names": "SQ06_M10_Speech_Condition",
+    "refs": 16,
+    "kinds": "ref:16"
+   },
+   {
+    "caller_script_key": "DataPC_Nassau_0x759ab437e_SQ06_M10_Domino_WalkAndTalk.bin",
+    "caller_archive": "DataPC_Nassau.forge",
+    "caller_rid_hex": "0x759ab437e",
+    "callee_rid_hex": "0xda42350db",
+    "callee_script_names": "SQ06_M10_LookAt",
+    "refs": 16,
+    "kinds": "ref:16"
+   },
+   {
+    "caller_script_key": "DataPC_CaribbeanSea_0x832f22625_SQ08_M020_SC110_Domino_DriftingAway.bin",
+    "caller_archive": "DataPC_CaribbeanSea.forge",
+    "caller_rid_hex": "0x832f22625",
+    "callee_rid_hex": "0x765317d65",
+    "callee_script_names": "SHP_GEN_DeactivateVisual_Mast",
+    "refs": 14,
+    "kinds": "ref:14"
+   },
+   {
+    "caller_script_key": "DataPC_Hideout_0x83ea7a6a3_SQ13_M010_SC010_Domino_May_1722.bin",
+    "caller_archive": "DataPC_Hideout.forge",
+    "caller_rid_hex": "0x83ea7a6a3",
+    "callee_rid_hex": "0x883740bbb",
+    "callee_script_names": "SUB_ActivateLayerAndWaitForReady",
+    "refs": 12,
+    "kinds": "ref:12"
+   },
+   {
+    "caller_script_key": "DataPC_Havana_0x8c9d1c307_HAV_CAS_Fortress_LightOptim_Domino.bin",
+    "caller_archive": "DataPC_Havana.forge",
+    "caller_rid_hex": "0x8c9d1c307",
+    "callee_rid_hex": "0x8c6984c65",
+    "callee_script_names": "SUB_LightOptimInZone",
+    "refs": 11,
+    "kinds": "ref:11"
+   },
+   {
+    "caller_script_key": "DataPC_Kingston_0x8c1007255_KIN_Prison_LightOptim_Domino.bin",
+    "caller_archive": "DataPC_Kingston.forge",
+    "caller_rid_hex": "0x8c1007255",
+    "callee_rid_hex": "0x8c6984c65",
+    "callee_script_names": "SUB_LightOptimInZone",
+    "refs": 10,
+    "kinds": "ref:10"
+   },
+   {
+    "caller_script_key": "DataPC_CaribbeanSea_0xa19375c30_SQ02_M60_MG1_SWIM.bin",
+    "caller_archive": "DataPC_CaribbeanSea.forge",
+    "caller_rid_hex": "0xa19375c30",
+    "callee_rid_hex": "0xd2bb77c2a",
+    "callee_script_names": "SQ02_M60_SwimScript_V2",
+    "refs": 9,
+    "kinds": "ref:9"
+   },
+   {
+    "caller_script_key": "DataPC_Kingston_0x998de416e_KIN_Mansion_LightOptim_Domino.bin",
+    "caller_archive": "DataPC_Kingston.forge",
+    "caller_rid_hex": "0x998de416e",
+    "callee_rid_hex": "0x8c6984c65",
+    "callee_script_names": "SUB_LightOptimInZone",
+    "refs": 9,
+    "kinds": "ref:9"
+   },
+   {
+    "caller_script_key": "DataPC_CaribbeanSea_0x7e5d85f40_SQ10_M10_Parking2.bin",
+    "caller_archive": "DataPC_CaribbeanSea.forge",
+    "caller_rid_hex": "0x7e5d85f40",
+    "callee_rid_hex": "0x932181f0d",
+    "callee_script_names": "SUB_DoWhileNoInterrupt_Domino",
+    "refs": 6,
+    "kinds": "ref:6"
+   },
+   {
+    "caller_script_key": "DataPC_CaribbeanSea_0x7e7c9a09b_SQ10_M10_Parking3.bin",
+    "caller_archive": "DataPC_CaribbeanSea.forge",
+    "caller_rid_hex": "0x7e7c9a09b",
+    "callee_rid_hex": "0x932181f0d",
+    "callee_script_names": "SUB_DoWhileNoInterrupt_Domino",
+    "refs": 6,
+    "kinds": "ref:6"
+   },
+   {
+    "caller_script_key": "DataPC_CaribbeanSea_0xb85608912_GEN_NGL_PinkCoral_SE_Domino.bin",
+    "caller_archive": "DataPC_CaribbeanSea.forge",
+    "caller_rid_hex": "0xb85608912",
+    "callee_rid_hex": "0x64576b316",
+    "callee_script_names": "SUB_SetVariableSafe",
+    "refs": 6,
+    "kinds": "ref:6"
+   },
+   {
+    "caller_script_key": "DataPC_Delirium_0x86c2a9667_SQ11_M020_SC040_Domino_Underwater.bin",
+    "caller_archive": "DataPC_Delirium.forge",
+    "caller_rid_hex": "0x86c2a9667",
+    "callee_rid_hex": "0xbe710c35d",
+    "callee_script_names": "SUB_DeliriumCorpseSinker",
+    "refs": 6,
+    "kinds": "ref:6"
+   },
+   {
+    "caller_script_key": "dlc_1_DataPC_Aveline_1_dlc_0xca7177552_AVE_M010_SC023_Domino_GuardsVO.bin",
+    "caller_archive": "dlc_1/DataPC_Aveline_1_dlc.forge",
+    "caller_rid_hex": "0xca7177552",
+    "callee_rid_hex": "0x82ce846bb",
+    "callee_script_names": "SUB_WaitDeadOrInvestigate",
+    "refs": 6,
+    "kinds": "ref:6"
+   },
+   {
+    "caller_script_key": "DataPC_Abstergo_0x930914c31_PresentDay_DoorControlPanel_Door_Main_v2.bin",
+    "caller_archive": "DataPC_Abstergo.forge",
+    "caller_rid_hex": "0x930914c31",
+    "callee_rid_hex": "0x7964d9491",
+    "callee_script_names": "PresentDay_DoorControlPanel_Door_Sub_BlendPosition",
+    "refs": 5,
+    "kinds": "ref:5"
+   },
+   {
+    "caller_script_key": "DataPC_Havana_0xab4d198d6_ASC_10_VOs.bin",
+    "caller_archive": "DataPC_Havana.forge",
+    "caller_rid_hex": "0xab4d198d6",
+    "callee_rid_hex": "0x932181f0d",
+    "callee_script_names": "SUB_DoWhileNoInterrupt_Domino",
+    "refs": 5,
+    "kinds": "ref:5"
+   },
+   {
+    "caller_script_key": "dlc_10_DataPC_DLC_CN_PortAuPrince_10_dlc_0xa4560f6b6_DLC_CN_m060_MissionHeadOPTIONS.bin",
+    "caller_archive": "dlc_10/DataPC_DLC_CN_PortAuPrince_10_dlc.forge",
+    "caller_rid_hex": "0xa4560f6b6",
+    "callee_rid_hex": "0xe93ffdd73",
+    "callee_script_names": "M06_OptionManager_Sub",
+    "refs": 5,
+    "kinds": "ref:5"
+   },
+   {
+    "caller_script_key": "DataPC_CaribbeanSea_0x81d3b2329_SQ05_M10_Forts_Scripted_Boat_Tutorial.bin",
+    "caller_archive": "DataPC_CaribbeanSea.forge",
+    "caller_rid_hex": "0x81d3b2329",
+    "callee_rid_hex": "0x64576b316",
+    "callee_script_names": "SUB_SetVariableSafe",
+    "refs": 4,
+    "kinds": "ref:4"
+   },
+   {
+    "caller_script_key": "DataPC_CaribbeanSea_0xc11b58cc0_SQ02_M60_Post_FreedPirates_MG2.bin",
+    "caller_archive": "DataPC_CaribbeanSea.forge",
+    "caller_rid_hex": "0xc11b58cc0",
+    "callee_rid_hex": "0xab638225e",
+    "callee_script_names": "SQ02_M60_SwimScript",
+    "refs": 4,
+    "kinds": "ref:4"
+   },
+   {
+    "caller_script_key": "DataPC_MayanTemple_0xa64088aa3_SQ04_M30_PlayWheelInteractionAnimations.bin",
+    "caller_archive": "DataPC_MayanTemple.forge",
+    "caller_rid_hex": "0xa64088aa3",
+    "callee_rid_hex": "0x64576b316",
+    "callee_script_names": "SUB_SetVariableSafe",
+    "refs": 4,
+    "kinds": "ref:4"
+   },
+   {
+    "caller_script_key": "DataPC_Abstergo_0x7426bbf9f_P01_M040_SC035_Domino_Walk_and_Talk_Lobby.bin",
+    "caller_archive": "DataPC_Abstergo.forge",
+    "caller_rid_hex": "0x7426bbf9f",
+    "callee_rid_hex": "0xb3e8fd288",
+    "callee_script_names": "ABE_Domino_Subscript_Scripted_Walk_And_Talk",
+    "refs": 3,
+    "kinds": "ref:3"
+   },
+   {
+    "caller_script_key": "DataPC_CaribbeanSea_0x84f1828b4_SQ03_M40_Ambush_Script.bin",
+    "caller_archive": "DataPC_CaribbeanSea.forge",
+    "caller_rid_hex": "0x84f1828b4",
+    "callee_rid_hex": "0xc529726e5",
+    "callee_script_names": "SUB_TurnOffCrewVoice",
+    "refs": 3,
+    "kinds": "ref:3"
+   },
+   {
+    "caller_script_key": "DataPC_CaribbeanSea_0x90f2d7bd3_SQ02_M60_SoldierBanter1.bin",
+    "caller_archive": "DataPC_CaribbeanSea.forge",
+    "caller_rid_hex": "0x90f2d7bd3",
+    "callee_rid_hex": "0x932181f0d",
+    "callee_script_names": "SUB_DoWhileNoInterrupt_Domino",
+    "refs": 3,
+    "kinds": "ref:3"
+   },
+   {
+    "caller_script_key": "DataPC_CaribbeanSea_0x90f6c071d_SQ02_M60_Banter2.bin",
+    "caller_archive": "DataPC_CaribbeanSea.forge",
+    "caller_rid_hex": "0x90f6c071d",
+    "callee_rid_hex": "0x932181f0d",
+    "callee_script_names": "SUB_DoWhileNoInterrupt_Domino",
+    "refs": 3,
+    "kinds": "ref:3"
+   },
+   {
+    "caller_script_key": "DataPC_CaribbeanSea_0x97f515df4_SQ02_M60_MG2.bin",
+    "caller_archive": "DataPC_CaribbeanSea.forge",
+    "caller_rid_hex": "0x97f515df4",
+    "callee_rid_hex": "0x932181f0d",
+    "callee_script_names": "SUB_DoWhileNoInterrupt_Domino",
+    "refs": 3,
+    "kinds": "ref:3"
+   },
+   {
+    "caller_script_key": "DataPC_CaribbeanSea_0xa53fd3fa3_GEN_BuriedChest_Parent_Domino.bin",
+    "caller_archive": "DataPC_CaribbeanSea.forge",
+    "caller_rid_hex": "0xa53fd3fa3",
+    "callee_rid_hex": "0xc45a3e9d2",
+    "callee_script_names": "SS_SystemicTheatre_DistanceCheck_Streaming",
+    "refs": 3,
+    "kinds": "ref:3"
+   },
+   {
+    "caller_script_key": "DataPC_CaribbeanSea_0xab6b68f1e_SQ02_M60_SG3_SWIM.bin",
+    "caller_archive": "DataPC_CaribbeanSea.forge",
+    "caller_rid_hex": "0xab6b68f1e",
+    "callee_rid_hex": "0xd2bb77c2a",
+    "callee_script_names": "SQ02_M60_SwimScript_V2",
+    "refs": 3,
+    "kinds": "ref:3"
+   },
+   {
+    "caller_script_key": "DataPC_CaribbeanSea_0xd4497c948_CAR_H_GreatWhiteBreaching_Trigger.bin",
+    "caller_archive": "DataPC_CaribbeanSea.forge",
+    "caller_rid_hex": "0xd4497c948",
+    "callee_rid_hex": "0x64576b316",
+    "callee_script_names": "SUB_SetVariableSafe",
+    "refs": 3,
+    "kinds": "ref:3"
+   },
+   {
+    "caller_script_key": "DataPC_Charleston_0x852f843f6_SQ06_M40_Chase_SE_05.bin",
+    "caller_archive": "DataPC_Charleston.forge",
+    "caller_rid_hex": "0x852f843f6",
+    "callee_rid_hex": "0x64576b316",
+    "callee_script_names": "SUB_SetVariableSafe",
+    "refs": 3,
+    "kinds": "ref:3"
+   },
+   {
+    "caller_script_key": "DataPC_Cozumel_0x75e26d01f_SQ04_M40_SCx0_SE_Native_Killed.bin",
+    "caller_archive": "DataPC_Cozumel.forge",
+    "caller_rid_hex": "0x75e26d01f",
+    "callee_rid_hex": "0x932181f0d",
+    "callee_script_names": "SUB_DoWhileNoInterrupt_Domino",
+    "refs": 3,
+    "kinds": "ref:3"
+   },
+   {
+    "caller_script_key": "DataPC_Cozumel_0xa53fd3fa3_GEN_BuriedChest_Parent_Domino.bin",
+    "caller_archive": "DataPC_Cozumel.forge",
+    "caller_rid_hex": "0xa53fd3fa3",
+    "callee_rid_hex": "0xc45a3e9d2",
+    "callee_script_names": "SS_SystemicTheatre_DistanceCheck_Streaming",
+    "refs": 3,
+    "kinds": "ref:3"
+   },
+   {
+    "caller_script_key": "DataPC_Delirium_0x86c2a99e7_SQ11_M020_SC060_Domino_Mansion.bin",
+    "caller_archive": "DataPC_Delirium.forge",
+    "caller_rid_hex": "0x86c2a99e7",
+    "callee_rid_hex": "0x8b6cf051d",
+    "callee_script_names": "SUB_Delirium_KillTargetSwapper",
+    "refs": 3,
+    "kinds": "ref:3"
+   },
+   {
+    "caller_script_key": "DataPC_Delirium_0x872bfa1a1_SQ11_M020_Domino_DeliriumHudManager.bin",
+    "caller_archive": "DataPC_Delirium.forge",
+    "caller_rid_hex": "0x872bfa1a1",
+    "callee_rid_hex": "0x923ede852",
+    "callee_script_names": "SUB_IsInBarthZone",
+    "refs": 3,
+    "kinds": "ref:3"
+   },
+   {
+    "caller_script_key": "DataPC_Havana_0x835025797_SQ02_M40_defender_domino.bin",
+    "caller_archive": "DataPC_Havana.forge",
+    "caller_rid_hex": "0x835025797",
+    "callee_rid_hex": "0x8504e73a7",
+    "callee_script_names": "FightAndMove",
+    "refs": 3,
+    "kinds": "ref:3"
+   },
+   {
+    "caller_script_key": "DataPC_Havana_0x84f1467a3_ASC_12_TargetManager.bin",
+    "caller_archive": "DataPC_Havana.forge",
+    "caller_rid_hex": "0x84f1467a3",
+    "callee_rid_hex": "0xa691a3335",
+    "callee_script_names": "ASC_QuickDialogLines_Domino",
+    "refs": 3,
+    "kinds": "ref:3"
+   },
+   {
+    "caller_script_key": "DataPC_Havana_0xa53fd3fa3_GEN_BuriedChest_Parent_Domino.bin",
+    "caller_archive": "DataPC_Havana.forge",
+    "caller_rid_hex": "0xa53fd3fa3",
+    "callee_rid_hex": "0xc45a3e9d2",
+    "callee_script_names": "SS_SystemicTheatre_DistanceCheck_Streaming",
+    "refs": 3,
+    "kinds": "ref:3"
+   }
+  ],
+  "note": "parent = ScriptObjectParent of each operator holder (root = DominoScriptDefinition itself); caller/callee edges = external refs whose target id equals a known script resource id (catalog unique rids, 3,145); host entries = archive datafile entries containing each script (inventory), independently equal to prior-art dom_usage2 host entries"
+ },
+ "prior_usage_crosscheck": {
+  "source": "D:\\AC4-DOMINO\\out\\dom_usage2.tsv",
+  "script_rows": 281929,
+  "pairs": 3920,
+  "host_entry_sets_equal": 3920,
+  "host_entry_sets_differ": 0,
+  "pairs_missing_from_usage": 0,
+  "embedded_class_occurrences_found_in_usage_hashes": 123447,
+  "embedded_class_occurrences_missing_from_usage_hashes": 20312,
+  "scripts_all_embedded_classes_in_usage": 450,
+  "missing_class_names": [
+   [
+    "PlayerValueProvider",
+    1716
+   ],
+   [
+    "EntityDescriptor",
+    1179
+   ],
+   [
+    "FXCommand",
+    1009
+   ],
+   [
+    "DynamicPropertiesContainer",
+    1009
+   ],
+   [
+    "ZoneConditionProvider",
+    927
+   ],
+   [
+    "WrapperComponentType",
+    872
+   ],
+   [
+    "SoundID",
+    786
+   ],
+   [
+    "SoundInstance",
+    778
+   ],
+   [
+    "SoundEvent",
+    778
+   ],
+   [
+    "UIString",
+    766
+   ],
+   [
+    "DynamicActionBlockReference",
+    634
+   ],
+   [
+    "PatrolPathSelector",
+    606
+   ],
+   [
+    "EntityReferenceSelector",
+    601
+   ],
+   [
+    "Formation",
+    533
+   ],
+   [
+    "FormationSlot",
+    533
+   ],
+   [
+    "GameplayCoordinatorOutputWrapper",
+    489
+   ],
+   [
+    "PlayerShipValueProvider",
+    452
+   ],
+   [
+    "MissionStepPicker",
+    402
+   ],
+   [
+    "HUDModeSettings",
+    344
+   ],
+   [
+    "HUDModuleSetting",
+    344
+   ]
+  ],
+  "usage_hash_list": "D:\\AC4-DOMINO\\out\\hashes2.txt",
+  "usage_hash_list_entries": 938,
+  "missing_class_crcs_present_in_usage_hash_list": 0,
+  "missing_class_crcs_absent_from_usage_hash_list": 20312,
+  "note": "dom_usage2.tsv records only the u32 hashes listed in the prior-art candidate file hashes2.txt (938 entries: Domino classes + referenced classes/property crcs of the prior 334/425-class catalog); classes outside that list (enums, other referenced engine classes such as PlayerValueProvider/EntityDescriptor/FXCommand) are expected absent. Host-entry sets agree for 3,920/3,920 pairs and every script has >=1 embedded class present in the usage hashes."
+ },
+ "files": {
+  "bindings": "bindings.tsv",
+  "class_usage": "class_usage.tsv",
+  "operator_usage": "operator_usage.tsv",
+  "port_field_usage": "port_field_usage.tsv",
+  "class_field_usage": "class_field_usage.tsv",
+  "ref_edges": "ref_edges.tsv",
+  "usage_index": "usage_index.tsv",
+  "script_ref_edges": "script_ref_edges.tsv"
+ }
+}
